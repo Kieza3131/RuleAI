@@ -17,3 +17,10 @@ Source: Gerard de Melo's Etymological Wordnet 2013-02-08, based primarily on Eng
 Citations: Gerard de Melo and Gerhard Weikum, Towards Universal Multilingual Knowledge Bases, GWC 2010.
 
 The datasets are broad but incomplete, contain errors, and are not restricted to current common vocabulary. Missing entries and ambiguous origins must be reported as such. RuleAI never guesses a Latin or Greek origin based solely on spelling.
+
+## Published corpus counts
+
+- 107,947 defined headwords and 162,848 senses.
+- 126,052 headwords with pronunciation data (135,164 variants).
+- 202,442 distinct dictionary or pronunciation headwords.
+- 99,937 English headwords with recorded etymological links; 62,601 root forms with recorded English derivatives.
