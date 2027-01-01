@@ -23,6 +23,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/cache/restore@v4
+        id: explanatory-cache
+        continue-on-error: true
+        with:
+          path: knowledge/explanatory
+          key: ruleai-explanatory-v1-64be068b-cafe0f9e
       - name: Compile explanatory sources and install retrieval
         run: |
           test "$(git hash-object index.html)" = 5b92d22049d93068488f8cd87815e0467782268e
@@ -246,6 +252,8 @@ jobs:
           }
           async function explanatoryQuery(input){
            const q=cleanUtterance(input);
+           // Never erase explicit exclusions or claim an unsupported negative constraint is satisfied.
+           if(/\b(?:except(?:ing)?|exclud(?:e|es|ed|ing)|other than|apart from|not including|but not|without)\b/i.test(q))return null;
            if(explRisk.test(q)||/\b(?:dose|dosages|treat my|diagnose|structural load|load.bearing|bolt size|diet plan)\b/i.test(q)||! /^(?:why|how|what|which|who|when|where|explain|describe|define|list|give)\b/i.test(q))return null;
            const m=await explFile('manifest.json');if(!m?.documents)return null;
            const terms=[...new Set(explWords(q))].filter(x=>!['etymology','origin','word','term','pronounce','pronunciation','country','list','people'].includes(x));
@@ -360,8 +368,27 @@ jobs:
            console.log('EXPL_TESTED '+JSON.stringify({documents:m.documents,passages:m.passages,questions:results.length,sourceMatches:results.filter(r=>r.evidence).length,statuses:results.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{})}));
           })().catch(e=>{console.error(e);process.exitCode=1});
           RULEAI_EXPL_EOF
-          python tools/compile_explanatory.py
+          if [ -f knowledge/explanatory/manifest.json ]; then
+            python - <<'CACHED_CORPUS_EOF'
+          import json
+          from pathlib import Path
+          p=Path('knowledge/atlas/manifest.json')
+          a=json.loads(p.read_text());m=json.loads(Path('knowledge/explanatory/manifest.json').read_text())
+          assert len(m['files'])==256 and all(Path(x).is_file() for x in m['files'])
+          a['offlineFiles']=list(dict.fromkeys(a['offlineFiles']+m['files']+['knowledge/explanatory/manifest.json','knowledge/explanatory/LICENSE.md']))
+          p.write_text(json.dumps(a,separators=(',',':')))
+          print('Restored explanatory corpus',m['documents'],m['passages'],m['bytes'])
+          CACHED_CORPUS_EOF
+          else
+            python tools/compile_explanatory.py
+          fi
           python tools/install_explanatory.py
+      - uses: actions/cache/save@v4
+        if: steps.explanatory-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        with:
+          path: knowledge/explanatory
+          key: ruleai-explanatory-v1-64be068b-cafe0f9e
       - name: Test engine, atlas, CAD and unseen questions
         run: |
           node tools/test_reason.cjs
