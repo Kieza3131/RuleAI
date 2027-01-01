@@ -96,6 +96,65 @@ add('bundle','What is the capital of Testland?',/Test City/);
 add('bundle','What continent is Testland in?',/^Test East, Test West$/);
 add('bundle','What does Test Planet orbit?',/Test Star/);
 add('bundle','What is the capital of Ambiguousland?',null,'unknown');
+// Independent event and geography examples, including the reported production failure.
+for(const [q,e] of [
+ ['When did the first fleet come to Australia',/18 January 1788/],
+ ['What year did the First Fleet arrive in Australia?',/18 January 1788/],
+ ['Where did the First Fleet arrive?',/Botany Bay/],
+ ['When did the First Fleet leave England?',/13 May 1787/],
+ ['When did the First Fleet reach Sydney Cove?',/26 January 1788/],
+ ['When did Australia become a federation?',/1 January 1901/],
+ ['When was the UN founded?',/24 October 1945/],
+ ['When was the UN Charter signed?',/26 June 1945/],
+ ['When was the UDHR adopted?',/10 December 1948/],
+ ['When did Sputnik launch?',/4 October 1957/],
+ ['When did Yuri Gagarin orbit Earth?',/12 April 1961/],
+ ['When did Apollo 11 return to Earth?',/24 July 1969/],
+ ['When did the Berlin Wall come down?',/9 November 1989/],
+ ['When did Germany reunify?',/3 October 1990/],
+ ['When was the Maastricht Treaty signed?',/7 February 1992/],
+ ['When were euro banknotes introduced?',/1 January 2002/],
+ ['When did euro launch?',/1 January 1999/],
+ ['When did Nelson Mandela become president?',/10 May 1994/],
+ ['When did South Africa hold its first democratic elections?',/27 April 1994/],
+ ['When did America declare independence?',/4 July 1776/],
+ ['When was the United States Constitution signed?',/17 September 1787/],
+ ['When did India gain independence?',/15 August 1947/],
+ ['When did India become a republic?',/26 January 1950/],
+ ['When did Singapore become independent?',/9 August 1965/],
+ ['When did Canada confederate?',/1 July 1867/],
+ ['Which came first, Canadian Confederation or Australian Federation?',/^Canadian Confederation occurred first/],
+ ['How many days between First Fleet arrival at Botany Bay and Establishment of the Sydney Cove settlement?',/^8 days elapsed/],
+ ['How many days between independence of India and independence of Singapore?',/^6569 days elapsed/],
+ ['What is the official name of Japan?',/^Japan$/],
+ ['What is the currency code of Switzerland?',/^CHF$/],
+ ['What is the ISO alpha-3 code of Australia?',/^AUS$/],
+ ['What is the ISO alpha-2 code of Canada?',/^CA$/],
+ ['What is the internet domain of France?',/^\.fr$/],
+ ['What is the region of Kenya?',/^Africa$/],
+ ['What is the subregion of Japan?',/^Eastern Asia$/],
+ ['What languages are official in Canada?',/English.*French|French.*English/],
+ ['Which countries border New Zealand?',/no recorded land borders/],
+ ['Which countries border Portugal?',/Spain/],
+ ['Is Bolivia landlocked?',/^Yes/],
+ ['Is Australia landlocked?',/^No/],
+ ['Which country has a larger land area, Canada or Japan?',/^Canada has the larger/],
+ ['What is the capital of Vanuatu?',/Port Vila/],
+ ['What is the currency of Botswana?',/pula/i],
+])add('new independent',q,e);
+// Confirm complete installed pack integrity and exercising every entity by its code.
+const countryJson=JSON.parse(fs.readFileSync('knowledge/countries-core.json','utf8'));
+const eventJson=JSON.parse(fs.readFileSync('knowledge/events-core.json','utf8'));
+assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(countryPack)',ctx)),countryJson);
+assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(historicalEvents)',ctx)),eventJson);
+for(const e of eventJson){
+ assert.equal(new Date(e[1]).toISOString().slice(0,10),e[1]);
+ assert.match(e[5],/^https:\/\//);
+ add('event integrity','Date of '+e[0],new RegExp(e[1].slice(0,4)));
+}
+for(const r of countryJson.records){
+ add('country integrity','What is the ISO alpha-3 code of '+r.a+'?',new RegExp('^'+r.b+'$'));
+}
 assert.equal(new Set(cases.map(x=>x.q)).size,cases.length);
 const totals={}, failures=[];
 for(const c of cases){
@@ -105,3 +164,4 @@ for(const c of cases){
 }
 console.log(JSON.stringify({totals,passed:cases.length-failures.length,total:cases.length,failures:failures.slice(0,18)},null,2));
 if(failures.length)process.exitCode=1;
+

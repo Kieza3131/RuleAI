@@ -4,11 +4,15 @@ on:
     paths:
       - 'index.html'
       - 'tools/test_reason.cjs'
+      - 'tools/bundle_reference.py'
+      - 'knowledge/**'
       - '.github/workflows/regression.yml'
   pull_request:
     paths:
       - 'index.html'
       - 'tools/test_reason.cjs'
+      - 'tools/bundle_reference.py'
+      - 'knowledge/**'
       - '.github/workflows/regression.yml'
   workflow_dispatch:
 permissions:
