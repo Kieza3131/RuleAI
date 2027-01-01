@@ -19,6 +19,10 @@ jobs:
           python-version: '3.12'
       - run: python tools/compile_knowledge.py
       - run: python tools/bundle_knowledge.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/test_reason.cjs
       - name: Commit validated bundle
         run: |
           git config user.name "RuleAI knowledge compiler"
