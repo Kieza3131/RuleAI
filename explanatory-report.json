@@ -1,0 +1,410 @@
+{
+  "documents": 102000,
+  "passages": 250806,
+  "bytes": 118877261,
+  "results": [
+    {
+      "discipline": "Physics",
+      "prompt": "Why does a compass needle point north?",
+      "expected": "Alignment with magnetic field of Earth.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nA bearing compass, is a nautical instrument used to determine the bearing of observed objects. (Bearing: angle formed by the north and the visual to a certain object in the sea or ashore). Used in navigation to determine the angle between the direction of an object and the magnetic north or, indirectly, relative to another reference point. Provides the absolute bearing, which is the clockwise angle between magnetic north and the object. For example, an object to the east would have an absolute bearing of 90º, if it is relative to the magnetic north than it is called magnetic bearing.It is commonly used by geologists and surveyors to obtain precise bearings on the earth surface.\n\nSource: Simple English Wikipedia — Bearing compass (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9671956",
+      "evidence": {
+        "title": "Bearing compass",
+        "revision": "9671956",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=9671956",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Physics",
+      "prompt": "How does a hydraulic jack lift a heavy object?",
+      "expected": "Fluid pressure transmitted through fluid, larger piston amplifies force.",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question.",
+      "evidence": null
+    },
+    {
+      "discipline": "Physics",
+      "prompt": "Why do astronauts appear weightless in orbit?",
+      "expected": "Continuous free fall around Earth.",
+      "status": "unknown",
+      "response": "I cannot resolve the requested property or relationship.",
+      "evidence": null
+    },
+    {
+      "discipline": "Physics",
+      "prompt": "Why do objects float in water?",
+      "expected": "Buoyancy equals weight, displaced water, relative density.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe first major initiative began in 2002 by the NGO Shidhulai Swanirvar Sangstha, led by social entrepreneur Mohammed Rezwan. This organization built boats that function as both school buses and classrooms, carrying teachers, students, solar panels, computers, and educational materials directly to water-surrounded villages.\n\nSource: Simple English Wikipedia — Floating Schools (History). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10939375",
+      "evidence": {
+        "title": "Floating Schools",
+        "revision": "10939375",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10939375",
+        "section": "History",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Chemistry",
+      "prompt": "Why does salt dissolve in water?",
+      "expected": "Polar water molecules attract and separate ions.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nSalt water used for making or preserving food, is usually saltier than sea water and is called brine. Drinking sea water alone is dangerous. A summary of 163 life raft voyages showed the risk of death at 39% for those who drank seawater, compared to 3% for those who did not. Experiments on rats showed the danger.\n\nSource: Simple English Wikipedia — Salt water (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10898449",
+      "evidence": {
+        "title": "Salt water",
+        "revision": "10898449",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10898449",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Chemistry",
+      "prompt": "How does a catalyst speed up a chemical reaction?",
+      "expected": "Alternative reaction path with lower activation energy.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nChemical reactions occur everyday in life, in our body, in the atmosphere, in oceans, etc. Understanding chemical reactions helps scientists understand how things works, such as how photosynthesis is achieved to something as simple as how NaCl (table salt) is made. Several factors effect the rate of chemical reactions such as concentration of reactants, pressure, temperature, catalyst, nature of reactants, orientation of reacting species, surface area, intensity of light, and nature of solvent. In general a chemical reaction will either be exothermic, releasing energy, or endothermic, gaining energy.\n\nSource: English Wikibooks — Structural Biochemistry/Chemical Reactions (Overview). Adapted text, CC BY-SA 4.0. https://en.wikibooks.org/w/index.php?oldid=3117393",
+      "evidence": {
+        "title": "Structural Biochemistry/Chemical Reactions",
+        "revision": "3117393",
+        "source": "enwikibooks",
+        "url": "https://en.wikibooks.org/w/index.php?oldid=3117393",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Chemistry",
+      "prompt": "Why does ice take up more space than liquid water?",
+      "expected": "Hydrogen-bonded open crystalline structure.",
+      "status": "explanation",
+      "response": "Unlike other liquids, water expands as it freezes to become ice. It floats on water because ice has less density than water. This is very unusual most other liquids become more dense as they cool. Liquid water expands by about 9% as it becomes ice – it takes up more space. This is because the water molecules are actually farther apart instead of being closer together. The molecules in an ice crystal are arranged in a way that makes it less dense than liquid water.\n\nSource: Simple English Wikipedia — Ice (How ice is formed). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11061627",
+      "evidence": {
+        "title": "Ice",
+        "revision": "11061627",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=11061627",
+        "section": "How ice is formed",
+        "direct": true
+      }
+    },
+    {
+      "discipline": "Biology",
+      "prompt": "How does osmosis work?",
+      "expected": "Water moves across selectively permeable membrane toward lower water potential.",
+      "status": "explanation",
+      "response": "Solvent will move to the side that has a higher concentration of solutes, or dissolved particles — and thus a lower concentration of solvent. This happens because the membrane is selectively permeable: the solvent can pass through, but the solute cannot. Solvent molecules move randomly, and so the concentrations on both sides become more equal.\n\nSource: Simple English Wikipedia — Osmosis (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9751114",
+      "evidence": {
+        "title": "Osmosis",
+        "revision": "9751114",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=9751114",
+        "section": "Overview",
+        "direct": true
+      }
+    },
+    {
+      "discipline": "Biology",
+      "prompt": "Why do deciduous trees lose their leaves in autumn?",
+      "expected": "Seasonal cues and adaptation to conserve water or energy.",
+      "status": "explanation",
+      "response": "When talking about plants this means that the plant loses its leaves, usually in autumn. The leaves will then grow again in spring.\n\nSource: Simple English Wikipedia — Deciduous (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9718235",
+      "evidence": {
+        "title": "Deciduous",
+        "revision": "9718235",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=9718235",
+        "section": "Overview",
+        "direct": true
+      }
+    },
+    {
+      "discipline": "Biology",
+      "prompt": "How do bats locate objects in the dark?",
+      "expected": "Echolocation via emitted sound and returning echoes.",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question.",
+      "evidence": null
+    },
+    {
+      "discipline": "Biology",
+      "prompt": "How do plants transport water from roots to leaves?",
+      "expected": "Xylem and transpiration/cohesion-tension.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe banyan tree has a root system that is underground, but it also has roots that start in its branches and grow down towards the ground. These roots not only take in water and nutrients from the soil, but they also help to support the long branches of the banyan tree. Because of this extra support, banyan tree branches can be really long. A banyantree in Lahaina, Maui, which was planted in 1873 by a man named William Owen Smith, has branches that are so long that this single tree covers a full square block in the city.\n\nSource: Simple English Wikipedia — Root (Root growth). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10795304",
+      "evidence": {
+        "title": "Root",
+        "revision": "10795304",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10795304",
+        "section": "Root growth",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Earth science",
+      "prompt": "How do glaciers move?",
+      "expected": "Gravity, internal deformation and basal sliding.",
+      "status": "explanation",
+      "response": "A glacier is a large body of ice and snow. It forms because the snow in an area does not all melt in summer. Each winter, more snow is added. The weight of all of the snow creates pressure, which turns the lower parts of the snow into ice. After that happens for many years, the glacier eventually becomes large and so heavy that gravity causes the ice to move.\n\nSource: Simple English Wikipedia — Glacier (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10989793",
+      "evidence": {
+        "title": "Glacier",
+        "revision": "10989793",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10989793",
+        "section": "Overview",
+        "direct": true
+      }
+    },
+    {
+      "discipline": "Earth science",
+      "prompt": "Why do ocean tides occur?",
+      "expected": "Differential gravitational attraction of Moon and Sun.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nA tide is the periodic rising and falling of Earth's ocean surface caused mainly by the gravitational pull of the Moon acting on the oceans. Tides cause changes in the depth of marine and estuarine (river mouth) waters. Tides also make oscillating currents known as tidal streams (~'rip tides'). This means that being able to predict the tide is important for coastal navigation. The strip of seashore that is under water at high tide and exposed at low tide, called the intertidal zone, is an important ecological product of ocean tides.\n\nSource: Simple English Wikipedia — Tide (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10845589",
+      "evidence": {
+        "title": "Tide",
+        "revision": "10845589",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10845589",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Earth science",
+      "prompt": "Why do coastal sea breezes occur during the day?",
+      "expected": "Land heats faster, rising warm air, cooler air flows inland.",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question.",
+      "evidence": null
+    },
+    {
+      "discipline": "Astronomy",
+      "prompt": "Why do we see different phases of the Moon?",
+      "expected": "Changing viewing angle of sunlit lunar hemisphere as Moon orbits Earth.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nLike the stars and planets, the Moon doesn't stay fixed in the sky but slowly moves as the Earth rotates and as the Moon moves through its orbit about the Earth. To someone taking a casual glance at the Moon, it seems as fixed as the stars. But observation of either the Moon or the stars over a period of several hours will reveal their diurnal (daily) motion across the sky. The Moon rises and sets each day. An observer who watches the Moon over the course of many days will notice the Moon moving not only with the stars, but among them. Every month, the Moon completes one fewer pass across the sky than the stars have completed. We see this because of the Moon's orbit about the Earth.\n\nSource: English Wikibooks — General Astronomy/Phases of the Moon (Overview). Adapted text, CC BY-SA 4.0. https://en.wikibooks.org/w/index.php?oldid=3341775",
+      "evidence": {
+        "title": "General Astronomy/Phases of the Moon",
+        "revision": "3341775",
+        "source": "enwikibooks",
+        "url": "https://en.wikibooks.org/w/index.php?oldid=3341775",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Astronomy",
+      "prompt": "What causes a solar eclipse?",
+      "expected": "Moon passes between Earth and Sun, obscuring the Sun.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nAs seen from earth, a solar eclipse /ee-klips/ happens when the moon is directly between the earth and the sun. This makes the moon fully or partially (partly) cover the sun. Solar eclipses can only happen during a new moon. Every year there are about two solar eclipses. Sometimes there are even five solar eclipses in a year. However, only two of these can be total solar eclipses, and often a year will pass without a total eclipse.\n\nSource: Simple English Wikipedia — Solar eclipse (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10893841",
+      "evidence": {
+        "title": "Solar eclipse",
+        "revision": "10893841",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10893841",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "History",
+      "prompt": "Why did the printing press transform European society?",
+      "expected": "Mass reproduction of books, cheaper access, diffusion of ideas and literacy.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe printing press is a machine for printing. It makes many copies of identical pages. The printing press today is used to print books and newspapers. It had a great influence on society, especially western society. It was \"one of the most potent agents... of western civilization in bringing together the scattered ideas of thinkers\".\n\nSource: Simple English Wikipedia — Printing press (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11021549",
+      "evidence": {
+        "title": "Printing press",
+        "revision": "11021549",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=11021549",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "History",
+      "prompt": "How did the Silk Road influence cultural exchange?",
+      "expected": "Trade networks spread goods, religions, technologies and ideas.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe Silk Road was a group of trade routes across Asia that connected China with the Mediterranean region. It allowed Chinese traders to exchange things with Middle Eastern and Mediterranean traders.\n\nSource: Simple English Wikipedia — Silk Road (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10625978",
+      "evidence": {
+        "title": "Silk Road",
+        "revision": "10625978",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10625978",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "History",
+      "prompt": "What was the Meiji Restoration?",
+      "expected": "1868 restoration of imperial rule in Japan and subsequent modernization.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe Meiji Restoration (明治維新) was a time of great change in Japan. In the Japanese language, Meiji-ishin is the term for the Meiji Restoration. The term describes a series of events that changed the shape of Japan’s political and social systems. These changes took place mainly in the three years from 1866 to 1869, at the beginning of the Meiji period.\n\nSource: Simple English Wikipedia — Meiji Restoration (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9740434",
+      "evidence": {
+        "title": "Meiji Restoration",
+        "revision": "9740434",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=9740434",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Geography",
+      "prompt": "Which countries share the island of Hispaniola?",
+      "expected": "Haiti and Dominican Republic.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nHispaniola is an island in the Caribbean Sea. It is the second largest island (after Cuba) of the West Indies, east of Cuba and west of Puerto Rico. It is the most populous island of the West Indies.\n\nSource: Simple English Wikipedia — Hispaniola (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10900997",
+      "evidence": {
+        "title": "Hispaniola",
+        "revision": "10900997",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10900997",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Geography",
+      "prompt": "What is a watershed?",
+      "expected": "Drainage area collecting water into common outlet, or drainage divide depending regional usage.",
+      "status": "explanation",
+      "response": "watershed\n1. (noun) an event marking a unique or important historical change of course or one on which important developments depend\n2. (noun) the entire geographical area drained by a river and its tributaries\n3. (noun) a ridge of land that separates two adjacent river systems",
+      "evidence": null
+    },
+    {
+      "discipline": "Engineering",
+      "prompt": "How do ball bearings reduce friction?",
+      "expected": "Rolling contact replaces sliding friction.",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question.",
+      "evidence": null
+    },
+    {
+      "discipline": "Engineering",
+      "prompt": "How does a transformer change voltage?",
+      "expected": "Electromagnetic induction and coil turns ratio.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nA transformer is a device that transfers electrical energy from one electrical circuit to another, without sharing any wires. This happens because the first circuit creates a magnetic field as its power rises and falls. The energy of the second circuit rises and falls with the first circuit, so there is no change in frequency between them. Transformers are an important part of electrical systems.\n\nSource: Simple English Wikipedia — Transformer (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10594654",
+      "evidence": {
+        "title": "Transformer",
+        "revision": "10594654",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10594654",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Engineering",
+      "prompt": "Why are I-beams efficient for bending?",
+      "expected": "Most material far from neutral axis, larger second moment of area.",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question.",
+      "evidence": null
+    },
+    {
+      "discipline": "Computing",
+      "prompt": "How does a checksum detect data corruption?",
+      "expected": "Compute checksum from data and compare with stored/transmitted checksum.",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question.",
+      "evidence": null
+    },
+    {
+      "discipline": "Computing",
+      "prompt": "What is a binary search?",
+      "expected": "Repeatedly halve a sorted search range.",
+      "status": "explanation",
+      "response": "binary search: Search algorithm for a sorted collection.\nHow it works: Compare the target to a middle element and repeatedly discard the impossible half of the remaining search interval.\nApplications: Lookup in sorted arrays.\nRelationship: O(log n) comparisons\nApplicability: Requires a sorted collection and suitable access.\nRelated concepts: algorithm, sorting.\nSource: RuleAI conceptual seed.",
+      "evidence": null
+    },
+    {
+      "discipline": "Language",
+      "prompt": "What is the origin of the word algebra?",
+      "expected": "Arabic al-jabr, associated with al-Khwarizmi.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nAlgebra is a part of mathematics. It uses variables to represent a value that is not yet known or can be replaced with any value. When an equals sign (=) is used, this is called an equation. A very simple equation using a variable is: . In this example, , or it could also be said that \" equals five\". This is called solving for .\n\nSource: Simple English Wikipedia — Algebra (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11061802",
+      "evidence": {
+        "title": "Algebra",
+        "revision": "11061802",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=11061802",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Art",
+      "prompt": "What is chiaroscuro in painting?",
+      "expected": "Strong contrasts of light and dark, creates volume or drama.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nArtists have developed many techniques to show light in paintings over time, like shading, chiaroscuro (using strong contrasts of light and dark), sfumato (soft transitions), and tenebrism (dramatic lighting). Light has been especially important in art styles like the Renaissance, Baroque, Impressionism, and Fauvism. When artists focus a lot on showing light in their work, it’s called “luminism.” This word is used for several styles, including Baroque tenebrism, Impressionism, and movements from the late 1800s to early 1900s, such as American, Belgian, and Valencian luminism.\n\nSource: Simple English Wikipedia — Light in painting (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10347658",
+      "evidence": {
+        "title": "Light in painting",
+        "revision": "10347658",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10347658",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Economics",
+      "prompt": "Why can inflation reduce purchasing power?",
+      "expected": "General increases in prices make same money buy less.",
+      "status": "unknown",
+      "response": "I cannot resolve the requested property or relationship.",
+      "evidence": null
+    },
+    {
+      "discipline": "Mathematics",
+      "prompt": "What is the sum of an arithmetic sequence from 1 to 100?",
+      "expected": "5050.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nIn mathematics, an arithmetic progression, or arithmetic sequence, is a sequence. The difference between each two terms which follow one another is always the same. This is different from a geometric progression, where the ratio of change between two terms is constant. If the initial term of an arithmetic progression is and the common difference is , then the -th term of the sequence ( ) is given by:\n\nSource: Simple English Wikipedia — Arithmetic progression (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9876939",
+      "evidence": {
+        "title": "Arithmetic progression",
+        "revision": "9876939",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=9876939",
+        "section": "Overview",
+        "direct": false
+      }
+    },
+    {
+      "discipline": "Music theory",
+      "prompt": "What is a musical octave?",
+      "expected": "Frequency ratio 2:1.",
+      "status": "explanation",
+      "response": "musical octave:\n1. (noun) a musical interval of eight tones",
+      "evidence": null
+    },
+    {
+      "discipline": "Agriculture",
+      "prompt": "Why do farmers rotate crops?",
+      "expected": "Soil fertility, break pest and disease cycles.",
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nCrop rotation is a practice used in farming. It involves the planting of different seeds on the same land in different years or seasons, using a set pattern of two, three, or sometimes four different crops. This technique helps replace the nutrients in the soil for the plants. It also reduces plant-specific pests on the land.\n\nSource: Simple English Wikipedia — Crop rotation (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10025479",
+      "evidence": {
+        "title": "Crop rotation",
+        "revision": "10025479",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10025479",
+        "section": "Overview",
+        "direct": false
+      }
+    }
+  ]
+}

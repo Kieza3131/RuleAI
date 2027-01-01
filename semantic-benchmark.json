@@ -14,24 +14,24 @@
       "d": "History",
       "q": "Who led the Haitian Revolution to independence in 1804?",
       "expected": "Jean-Jacques Dessalines",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe Haitian Revolution (1791–1804) was a conflict in the French colony of Saint-Domingue, leading to the abolition of slavery in Haiti and the formation of Haiti as the first modern republic ruled by Africans. It was the biggest slave rebellion since the Zanj rebellion agains the Abbasid Caliphate in Iraq, which also lasted 14 years. Its leaders were former slaves who decided to fight for freedom, like Toussaint L'ouverture, Cécile Fatiman, Dutty Boukman, and Jean-Jacques Dessalines. The Haitian Revolution led to Haiti being the second nation in the Americas (after the United States of America) formed from a European colony, and the first one to ban slavery.\n\nSource: Simple English Wikipedia — Haitian Revolution (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10188050"
     },
     {
       "suite": "previous-open-100",
       "d": "History",
       "q": "What was the purpose of the Silk Road?",
       "expected": "Trade and exchange between Asia and other regions",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe Silk Road was a group of trade routes across Asia that connected China with the Mediterranean region. It allowed Chinese traders to exchange things with Middle Eastern and Mediterranean traders.\n\nSource: Simple English Wikipedia — Silk Road (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10625978"
     },
     {
       "suite": "previous-open-100",
       "d": "History",
       "q": "What civilisation built Machu Picchu?",
       "expected": "Inca",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe Incas built the city on an Andes mountain ridge, 2430m above sea level. They lived there between 1200 and 1450 AD. Other people lived there before about 650 AD.\n\nSource: Simple English Wikipedia — Machu Picchu (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10876223"
     },
     {
       "suite": "previous-open-100",
@@ -46,24 +46,24 @@
       "d": "Geography",
       "q": "What river flows through Budapest?",
       "expected": "Danube",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nBudapest is the capital and largest city of Hungary. It was made as such in 1873. In that year, three towns on the River Danube, namely Buda, Óbuda (Old Buda) and Pest were united. About 1.7 million people live in the city. Its highest place is János Hill (527 m).\n\nSource: Simple English Wikipedia — Budapest (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10935975"
     },
     {
       "suite": "previous-open-100",
       "d": "Geography",
       "q": "Which country is Mount Kilimanjaro in?",
       "expected": "Tanzania",
-      "status": "unknown",
-      "response": "I cannot resolve the requested property or relationship."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nKilimanjaro (or Kilimanjaro, which means \"shining mountain\" in Swahili), formerly Kaiser-Wilhelm-Spitze, is a mountain in northeastern Tanzania. Kilimanjaro is the tallest free-standing mountain rise in the world, rising 4600 meters (15,000 ft) from the base, and is the highest peak in Africa at 5,895 meters (19,340 ft) and one of Seven Summits. It gives a dramatic view from the surrounding plains. Almost 85% of the ice cover on Kilimanjaro disappeared from October 1912 to June 2011.\n\nSource: Simple English Wikipedia — Mount Kilimanjaro (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10988702"
     },
     {
       "suite": "previous-open-100",
       "d": "Geography",
       "q": "Why are ocean tides periodic?",
       "expected": "Gravitational effects of Moon and Sun and Earth's rotation",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "explanation",
+      "response": "A tide is the periodic rising and falling of Earth's ocean surface caused mainly by the gravitational pull of the Moon acting on the oceans. Tides cause changes in the depth of marine and estuarine (river mouth) waters. Tides also make oscillating currents known as tidal streams (~'rip tides'). This means that being able to predict the tide is important for coastal navigation. The strip of seashore that is under water at high tide and exposed at low tide, called the intertidal zone, is an important ecological product of ocean tides.\n\nSource: Simple English Wikipedia — Tide (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10845589"
     },
     {
       "suite": "previous-open-100",
@@ -110,16 +110,16 @@
       "d": "Biography",
       "q": "Who developed the theory of continental drift?",
       "expected": "Alfred Wegener",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nContinental drift is a historical, scientific theory. The theory was first proposed by Abraham Ortelius in 1596. It was fully developed by the German geologist and meteorologist Alfred Wegener in 1915.\n\nSource: Simple English Wikipedia — Continental drift (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9422771"
     },
     {
       "suite": "previous-open-100",
       "d": "Biography",
       "q": "What did Johannes Gutenberg invent or develop in Europe?",
       "expected": "Movable-metal-type printing press",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nJohannes Gensfleisch zur Laden zum Gutenberg (more commonly known as Johannes Gutenberg) (1390s – 3 February 1468), was a German metal-worker and inventor. He is famous for his work in printing in the 1450s, and is specifically known for inventing typography.\n\nSource: Simple English Wikipedia — Johannes Gutenberg (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10878843"
     },
     {
       "suite": "previous-open-100",
@@ -190,8 +190,8 @@
       "d": "Math",
       "q": "Why is the derivative of a constant zero?",
       "expected": "The constant has no rate of change",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nIn multivariable calculus, the partial derivative of a function is the derivative of one variable in the function while supposing all other variables to act as constants whose derivative is zero. In other words, a partial derivative essentially holds all variables constant except the one being differentiated. Partial derivatives are often used in multivariable functions.\n\nSource: Simple English Wikipedia — Partial derivative (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10874588"
     },
     {
       "suite": "previous-open-100",
@@ -222,16 +222,16 @@
       "d": "Physics",
       "q": "What is the SI unit of electric current?",
       "expected": "Ampere",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nAn electric current is a flow of electric charge through a conductor. The equation of current is:\n\nSource: Simple English Wikipedia — Electric current (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9581807"
     },
     {
       "suite": "previous-open-100",
       "d": "Physics",
       "q": "Why can sound not travel through a vacuum?",
       "expected": "Requires material medium",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nA vacuum is a place where there is no matter, not even air. Sound cannot move in a vacuum. No place has a perfect vacuum, because a small number of particles remain, even in outer space.\n\nSource: Simple English Wikipedia — Vacuum (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10644071"
     },
     {
       "suite": "previous-open-100",
@@ -246,16 +246,16 @@
       "d": "Chemistry",
       "q": "What is the chemical formula of sodium bicarbonate?",
       "expected": "NaHCO3",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "explanation",
+      "response": "Sodium bicarbonate, also known as sodium hydrogen carbonate, baking soda, bicarb, or bicarbonate of soda is a chemical compound with the chemical formula NaHCO 3 . The elements within it are sodium, hydrogen, carbon, oxygen. It is a white crystalline powder.\n\nSource: Simple English Wikipedia — Sodium bicarbonate (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10876680"
     },
     {
       "suite": "previous-open-100",
       "d": "Chemistry",
       "q": "What is the difference between a compound and a mixture?",
       "expected": "Chemically bonded fixed proportions versus physical combination",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nIn chemistry, a mixture is a substance that is made up of two or more simpler substances. These substances can be chemical elements or compounds. A mixture can be made of liquids, solids, or gases.\n\nSource: Simple English Wikipedia — Mixture (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10423695"
     },
     {
       "suite": "previous-open-100",
@@ -278,8 +278,8 @@
       "d": "Chemistry",
       "q": "Why does iron rust in wet air?",
       "expected": "Oxidation with oxygen and water",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "explanation",
+      "response": "Rust is a type of corrosion. It happens to iron and its alloys when it is exposed to air or water for a long time. Rust slowly decomposes iron into other chemicals, because of a reaction with the oxygen molecules. Both air and water are needed for rust. Almost all metals corrode but they can be protected by covering with paint, a coating of oil or grease or even plastic. Sacrificial protection or industrial galvanizing can also work. Alloys (mixes of metals) such as stainless steel, rust more slowly than pure iron. When iron rusts, it becomes red or brown, and the metal eventually decays.\n\nSource: Simple English Wikipedia — Rust (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10439457"
     },
     {
       "suite": "previous-open-100",
@@ -294,8 +294,8 @@
       "d": "Biology",
       "q": "List the four bases in DNA.",
       "expected": "Adenine thymine cytosine guanine",
-      "status": "unknown",
-      "response": "No verified list or classification for “four bases in dna” in the installed knowledge."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nGenes encoded in DNA are transcribed into messenger RNA (mRNA) by proteins such as RNA polymerase. Mature mRNA is then used as a template for protein synthesis by the ribosome. Ribosomes read codons, 'words' made of three base pairs that tell the ribosome which amino acid to add. The ribosome scans along an mRNA, reading the code while it makes protein. Another RNA called tRNA helps match the right amino acid to each codon.\n\nSource: Simple English Wikipedia — DNA (Protein synthesis). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10998159"
     },
     {
       "suite": "previous-open-100",
@@ -310,8 +310,8 @@
       "d": "Biology",
       "q": "Why are fungi not classified as plants?",
       "expected": "Heterotrophic, different cell walls and no photosynthesis",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThere are about 25,000 species that have been classified in the deuteromycota and many are basidiomycota or ascomycota. Fungi producing the antibiotic penicillin and those that cause athlete's foot and yeast infections are imperfect fungi. In addition, there are a number of edible imperfect fungi, including the ones that provide the distinctive characteristics of Roquefort and Camembert cheese. Some fungi which are used to develop immunosuppressant drugs, are imperfect fungi. Other imperfect fungi are used for insect pest control.\n\nSource: Simple English Wikipedia — Fungi imperfecti (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10634829"
     },
     {
       "suite": "previous-open-100",
@@ -326,32 +326,32 @@
       "d": "Astronomy",
       "q": "What planet has the Great Red Spot?",
       "expected": "Jupiter",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe Great Red Spot is a hurricane on the surface of the planet Jupiter. It is so big that two or three Earths could fit inside it. It has been going on for at least 340 years.\n\nSource: Simple English Wikipedia — Great Red Spot (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11074854"
     },
     {
       "suite": "previous-open-100",
       "d": "Astronomy",
       "q": "What is a light-year a measure of?",
       "expected": "Distance",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nA light year (symbol: ly) is the distance that light travels in empty space in one year. Since the speed of light is about 300,000 km per second (about 186,000 miles per second), then a light year is 9.46 trillion kilometers (about 5.87 trillion miles), for AU, one light year is 63,241 AU. A light year is not a length of time.\n\nSource: Simple English Wikipedia — Light year (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10841941"
     },
     {
       "suite": "previous-open-100",
       "d": "Astronomy",
       "q": "Why do lunar eclipses occur?",
       "expected": "Earth blocks sunlight reaching the Moon",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "explanation",
+      "response": "A total lunar eclipse happened at the Moon's descending node of orbit on Friday, March 14, 2025, with an umbral magnitude of 1.1804. A lunar eclipse occurs when the Moon moves into the Earth's shadow, causing the Moon to be black, red or orange. A total lunar eclipse happens when the Moon entirely passes into the Earth's umbral shadow. Unlike a total solar eclipse, which can only be viewed from a very small area of the world, a lunar eclipse may be seen from anywhere on the night side of Earth. A total lunar eclipse can last up to nearly two hours, while a total solar eclipse lasts only a few minutes at any given place, because the Moon's shadow is smaller.\n\nSource: Simple English Wikipedia — March 2025 lunar eclipse (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10870863"
     },
     {
       "suite": "previous-open-100",
       "d": "Astronomy",
       "q": "What is the closest star to the Sun?",
       "expected": "Proxima Centauri",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\n\"Staring at the Sun\" is a 1997 song by Irish rock band U2. It is the second single from their ninth studio album Pop. It went to number 1 in Canada and Ireland and went to the top ten in Finland, Ireland, Italy, New Zealand, Norway, Scotland and the United Kingdom.\n\nSource: Simple English Wikipedia — Staring at the Sun (U2 song) (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=8727093"
     },
     {
       "suite": "previous-open-100",
@@ -366,8 +366,8 @@
       "d": "Engineering",
       "q": "What is the difference between torque and force?",
       "expected": "Turning moment versus push or pull",
-      "status": "unknown",
-      "response": "I cannot resolve the requested concept precisely."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nIn physics, torque is the tendency of a force to turn or twist. If a force is used to begin to spin an object, or to stop an object from spinning, a torque is made.\n\nSource: Simple English Wikipedia — Torque (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11039426"
     },
     {
       "suite": "previous-open-100",
@@ -422,24 +422,24 @@
       "d": "Computing",
       "q": "Why does a hash table need collision handling?",
       "expected": "Different keys may map to the same bucket",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nAlternative data structures can be used for chains instead of linked lists. By using a self-balancing tree, for example, the theoretical worst-case time of a hash table can be brought down to O(log n) rather than O(n). However, since each list is intended to be short, this approach is usually inefficient unless the hash table is designed to run at full capacity or there are unusually high collision rates, as might occur in input designed to cause collisions. Dynamic arrays can also be used to decrease space overhead and improve cache performance when records are small.\n\nSource: English Wikibooks — Data Structures/Hash Tables (Chaining). Adapted text, CC BY-SA 4.0. https://en.wikibooks.org/w/index.php?oldid=4665700"
     },
     {
       "suite": "previous-open-100",
       "d": "Computing",
       "q": "What is the binary representation of decimal 13?",
       "expected": "1101",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nBinary coded decimal is a way to encode numbers. The number is first split into digits, and each digit is then encoded in binary. This will result in a code from 0 0 0 0 (for \"0\") to \"1 0 0 1\" (for 9). The other codes (1010 to 1 1 1 1, representing the numbers 10 to 15) are not valid.\n\nSource: Simple English Wikipedia — Binary coded decimal (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=7136415"
     },
     {
       "suite": "previous-open-100",
       "d": "Computing",
       "q": "What is a database foreign key?",
       "expected": "Column or set of columns referencing a key in another or the same table",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nIn a database, a table is a way of laying out information in columns and rows. A common way to use this data is through SQL. The columns identify attributes, the rows are items of data. Usually there is a subset of columns which uniquely identifies the row. When talking about databases, this is called a primary key.\n\nSource: Simple English Wikipedia — Table (database) (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10767651"
     },
     {
       "suite": "previous-open-100",
@@ -462,8 +462,8 @@
       "d": "Anatomy",
       "q": "Which chamber of the heart pumps blood to the body?",
       "expected": "Left ventricle",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nIn humans, the four chambers are two atria and two ventricles. Atria is talking about two chambers; atrium is talking about one chamber. There is a right atrium and right ventricle. These get blood that comes to the heart. They pump this blood to the lungs. In the lungs blood picks up oxygen and drops (gets rid of) carbon dioxide. Blood from the lungs goes to the left atrium and ventricle. The left atrium and ventricle send the blood out to the body. The left ventricle works six times harder than the right ventricle because it carries oxygenated blood.\n\nSource: Simple English Wikipedia — Heart (Structure). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11049517"
     },
     {
       "suite": "previous-open-100",
@@ -558,24 +558,24 @@
       "d": "Civics",
       "q": "Where is the headquarters of the United Nations?",
       "expected": "New York City",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe headquarters of the United Nations is a group of buildings in New York City. The complex has served as the official headquarters of the United Nations since its completion in 1952. It is located in the Turtle Bay neighborhood of the borough of Manhattan, on spacious grounds overlooking the East River.\n\nSource: Simple English Wikipedia — Headquarters of the United Nations (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9350834"
     },
     {
       "suite": "previous-open-100",
       "d": "Materials",
       "q": "Why is stainless steel resistant to corrosion?",
       "expected": "Chromium forms passive oxide film",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "explanation",
+      "response": "Corrosion is the breakdown of materials due to chemical reactions. It is usually oxidation with air molecules and often in the presence of water. Corrosion also occurs when an acidic/basic corrosive substance touches another material. When a material corrodes, its physical properties change. Problems with corrosion are mostly with metal, though other materials can corrode. Corrosion is a form of erosion. Some materials, such as stainless steel or Noble metal s, are highly resistant to corrosion. Metals that may corrode can be protected by plating, painting, and other means.\n\nSource: Simple English Wikipedia — Corrosion (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11024444"
     },
     {
       "suite": "previous-open-100",
       "d": "Materials",
       "q": "What is brass made from?",
       "expected": "Copper and zinc",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nA brass band is a musical group that is made up of only brass instruments (such as the trumpet, tuba, and trombone) and a drum section.\n\nSource: Simple English Wikipedia — Brass band (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9409939"
     },
     {
       "suite": "previous-open-100",
@@ -630,8 +630,8 @@
       "d": "Arts",
       "q": "Who wrote the novel Frankenstein?",
       "expected": "Mary Shelley",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nFrankenstein; or, The Modern Prometheus is a gothic novel written by Mary Shelley. It is about a creature produced by a strange scientific experiment. Shelley started writing the story when she was nineteen. It was published when she was twenty-one. The first edition was published anonymously in London in 1818. Shelley's name appears on the second edition, published in France in 1823.\n\nSource: Simple English Wikipedia — Frankenstein (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10900346"
     },
     {
       "suite": "previous-open-100",
@@ -646,16 +646,16 @@
       "d": "Environment",
       "q": "What causes acid rain?",
       "expected": "Sulfur dioxide and nitrogen oxides forming acids",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nAcid rain can have harmful effects on plants, animals and humans. It is caused when gaseous compounds of ammonium, carbon, nitrogen, and sulphur are released into the atmosphere. The wind carries the gases high into the sky. There the compounds react with the water in the atmosphere and acids are made. In 1852, Robert Angus Smith showed the relationship between acid rain and atmospheric pollution in Manchester. He coined the term \"acid rain\" in 1872.\n\nSource: Simple English Wikipedia — Acid rain (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11011622"
     },
     {
       "suite": "previous-open-100",
       "d": "Environment",
       "q": "Why do wetlands reduce flooding?",
       "expected": "Store water and slow runoff",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nBangweulu, which means \"where the water sky meets the sky\", is found mostly within Zambia's Northern Province and known by the Ramsar Convention as one of the world's most important wetlands. The region has flood-plains, seasonally flooded grasslands, woodlands, and reeds that support a lot of crocodiles, fish, and water birds. Some mammals in the Bangweulu Wetlands are buffalo, zebra, elephants, hippopotamus, hyenas, jackals, lechwe, sable antelope, and sitatunga. Millions of straw-coloured fruit bats go to Bangweulu's Mushitu swamp forest, in Kasanka National Park. In 2016, African Parks partnered with Fondation Segré to help 600 animals, including hartebeest, impala, and puku, into the wetlands.\n\nSource: Simple English Wikipedia — Bangweulu Wetlands (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9629102"
     },
     {
       "suite": "previous-open-100",
@@ -678,8 +678,8 @@
       "d": "Environment",
       "q": "What is a carbon sink?",
       "expected": "Reservoir absorbing more carbon than it releases",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "explanation",
+      "response": "A carbon sink is a natural or artificial reservoir that stores carbon-containing chemical compounds for a long period. Carbon sinks absorb more carbon than they release.\n\nSource: Simple English Wikipedia — Carbon sink (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9234886"
     },
     {
       "suite": "previous-open-100",
@@ -718,16 +718,16 @@
       "d": "Psychology",
       "q": "What does cognitive dissonance mean?",
       "expected": "Discomfort from inconsistent beliefs attitudes or behaviour",
-      "status": "unknown",
-      "response": "No exact dictionary entry for “cognitive dissonance”."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nCognitive dissonance is a concept in social psychology. People who hold conflicting (very different) ideas, beliefs or values at the same time often feel cognitive dissonance. In this state, people may feel surprise, dread, guilt, anger, or embarrassment. Reacting to this bad feeling, people have a motivational drive (want) to reduce dissonance.\n\nSource: Simple English Wikipedia — Cognitive dissonance (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11044562"
     },
     {
       "suite": "previous-open-100",
       "d": "Everyday",
       "q": "Why does salt melt ice?",
       "expected": "Lowers freezing point of water",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nMelting is the process of changing something from a solid into a liquid (like metal into liquid metal). It is the opposite of freezing. The temperature at which something begins to melt is called its melting point. When an object is heated, the object's particles begin to move faster and faster until the structured particles are freed. Now it is a liquid. It is a solid that is turning into a liquid. Ice takes longer to melt if it is in cold water, because the water is near the melting point. It melts more quickly in warm water, far from the melting point.\n\nSource: Simple English Wikipedia — Melting (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10739604"
     },
     {
       "suite": "previous-open-100",
@@ -750,24 +750,24 @@
       "d": "Everyday",
       "q": "What causes bread dough with yeast to rise?",
       "expected": "Yeast produces carbon dioxide during fermentation",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nA particular species of yeast, Saccharomyces cerevisiae, has been used for thousands of years. It is used for baking bread because the yeast makes carbon dioxide as a by-product of it eating sugar, which helps the bread rise (leaven). Yeast is also used for making beer and other alcoholic drinks by a process known as fermentation. This process produces both ethyl alcohol and carbon dioxide. Ethanol is also used as fuel, and to make other organic chemicals.\n\nSource: Simple English Wikipedia — Yeast (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10983685"
     },
     {
       "suite": "previous-open-100",
       "d": "Everyday",
       "q": "Why does a pressure cooker cook faster?",
       "expected": "Increased pressure raises boiling temperature",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "explanation",
+      "response": "As the liquid in the cooker gets hot, pressure rises. Higher pressure results in a higher boiling point. Pressure cookers allow cooking at higher temperatures, which allows faster cooking.\n\nSource: Simple English Wikipedia — Pressure cooker (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9755829"
     },
     {
       "suite": "previous-open-100",
       "d": "CAD",
       "q": "What is a sketch constraint in computer-aided design?",
       "expected": "Rule restricting geometry relationships or dimensions",
-      "status": "unknown",
-      "response": "I cannot resolve the requested concept precisely."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nComputer-aided design (CAD) is the use of computer software to help create, change, analyse or optimize designs. It is meant to help the designer create better quality, more precise, and neater designs. It also helps improve communication of the design by creating documentation for it as well as a database for manufacturing. CAD is used in many places such as architecture and product design.\n\nSource: Simple English Wikipedia — Computer-aided design (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10936405"
     },
     {
       "suite": "previous-open-100",
@@ -806,8 +806,8 @@
       "d": "History",
       "q": "When did the Suez Canal open?",
       "expected": "1869",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe Suez Canal (Arabic: قناة السويس, Qanā al-Suways, French: Le Canal de Suez) is a canal in Egypt. It lies west of the Sinai Peninsula. The canal is 163 km long (101 miles) and, at its narrowest point, 200 m wide (656 ft). It runs between Port Said (Būr Sa'īd) on the Mediterranean Sea, and Suez (al-Suways) on the Red Sea. It was built by a French company. The canal was started in 1859 and finished in 1869.\n\nSource: Simple English Wikipedia — Suez Canal (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=9853128"
     },
     {
       "suite": "unseen-40",
@@ -878,8 +878,8 @@
       "d": "Math",
       "q": "How many permutations are there of 5 distinct objects?",
       "expected": "120",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nA permutation can be changed into another permutation by simply switching two or more of the objects. For example, the way four people can sit in a car is a permutation. If some of them chose different seats, then it would be a different permutation.\n\nSource: Simple English Wikipedia — Permutation (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=8273452"
     },
     {
       "suite": "unseen-40",
@@ -910,8 +910,8 @@
       "d": "Physics",
       "q": "How is power related to work and time?",
       "expected": "Work divided by time",
-      "status": "unknown",
-      "response": "I cannot establish a supported relationship between the requested concepts."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe Browning Hi-Power has many other names such as the HP, BAP, BHP, GP, P-35, and HP-35. It was called the \"Hi-Power\" because it could hold a large number of bullets. It could hold 13 9mm bullets when other pistols at the time held far fewer. For example, the Luger only held 8 bullets and the M1911 only held 7.\n\nSource: Simple English Wikipedia — Browning Hi-Power (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10499069"
     },
     {
       "suite": "unseen-40",
@@ -926,8 +926,8 @@
       "d": "Chemistry",
       "q": "Why does distilled water conduct electricity poorly?",
       "expected": "Very few dissolved ions",
-      "status": "unknown",
-      "response": "I cannot resolve the requested property or relationship."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nWater and electricity don’t mix. Mixing water with electricity is dangerous, because water conducts electricity. Water and electricity create a combination that can cause injury or death. Salt water, tap water, and mineral water are good conductors of electricity. Salt water, tap water, or mineral water can help electricity flow. Since the nineteenth century, electricity has been used in every part of our lives. Until then, it was just a curiosity seen in the lightning of a thunderstorm. Electrical items should be kept away from water.\n\nSource: Simple English Wikipedia — Electricity (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11055145"
     },
     {
       "suite": "unseen-40",
@@ -950,8 +950,8 @@
       "d": "Astronomy",
       "q": "Which planet is closest to the Sun?",
       "expected": "Mercury",
-      "status": "unknown",
-      "response": "I cannot resolve the requested property or relationship."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nThe planets are made of elements that are very different from the Sun (which is mostly hydrogen). The Sun is mostly made up of hydrogen, with some helium. Its energy comes from converting hydrogen to helium. In contrast, the planets are mostly made up of larger atoms and molecules which could not have come from the Sun. The materials of planets must have come from another source or sources. Those sources were atoms made in earlier supernovae explosions near the Sun's path as it moved through its part of the Milky Way. The material captured by the Sun's gravity formed the planets. The same thing happened in other planetary systems in the galaxy.\n\nSource: Simple English Wikipedia — Planet (Origin of the planets). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11021719"
     },
     {
       "suite": "unseen-40",
@@ -998,8 +998,8 @@
       "d": "Anatomy",
       "q": "What is the role of red blood cells?",
       "expected": "Transport oxygen",
-      "status": "unknown",
-      "response": "I cannot resolve the requested concept precisely."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nRed blood cells (also known as RBCs, red blood corpuscles or erythrocytes) are cells in the blood which transport oxygen. In women, there are about 4.8 million red blood cells per microliter of blood. In men, there are 5.4 million red blood cells per microliter of blood. Red blood cells are red because they have hemoglobin in them. Quantity of Red Blood Cells in the Human Body. The average male adult has about 5 million red blood cells per cubic millimeter of blood, while the average female adult has about 4.5 million red blood cells per cubic millimeter of blood. This may vary by about 300,000 to 500,000 red blood cells.\n\nSource: Simple English Wikipedia — Red blood cell (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11074980"
     },
     {
       "suite": "unseen-40",
@@ -1022,8 +1022,8 @@
       "d": "Materials",
       "q": "What is the main component of bronze?",
       "expected": "Copper",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nBronze is still used to make many parts of machines. We use bronze when the part must last for a long time around water and air, or must not wear away. The main things that are made out of it are pump parts, bearings, bells, electrical components, gears, valves, and other things.\n\nSource: Simple English Wikipedia — Bronze (Current use). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10559928"
     },
     {
       "suite": "unseen-40",
@@ -1118,8 +1118,8 @@
       "d": "Physics",
       "q": "What is the difference between speed and velocity?",
       "expected": "Scalar versus vector",
-      "status": "unknown",
-      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+      "status": "partial",
+      "response": "Related local evidence; I cannot confirm a complete answer to this question.\n\nIn physics, the angular velocity specifies the angular speed at which an object is rotating along with the direction in which it is rotating.\n\nSource: Simple English Wikipedia — Angular velocity (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10795627"
     }
   ]
 }

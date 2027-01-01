@@ -1,0 +1,3 @@
+# Explanatory corpus
+
+Adapted from Simple English Wikipedia and English Wikibooks, Wikimedia contributors. The extracted and markup-cleaned text and derived corpus are distributed under Creative Commons Attribution-ShareAlike 4.0 International: https://creativecommons.org/licenses/by-sa/4.0/ . Each document includes its source project, article title and revision ID; authors are credited through the article and its history. Source dumps and SHA-256 hashes are recorded in manifest.json. This corpus does not change the licence of the separate RuleAI software or previous independently sourced atlas.
