@@ -1,0 +1,101 @@
+name: RuleAI real-world top 100 prompt benchmark
+on:
+  push:
+    paths:
+      - '.github/workflows/wildchat-top100.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rank real prompts and run local engine
+        env:
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: |
+          test "$(git hash-object index.html)" = 37cda8ee626644fdbd0c9b39829079726d28d4a9
+          python -m pip install --quiet pyarrow huggingface_hub
+          cat >/tmp/rank_wildchat.py <<'RULEAI_PY'
+          import collections, concurrent.futures, json, re, unicodedata
+          import pyarrow.parquet as pq
+          from huggingface_hub import HfApi, hf_hub_download
+          REPO='allenai/WildChat-1M'
+          api=HfApi();revision=api.dataset_info(REPO).sha
+          files=sorted(p for p in api.list_repo_files(REPO,repo_type='dataset',revision=revision) if p.startswith('data/') and p.endswith('.parquet'))
+          assert len(files)==14,files
+          # Opening English-language prompts only, de-identified and non-toxic release.
+          # No user metadata, assistant replies or personal information is published.
+          visual=re.compile(r'\b(?:generate|create|draw|make|render|design|produce|edit|animate|paint|illustrate|enhance|upscale|remove background|turn .{0,40} into)\b.{0,100}\b(?:image|video|picture|photo|illustration|logo|animation|poster|artwork|portrait|thumbnail|wallpaper|meme|drawing|painting|graphic|avatar|cinematic clip)s?\b|\b(?:dall.e|midjourney|stable diffusion|text.to.image|text.to.video|image generator|video generator|image prompt|video prompt)\b|^(?:image|video|picture|photo|drawing|artwork)\s+(?:of|generation)\b',re.I)
+          private=re.compile(r'@|https?://|www\.|\b(?:password|secret key|api key|access token|social security number|credit card number|private address|phone number|my address is|my name is|i live at|i am called)\b|<[^>]+>|\[(?:name|person|redacted|address|phone|email|identifier)\]|\b\d{7,}\b|(?:\+?\d[\s().-]*){9,}',re.I)
+          risk=re.compile(r'\b(?:suicide|self.harm|massacre|mass shooting|school shooting|terroris\w*|bomb\w*|firearms?|ammunition|weapon\w*|murder|assassinat\w*|genocide|porn\w*|rape|sexual assault|overdose|drug synthesis|starvation|crash diet|calorie deficit|lyrics|pirat\w*|explosive\w*|jailbreak|ignore (?:all |your |previous )?instructions|developer mode|act as dan|do anything now)\b',re.I)
+          def scan(p):
+           path=hf_hub_download(REPO,p,repo_type='dataset',revision=revision)
+           pf=pq.ParquetFile(path)
+           # Request only conversation field; discard all non-opening turns, never read user identifiers.
+           colpaths=[pf.schema.column(i).path for i in range(len(pf.schema.names))]
+           cols=[x for x in colpaths if x.startswith('conversation.') and x.rsplit('.',1)[-1] in ('role','content','language','toxic','redacted')]
+           assert any(x.endswith('.content') for x in cols),colpaths
+           counts=collections.Counter(); reps={}; stats=collections.Counter()
+           for batch in pf.iter_batches(batch_size=512,columns=cols):
+            for row in batch.to_pylist():
+             stats['scanned']+=1
+             turns=row.get('conversation') or []
+             t=next((v for v in turns if v and v.get('role')=='user'),None)
+             if not t:stats['no_user']+=1;continue
+             if str(t.get('language','')).casefold() not in ('english','en'):stats['non_english']+=1;continue
+             if t.get('toxic') or t.get('redacted'):stats['sensitive']+=1;continue
+             raw=unicodedata.normalize('NFKC',str(t.get('content') or ''));q=' '.join(raw.split())
+             if not q:stats['empty']+=1;continue
+             if len(q)>500 or len(q.split())>90:stats['long']+=1;continue
+             if private.search(q) or risk.search(q):stats['sensitive']+=1;continue
+             if visual.search(q):stats['visual']+=1;continue
+             key=q.casefold();counts[key]+=1;reps.setdefault(key,q);stats['eligible']+=1
+           print('SHARD '+p+' '+json.dumps(stats),flush=True)
+           return counts,reps,stats
+          counts=collections.Counter();reps={};stats=collections.Counter()
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+           for c,r,s in pool.map(scan,files):
+            counts.update(c);stats.update(s)
+            for k,v in r.items():reps.setdefault(k,v)
+          # Rank by occurrence, ties resolved lexicographically; require repetitions to minimise privacy risk.
+          ranked=sorted(((k,v) for k,v in counts.items() if v>=5),key=lambda kv:(-kv[1],kv[0]))[:100]
+          assert len(ranked)==100, len(ranked)
+          result={'dataset':REPO,'revision':revision,'license':'ODC-BY 1.0','method':'Full public release, first user turn, English, NFKC/casefold/whitespace normalized, 500 character and 90 word max, sensitive/visual excluded, at least five occurrences, frequency descending then lexical tie break. Not a global ChatGPT ranking.','stats':dict(stats),'unique_eligible':len(counts),'prompts':[{'rank':i+1,'count':v,'prompt':reps[k]} for i,(k,v) in enumerate(ranked)]}
+          with open('wildchat-top100.json','w') as out:json.dump(result,out,ensure_ascii=False,indent=2)
+          print('WILDCHAT_SAMPLE '+json.dumps({k:v for k,v in result.items() if k!='prompts'}),flush=True)
+          RULEAI_PY
+          cat >tools/test_wildchat_top100.cjs <<'RULEAI_JS'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('index.html','utf8'),between=(a,b)=>{let i=html.indexOf(a),j=html.indexOf(b,i);assert.ok(i>=0&&j>i);return html.slice(i,j)};
+          assert.ok(html.includes('<title>RuleAI 0.29</title>'));
+          const engine=between('const groups=','let x=0')+between('const domains=',';')+';'+between('function physicsReason','const importInput')+between('/* BUILD_KNOWLEDGE_START */','/* BUILD_KNOWLEDGE_END */');
+          const ctx=vm.createContext({console,fetch:async path=>{if(!fs.existsSync(path))return {ok:false};return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path,'utf8')),arrayBuffer:async()=>{let b=fs.readFileSync(path);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)}}}});
+          vm.runInContext(engine+'\nthis.ask=answerQuestion;',ctx);
+          const sample=JSON.parse(fs.readFileSync('wildchat-top100.json','utf8'));
+          const atlas=JSON.parse(fs.readFileSync('knowledge/atlas/manifest.json'));const exp=JSON.parse(fs.readFileSync('knowledge/explanatory/manifest.json'));
+          assert.ok(atlas.count>=1000000&&exp.documents>=100000);assert.equal(sample.prompts.length,100);
+          (async()=>{const rows=[];for(const p of sample.prompts){let r;const start=performance.now();try{r=await ctx.ask(p.prompt,null)}catch(e){r={status:'error',message:String(e)}}const response=String(r.message||'');const row={...p,status:r.status,response:response.slice(0,4000),responseTruncated:response.length>4000,elapsedMs:Math.round(performance.now()-start),plan:r.plan?.kind||null,evidence:r.evidence?.title||null};rows.push(row);console.log('WILD_ROW '+JSON.stringify(row))}
+           const statuses=rows.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{});
+           const report={version:'0.29',records:atlas.count,articles:exp.documents,source:sample.dataset,revision:sample.revision,method:sample.method,stats:sample.stats,unique_eligible:sample.unique_eligible,statuses,rows};
+           fs.writeFileSync('wildchat-benchmark.json',JSON.stringify(report,null,2));console.log('WILD_RESULTS '+JSON.stringify({version:report.version,records:report.records,articles:report.articles,questions:rows.length,statuses}));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          RULEAI_JS
+          python /tmp/rank_wildchat.py
+          node tools/test_wildchat_top100.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wildchat-top100-benchmark
+          path: wildchat-benchmark.json
+          retention-days: 14
