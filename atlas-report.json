@@ -1,0 +1,212 @@
+{
+  "records": 1593621,
+  "coreBytes": 101991744,
+  "metadataBytes": 61921029,
+  "pass": 48,
+  "total": 68,
+  "follow": true,
+  "stats": {
+    "Physics": {
+      "pass": 4,
+      "total": 5
+    },
+    "Mathematics": {
+      "pass": 5,
+      "total": 6
+    },
+    "Chemistry": {
+      "pass": 2,
+      "total": 3
+    },
+    "Biology": {
+      "pass": 2,
+      "total": 3
+    },
+    "Engineering": {
+      "pass": 4,
+      "total": 5
+    },
+    "Computing": {
+      "pass": 2,
+      "total": 3
+    },
+    "Medicine": {
+      "pass": 2,
+      "total": 3
+    },
+    "Astronomy": {
+      "pass": 2,
+      "total": 3
+    },
+    "Geography": {
+      "pass": 2,
+      "total": 3
+    },
+    "History": {
+      "pass": 2,
+      "total": 3
+    },
+    "Language": {
+      "pass": 2,
+      "total": 3
+    },
+    "Psychology": {
+      "pass": 2,
+      "total": 3
+    },
+    "Economics": {
+      "pass": 2,
+      "total": 3
+    },
+    "Law and civics": {
+      "pass": 2,
+      "total": 3
+    },
+    "Materials": {
+      "pass": 2,
+      "total": 3
+    },
+    "Arts": {
+      "pass": 2,
+      "total": 3
+    },
+    "Environmental science": {
+      "pass": 2,
+      "total": 3
+    },
+    "Philosophy": {
+      "pass": 2,
+      "total": 3
+    },
+    "Everyday knowledge": {
+      "pass": 2,
+      "total": 3
+    },
+    "CAD and spatial geometry": {
+      "pass": 3,
+      "total": 4
+    }
+  },
+  "failures": [
+    {
+      "d": "Physics",
+      "q": "why do heavier objects not necessarily fall faster",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Mathematics",
+      "q": "why does a negative times a negative produce a positive",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Chemistry",
+      "q": "why does sodium chloride dissolve in water",
+      "status": "unknown",
+      "message": "I cannot resolve the requested property or relationship."
+    },
+    {
+      "d": "Biology",
+      "q": "how does a ribosome translate messenger RNA",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Engineering",
+      "q": "what causes fatigue cracks under cyclic loading",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Computing",
+      "q": "how does a compiler optimize a loop",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Medicine",
+      "q": "how does the kidney regulate acid base balance",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Astronomy",
+      "q": "why does the moon show phases",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Geography",
+      "q": "what causes ocean currents",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "History",
+      "q": "why did the printing press spread ideas",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Language",
+      "q": "how does a metaphor differ from a simile",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Psychology",
+      "q": "what causes the spacing effect",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Economics",
+      "q": "how do interest rates affect bond prices",
+      "status": "unknown",
+      "message": "I cannot establish a supported relationship between the requested concepts."
+    },
+    {
+      "d": "Law and civics",
+      "q": "how does judicial review work",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Materials",
+      "q": "why does work hardening strengthen a metal",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Arts",
+      "q": "how does chiaroscuro create depth",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Environmental science",
+      "q": "what causes eutrophication",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Philosophy",
+      "q": "what is the difference between validity and soundness",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "Everyday knowledge",
+      "q": "how does a heat pump heat a house",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "d": "CAD and spatial geometry",
+      "q": "how does a fillet differ from a chamfer",
+      "status": "unknown",
+      "message": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    }
+  ]
+}
