@@ -1,0 +1,10 @@
+{
+  "version": "0.27",
+  "engineCommit": "be3fa384c8b258469928fccfbcc765cf881d7867",
+  "features": [
+    "local CAD mesh generation",
+    "interactive model preview",
+    "STL and OpenSCAD export"
+  ],
+  "verifiedCADCases": 15
+}
