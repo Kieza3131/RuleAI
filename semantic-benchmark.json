@@ -1,0 +1,1125 @@
+{
+  "records": 1593621,
+  "results": [
+    {
+      "suite": "previous-open-100",
+      "d": "History",
+      "q": "When did the Berlin Wall fall?",
+      "expected": "9 November 1989",
+      "status": "explanation",
+      "response": "Fall of the Berlin Wall: 9 November 1989."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "History",
+      "q": "Who led the Haitian Revolution to independence in 1804?",
+      "expected": "Jean-Jacques Dessalines",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "History",
+      "q": "What was the purpose of the Silk Road?",
+      "expected": "Trade and exchange between Asia and other regions",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "History",
+      "q": "What civilisation built Machu Picchu?",
+      "expected": "Inca",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "History",
+      "q": "Why did movable-type printing change Europe?",
+      "expected": "Mass production of books, wider access to information",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Geography",
+      "q": "What river flows through Budapest?",
+      "expected": "Danube",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Geography",
+      "q": "Which country is Mount Kilimanjaro in?",
+      "expected": "Tanzania",
+      "status": "unknown",
+      "response": "I cannot resolve the requested property or relationship."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Geography",
+      "q": "Why are ocean tides periodic?",
+      "expected": "Gravitational effects of Moon and Sun and Earth's rotation",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Geography",
+      "q": "Name three countries in the Andes.",
+      "expected": "Any three of Argentina Bolivia Chile Colombia Ecuador Peru Venezuela",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Geography",
+      "q": "Which continent contains the Atacama Desert?",
+      "expected": "South America",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Biography",
+      "q": "Where was Marie Curie born?",
+      "expected": "Warsaw",
+      "status": "explanation",
+      "response": "Marie Curie — birthplace: Warsaw."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Biography",
+      "q": "What was Ada Lovelace known for?",
+      "expected": "Early computer algorithm for Babbage's Analytical Engine",
+      "status": "partial",
+      "response": "Ada Lovelace\nOccupation: Mathematician\nBorn: 1815-12-10 — London\nDied: 1852-11-27 — Marylebone\nDetailed life and career milestones are not recorded in this package."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Biography",
+      "q": "When was Nelson Mandela born?",
+      "expected": "18 July 1918",
+      "status": "explanation",
+      "response": "Nelson Mandela — birth: 1918-07-18."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Biography",
+      "q": "Who developed the theory of continental drift?",
+      "expected": "Alfred Wegener",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Biography",
+      "q": "What did Johannes Gutenberg invent or develop in Europe?",
+      "expected": "Movable-metal-type printing press",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Language",
+      "q": "What does ephemeral mean?",
+      "expected": "Short-lived or lasting for a brief time",
+      "status": "explanation",
+      "response": "ephemeral\n1. (adjective) lasting a very short time\n2. (noun) anything short-lived, as an insect that lives only for a day in its winged form"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Language",
+      "q": "What is the plural of criterion?",
+      "expected": "Criteria",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Language",
+      "q": "Where does the word democracy come from?",
+      "expected": "Greek demos people and kratos rule",
+      "status": "explanation",
+      "response": "Recorded origin paths (English → source forms):\ndemocracy → -cracy (English)\ndemocracy → demo- (English) → δῆμος (Ancient Greek)\ndemocracy → democratie (French, Middle (ca.1400-1600)) → democratia (Latin)\nThese are documented lexical links, which may be incomplete or differ by word sense."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Language",
+      "q": "How do you pronounce quinoa?",
+      "expected": "KEEN-wah",
+      "status": "explanation",
+      "response": "quinoa — US English pronunciation (approximate IPA):\n/kinoʊə/ — primary stress on vowel 2; CMU phones: K IY2 N OW1 AH0"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Language",
+      "q": "What is the difference between an antonym and a synonym?",
+      "expected": "Opposite meaning versus similar meaning",
+      "status": "explanation",
+      "response": "antonym: a word that expresses a meaning opposed to the meaning of another word, in which case the two words are antonyms of each other\nsynonym: two words that can be interchanged in a context are said to be synonymous relative to that context"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Math",
+      "q": "What is the square root of 289?",
+      "expected": "17",
+      "status": "solved",
+      "response": "Square root = 17."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Math",
+      "q": "A jacket costs 80 dollars and is discounted by 15 percent. How much does it cost now?",
+      "expected": "68 dollars",
+      "status": "solved",
+      "response": "Price after discount = 68 dollars."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Math",
+      "q": "What is 7 factorial?",
+      "expected": "5040",
+      "status": "solved",
+      "response": "Factorial = 5040."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Math",
+      "q": "Why is the derivative of a constant zero?",
+      "expected": "The constant has no rate of change",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Math",
+      "q": "What is the probability of getting two heads in two fair coin tosses?",
+      "expected": "1/4 or 25%",
+      "status": "solved",
+      "response": "Independent fair coin tosses = 25 %."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Physics",
+      "q": "Why does a straw look bent in a glass of water?",
+      "expected": "Refraction",
+      "status": "unknown",
+      "response": "I cannot resolve the requested property or relationship."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Physics",
+      "q": "What happens to the pressure of an ideal gas at constant temperature when its volume halves?",
+      "expected": "Doubles",
+      "status": "solved",
+      "response": "The pressure doubles. P₁V₁ = P₂V₂, so P₂/P₁ = 2."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Physics",
+      "q": "What is the SI unit of electric current?",
+      "expected": "Ampere",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Physics",
+      "q": "Why can sound not travel through a vacuum?",
+      "expected": "Requires material medium",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Physics",
+      "q": "A 4 kg object moving at 3 m/s has how much momentum?",
+      "expected": "12 kg m/s",
+      "status": "solved",
+      "response": "Momentum = 12 kg·m/s."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Chemistry",
+      "q": "What is the chemical formula of sodium bicarbonate?",
+      "expected": "NaHCO3",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Chemistry",
+      "q": "What is the difference between a compound and a mixture?",
+      "expected": "Chemically bonded fixed proportions versus physical combination",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Chemistry",
+      "q": "What does a catalyst do?",
+      "expected": "Changes reaction rate by providing lower activation energy pathway",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Chemistry",
+      "q": "What element has the chemical symbol W?",
+      "expected": "Tungsten",
+      "status": "explanation",
+      "response": "Tungsten."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Chemistry",
+      "q": "Why does iron rust in wet air?",
+      "expected": "Oxidation with oxygen and water",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Biology",
+      "q": "What is the main function of chloroplasts?",
+      "expected": "Photosynthesis",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Biology",
+      "q": "List the four bases in DNA.",
+      "expected": "Adenine thymine cytosine guanine",
+      "status": "unknown",
+      "response": "No verified list or classification for “four bases in dna” in the installed knowledge."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Biology",
+      "q": "What is the difference between mitosis and meiosis?",
+      "expected": "Two genetically similar cells versus four haploid cells after two divisions",
+      "status": "partial",
+      "response": "mitosis: cell division in which the nucleus divides into nuclei containing the same number of chromosomes\nmeiosis: (genetics) cell division that produces reproductive cells in sexually reproducing organisms; using an understatement or euphamism for rhetorical effect\nMultiple recorded senses; specify the intended meaning."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Biology",
+      "q": "Why are fungi not classified as plants?",
+      "expected": "Heterotrophic, different cell walls and no photosynthesis",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Biology",
+      "q": "Which biological process converts glucose to pyruvate?",
+      "expected": "Glycolysis",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Astronomy",
+      "q": "What planet has the Great Red Spot?",
+      "expected": "Jupiter",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Astronomy",
+      "q": "What is a light-year a measure of?",
+      "expected": "Distance",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Astronomy",
+      "q": "Why do lunar eclipses occur?",
+      "expected": "Earth blocks sunlight reaching the Moon",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Astronomy",
+      "q": "What is the closest star to the Sun?",
+      "expected": "Proxima Centauri",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Astronomy",
+      "q": "What happens to the wavelength of light from a receding galaxy?",
+      "expected": "Increases, redshift",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Engineering",
+      "q": "What is the difference between torque and force?",
+      "expected": "Turning moment versus push or pull",
+      "status": "unknown",
+      "response": "I cannot resolve the requested concept precisely."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Engineering",
+      "q": "Name four distinct types of mechanical bearings.",
+      "expected": "Any four e.g. ball roller plain needle tapered roller thrust magnetic",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Engineering",
+      "q": "Why are I-beams efficient in bending?",
+      "expected": "Material concentrated away from neutral axis, high second moment of area",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Engineering",
+      "q": "A 24 volt ideal supply is connected to an 8 ohm resistor. What current flows?",
+      "expected": "3 amperes",
+      "status": "solved",
+      "response": "3 A. Assumption: Steady DC or purely resistive circuit."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Engineering",
+      "q": "What is a factor of safety?",
+      "expected": "Ratio of capacity or strength to working demand",
+      "status": "explanation",
+      "response": "factor of safety:\n1. (noun) the ratio of the breaking stress of a structure to the estimated maximum stress in ordinary use"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Computing",
+      "q": "What does HTTP stand for?",
+      "expected": "Hypertext Transfer Protocol",
+      "status": "explanation",
+      "response": "hypertext transfer protocol"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Computing",
+      "q": "What is the difference between RAM and permanent storage?",
+      "expected": "Volatile working memory versus persistent storage",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Computing",
+      "q": "Why does a hash table need collision handling?",
+      "expected": "Different keys may map to the same bucket",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Computing",
+      "q": "What is the binary representation of decimal 13?",
+      "expected": "1101",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Computing",
+      "q": "What is a database foreign key?",
+      "expected": "Column or set of columns referencing a key in another or the same table",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Anatomy",
+      "q": "Which bone is the longest in the human body?",
+      "expected": "Femur",
+      "status": "unknown",
+      "response": "I cannot resolve the requested property or relationship."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Anatomy",
+      "q": "What is the function of the diaphragm?",
+      "expected": "Main breathing muscle that changes thoracic volume",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Anatomy",
+      "q": "Which chamber of the heart pumps blood to the body?",
+      "expected": "Left ventricle",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Anatomy",
+      "q": "What is the difference between a tendon and a ligament?",
+      "expected": "Muscle to bone versus bone to bone",
+      "status": "partial",
+      "response": "tendon: a cord or band of inelastic tissue connecting a muscle with its bony attachment\nligament: a sheet or band of tough fibrous tissue connecting bones or cartilages or supporting muscles or organs; any connection or unifying bond\nMultiple recorded senses; specify the intended meaning."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Anatomy",
+      "q": "What structures in the lungs exchange oxygen and carbon dioxide?",
+      "expected": "Alveoli",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Economics",
+      "q": "What is a tariff?",
+      "expected": "Tax or duty on imports or exports",
+      "status": "explanation",
+      "response": "tariff\n1. (noun) a government tax on imports or exports\n2. (verb) to charge a tariff"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Economics",
+      "q": "What happens to purchasing power when prices double and income stays constant?",
+      "expected": "Halves",
+      "status": "unknown",
+      "response": "I cannot resolve the requested property or relationship."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Economics",
+      "q": "What is compound interest?",
+      "expected": "Interest calculated on principal and accumulated interest",
+      "status": "explanation",
+      "response": "compound interest:\n1. (noun) interest calculated on both the principal and the accrued interest"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Economics",
+      "q": "Why does diversification reduce investment-specific risk?",
+      "expected": "Spreads exposure across assets with imperfectly correlated returns",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Economics",
+      "q": "What does GDP measure?",
+      "expected": "Value of final goods and services produced within a country in a period",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Civics",
+      "q": "What is a referendum?",
+      "expected": "Direct vote on a proposal or issue",
+      "status": "explanation",
+      "response": "referendum\n1. (noun) a legislative act is referred for final approval to a popular vote by the electorate"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Civics",
+      "q": "What is the difference between a monarchy and a republic?",
+      "expected": "Hereditary monarch versus non-monarchical head of state",
+      "status": "partial",
+      "response": "monarchy: an autocracy governed by a monarch who usually inherits the authority\nrepublic: a form of government whose head of state is not a monarch; a political system in which the supreme power lies in a body of citizens who can elect people to represent them\nMultiple recorded senses; specify the intended meaning."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Civics",
+      "q": "What is a bicameral legislature?",
+      "expected": "Legislature with two chambers",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Civics",
+      "q": "What is the purpose of a constitution?",
+      "expected": "Framework of government powers and often rights",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Civics",
+      "q": "Where is the headquarters of the United Nations?",
+      "expected": "New York City",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Materials",
+      "q": "Why is stainless steel resistant to corrosion?",
+      "expected": "Chromium forms passive oxide film",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Materials",
+      "q": "What is brass made from?",
+      "expected": "Copper and zinc",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Materials",
+      "q": "What does ductility mean?",
+      "expected": "Ability to plastically deform in tension before fracture",
+      "status": "explanation",
+      "response": "ductility\n1. (noun) the malleability of something that can be drawn into threads or wires or hammered into thin sheets"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Materials",
+      "q": "How does annealing usually affect cold-worked metal?",
+      "expected": "Reduces hardness, increases ductility",
+      "status": "unknown",
+      "response": "I cannot establish a supported relationship between the requested concepts."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Materials",
+      "q": "What is the difference between thermoplastics and thermosets?",
+      "expected": "Thermoplastics can be softened and reshaped; cured thermosets cannot",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Arts",
+      "q": "Who painted The Starry Night?",
+      "expected": "Vincent van Gogh",
+      "status": "explanation",
+      "response": "Vincent van Gogh"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Arts",
+      "q": "What is a fresco?",
+      "expected": "Painting on wet plaster",
+      "status": "explanation",
+      "response": "fresco\n1. (noun) a durable method of painting on a wall by using watercolors on wet plaster\n2. (noun) a mural done with watercolors on wet plaster\n3. (verb) paint onto wet plaster on a wall"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Arts",
+      "q": "What is a complementary colour to red in traditional RYB colour theory?",
+      "expected": "Green",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Arts",
+      "q": "Who wrote the novel Frankenstein?",
+      "expected": "Mary Shelley",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Arts",
+      "q": "What is the difference between portrait and landscape orientation?",
+      "expected": "Vertical versus horizontal",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Environment",
+      "q": "What causes acid rain?",
+      "expected": "Sulfur dioxide and nitrogen oxides forming acids",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Environment",
+      "q": "Why do wetlands reduce flooding?",
+      "expected": "Store water and slow runoff",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Environment",
+      "q": "What is biodiversity?",
+      "expected": "Variety of life at genetic species and ecosystem levels",
+      "status": "explanation",
+      "response": "biodiversity\n1. (noun) the diversity of plant and animal life in a particular habitat (or in the world as a whole)"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Environment",
+      "q": "Name three renewable energy sources.",
+      "expected": "Any three e.g. solar wind hydro geothermal biomass",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Environment",
+      "q": "What is a carbon sink?",
+      "expected": "Reservoir absorbing more carbon than it releases",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Psychology",
+      "q": "What is confirmation bias?",
+      "expected": "Seeking or favouring evidence supporting existing beliefs",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Psychology",
+      "q": "What is the difference between an episodic and semantic memory?",
+      "expected": "Personal experiences versus facts and general knowledge",
+      "status": "partial",
+      "response": "episodic: limited in duration to a single episode; occurring or appearing at usually irregular intervals; of writing or narration\nsemantic memory: your memory for meanings and general impersonal facts\nMultiple recorded senses; specify the intended meaning."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Psychology",
+      "q": "Why can retrieval practice improve memory?",
+      "expected": "Active recall strengthens memory and access",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Psychology",
+      "q": "What is empathy?",
+      "expected": "Understanding or sharing another person's feelings or perspective",
+      "status": "explanation",
+      "response": "empathy\n1. (noun) understanding and entering into another's feelings"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Psychology",
+      "q": "What does cognitive dissonance mean?",
+      "expected": "Discomfort from inconsistent beliefs attitudes or behaviour",
+      "status": "unknown",
+      "response": "No exact dictionary entry for “cognitive dissonance”."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Everyday",
+      "q": "Why does salt melt ice?",
+      "expected": "Lowers freezing point of water",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Everyday",
+      "q": "Why do mirrors fog up after a hot shower?",
+      "expected": "Water vapour condenses on cool surface",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Everyday",
+      "q": "How many millilitres are in 2.5 litres?",
+      "expected": "2500",
+      "status": "solved",
+      "response": "2500 ml"
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Everyday",
+      "q": "What causes bread dough with yeast to rise?",
+      "expected": "Yeast produces carbon dioxide during fermentation",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "Everyday",
+      "q": "Why does a pressure cooker cook faster?",
+      "expected": "Increased pressure raises boiling temperature",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "CAD",
+      "q": "What is a sketch constraint in computer-aided design?",
+      "expected": "Rule restricting geometry relationships or dimensions",
+      "status": "unknown",
+      "response": "I cannot resolve the requested concept precisely."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "CAD",
+      "q": "What does revolving a rectangular sketch around one of its edges produce?",
+      "expected": "Cylinder",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "CAD",
+      "q": "What is the difference between a through-hole and a blind hole?",
+      "expected": "Through entire part versus terminates inside part",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "CAD",
+      "q": "How do you create a hollow solid from an outer solid and an inner solid?",
+      "expected": "Boolean subtraction of inner solid from outer",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "previous-open-100",
+      "d": "CAD",
+      "q": "What is the volume of a 10 mm by 20 mm by 30 mm block?",
+      "expected": "6000 cubic millimetres",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "History",
+      "q": "When did the Suez Canal open?",
+      "expected": "1869",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Geography",
+      "q": "What is the capital of Mongolia?",
+      "expected": "Ulaanbaatar",
+      "status": "explanation",
+      "response": "Ulaanbaatar is the capital of Mongolia."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Biography",
+      "q": "When was Wolfgang Amadeus Mozart born?",
+      "expected": "27 January 1756",
+      "status": "explanation",
+      "response": "Wolfgang Amadeus Mozart — birth: 1756-01-27."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Language",
+      "q": "What does magnanimous mean?",
+      "expected": "Generous or forgiving, especially towards a rival",
+      "status": "explanation",
+      "response": "magnanimous\n1. (adjective) generous and understanding and tolerant\n2. (adjective) noble and generous in spirit"
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Language",
+      "q": "What is the difference between a noun and a verb?",
+      "expected": "Noun names something; verb describes action or state",
+      "status": "partial",
+      "response": "noun: a content word that can be used to refer to a person, place, thing, quality, or action; the word class that can serve as the subject or object of a verb, the object of a preposition, or in apposition\nverb: a word that denotes an action, occurrence, or state of existence; to use a word not conventionally considered a verb, typically a noun, as a verb\nMultiple recorded senses; specify the intended meaning."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Math",
+      "q": "What is the square root of 1024?",
+      "expected": "32",
+      "status": "solved",
+      "response": "Square root = 32."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Math",
+      "q": "What is 37 percent of 800?",
+      "expected": "296",
+      "status": "solved",
+      "response": "Percentage = 296."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Math",
+      "q": "What is the result of increasing 640 by 12 percent?",
+      "expected": "716.8",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Math",
+      "q": "What is the probability of getting two tails in three fair coin tosses?",
+      "expected": "37.5%",
+      "status": "solved",
+      "response": "Independent fair coin tosses = 37.5 %."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Math",
+      "q": "How many permutations are there of 5 distinct objects?",
+      "expected": "120",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Physics",
+      "q": "When the volume of an ideal gas doubles at constant temperature, what happens to its pressure?",
+      "expected": "Halves",
+      "status": "solved",
+      "response": "The pressure halves. P₁V₁ = P₂V₂, so P₂/P₁ = 0.5."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Physics",
+      "q": "Why does a pendulum slow down over time?",
+      "expected": "Damping from friction/air resistance",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Physics",
+      "q": "An ideal battery supplies 18 volts to a 6 ohm resistor. What current flows?",
+      "expected": "3 A",
+      "status": "solved",
+      "response": "3 A. Assumption: Steady DC or purely resistive circuit."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Physics",
+      "q": "How is power related to work and time?",
+      "expected": "Work divided by time",
+      "status": "unknown",
+      "response": "I cannot establish a supported relationship between the requested concepts."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Chemistry",
+      "q": "Which element has the symbol Sn?",
+      "expected": "Tin",
+      "status": "explanation",
+      "response": "Tin."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Chemistry",
+      "q": "Why does distilled water conduct electricity poorly?",
+      "expected": "Very few dissolved ions",
+      "status": "unknown",
+      "response": "I cannot resolve the requested property or relationship."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Biology",
+      "q": "What are the components of a nucleotide?",
+      "expected": "Sugar, phosphate, nitrogenous base",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Biology",
+      "q": "What is the difference between a prokaryote and a eukaryote?",
+      "expected": "Membrane-bound nucleus absent versus present",
+      "status": "explanation",
+      "response": "prokaryote: a unicellular organism having cells lacking membrane-bound nuclei\neukaryote: an organism with cells characteristic of all life forms except primitive microorganisms such as bacteria"
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Astronomy",
+      "q": "Which planet is closest to the Sun?",
+      "expected": "Mercury",
+      "status": "unknown",
+      "response": "I cannot resolve the requested property or relationship."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Astronomy",
+      "q": "Why do we see different constellations throughout the year?",
+      "expected": "Earth orbits the Sun, changing night sky viewing direction",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Engineering",
+      "q": "List three types of pumps.",
+      "expected": "Any three e.g. centrifugal, piston, diaphragm, gear",
+      "status": "unknown",
+      "response": "No verified list or classification for “three types of pumps” in the installed knowledge."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Engineering",
+      "q": "Calculate electrical power from 12 volts and 0.5 amperes.",
+      "expected": "6 W",
+      "status": "solved",
+      "response": "6 W. Assumption: Steady DC electrical power."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Computing",
+      "q": "What is an operating system?",
+      "expected": "Software managing hardware resources and providing services to programs",
+      "status": "explanation",
+      "response": "operating system:\n1. (noun) (computer science) software that controls the execution of computer programs and may provide various services"
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Computing",
+      "q": "What is the difference between a stack and a queue?",
+      "expected": "LIFO versus FIFO",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Anatomy",
+      "q": "What is the role of red blood cells?",
+      "expected": "Transport oxygen",
+      "status": "unknown",
+      "response": "I cannot resolve the requested concept precisely."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Economics",
+      "q": "What is deflation?",
+      "expected": "General decline in the price level",
+      "status": "explanation",
+      "response": "deflation\n1. (noun) the act of letting the air out of something\n2. (noun) a contraction of economic activity resulting in a decline of prices\n3. (noun) (geology) the erosion of soil as a consequence of sand and dust and loose rocks being removed by the wind"
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Civics",
+      "q": "What is a parliamentary democracy?",
+      "expected": "Government accountable to an elected parliament",
+      "status": "explanation",
+      "response": "parliamentary democracy:\n1. (noun) a democracy having a parliament"
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Materials",
+      "q": "What is the main component of bronze?",
+      "expected": "Copper",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Arts",
+      "q": "Who wrote The Odyssey?",
+      "expected": "Homer",
+      "status": "explanation",
+      "response": "Homer (traditional attribution)"
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Environment",
+      "q": "Why do forests affect local water cycles?",
+      "expected": "Evapotranspiration and interception/infiltration",
+      "status": "unknown",
+      "response": "I cannot establish a supported relationship between the requested concepts."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Psychology",
+      "q": "What is habituation?",
+      "expected": "Reduced response to repeated stimulus",
+      "status": "explanation",
+      "response": "habituation\n1. (noun) a general accommodation to unchanging environmental conditions\n2. (noun) being abnormally tolerant to and dependent on something that is psychologically or physically habit-forming (especially alcohol or narcotic drugs)"
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Everyday",
+      "q": "How many metres are in 7.25 kilometres?",
+      "expected": "7250",
+      "status": "solved",
+      "response": "7250 m"
+    },
+    {
+      "suite": "unseen-40",
+      "d": "CAD",
+      "q": "What is the volume of a cube with sides of 12 mm?",
+      "expected": "1728 cubic millimetres",
+      "status": "solved",
+      "response": "Volume = 1728 mm³."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "CAD",
+      "q": "What does a Boolean union do to two solids?",
+      "expected": "Combines occupied regions of both solids",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Language",
+      "q": "What is the origin of the word telescope?",
+      "expected": "Greek tele far and skopein to look",
+      "status": "explanation",
+      "response": "Recorded origin paths (English → source forms):\ntelescope → -scope (English) → σκοπέω (Ancient Greek) → σκέπτομαι (Ancient Greek)\ntelescope → tele- (English) → τῆλε (Ancient Greek)\nThese are documented lexical links, which may be incomplete or differ by word sense."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Engineering",
+      "q": "A 15 volt ideal supply feeds a 30 ohm resistor. What current flows?",
+      "expected": "0.5 A",
+      "status": "solved",
+      "response": "0.5 A. Assumption: Steady DC or purely resistive circuit."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Chemistry",
+      "q": "What is the chemical symbol of tungsten?",
+      "expected": "W",
+      "status": "explanation",
+      "response": "W"
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Math",
+      "q": "Calculate 9 factorial.",
+      "expected": "362880",
+      "status": "solved",
+      "response": "Factorial = 362880."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Biology",
+      "q": "List types of cell division.",
+      "expected": "Mitosis, meiosis, binary fission or other valid types",
+      "status": "explanation",
+      "response": "Recorded subtypes of cell division (showing 18 of 18 indexed matches):\n1. anticlinal cell division\n2. asymmetric cell division\n3. cell budding\n4. embryonic cleavage\n5. epidermal cell division\n6. forebrain ventricular zone progenitor cell division\n7. glioblast division\n8. growth plate cartilage chondrocyte division\n9. myoblast division\n10. neuroblast division\n11. periclinal cell division\n12. radial glial cell division in pallium\n13. schizogony\n14. spermatocyte division\n15. spermatogonial cell division\n16. stem cell division\n17. symmetric cell division\n18. syncytial embryo cellularization\nThis is a source-backed list, not a claim of exhaustiveness."
+    },
+    {
+      "suite": "unseen-40",
+      "d": "Physics",
+      "q": "What is the difference between speed and velocity?",
+      "expected": "Scalar versus vector",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question."
+    }
+  ]
+}
