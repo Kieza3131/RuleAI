@@ -1,0 +1,191 @@
+name: RuleAI v0.28 generalization and plate features
+on:
+  push:
+    paths:
+      - '.github/workflows/generalization.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ruleai-generalization-publish
+  cancel-in-progress: false
+jobs:
+  build-test-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install growth solver and reusable hole pattern
+        run: |
+          test "$(git hash-object index.html)" = cac3b17cda8f4abf720721ec7f1c1929155f5e6d
+          cat > tools/generalization.js <<'RULEAI_GENERAL_EOF'
+          // Reusable exponential-change reasoning and constrained plate feature planner.
+          function growthNumber(s){
+           const words={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,twenty:20,thirty:30,forty:40,fifty:50,hundred:100};
+           return Object.hasOwn(words,s.toLowerCase())?words[s.toLowerCase()]:Number(s)
+          }
+          function growthQuery(input){
+           const q=cleanUtterance(input),n='(\\d+(?:\\.\\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred)';
+           const u='(seconds?|minutes?|hours?|days?|weeks?|months?|years?)',rx=new RegExp('^(?:if |given that )?(?:a |an |the )?([a-z][a-z ]*?) (doubles|triples|quadruples|halves) every '+n+' '+u+',?\\s*(?:then )?(?:how long (?:will it take|does it take|until|before)(?:\\s+(?:for it )?to)? (?:become|reach|grow to|fall to|be) '+n+' (?:times (?:larger|as large|its original size|the original size|the original amount|larger than its original size)|fold)(?: (?:in size|its initial size))?)$','i');
+           let m=q.match(rx);
+           if(!m)return null;
+           const factor=({doubles:2,triples:3,quadruples:4,halves:.5})[m[2].toLowerCase()],period=growthNumber(m[3]),unit=m[4],target=growthNumber(m[5]);
+           if(!(period>0&&target>0)||!Number.isFinite(period*target))return semReply('invalid','Growth interval and target multiplier must be positive.');
+           const cycles=Math.log(target)/Math.log(factor),time=period*cycles;
+           if(!Number.isFinite(time)||time<0)return semReply('invalid','The requested multiplier is not reachable in forward time under the stated model.');
+           const plural=unit.replace(/s$/,'')+(Math.abs(time-1)<1e-9?'':'s'),show=Number(time.toPrecision(10));
+           return semReply('solved',show+' '+plural+'. The multiplier is '+factor+' each '+period+' '+unit+'. Solve '+factor+'^(t/'+period+') = '+target+', giving t = '+period+' × log('+target+') / log('+factor+').'+(/times larger/i.test(q)?' Interpreting “times larger” as a multiple of the original size.':''),[{id:'lang_bind',msg:'Bind growth multiplier, period and requested ratio.'},{id:'math_expr',msg:'Exponential change: final/initial = factor^(time/period).'}, {id:'math_inverse',msg:'Invert the exponential relation using logarithms.'},{id:'val_model',msg:'Assume the given repeating proportional change continues.'}],{result:{v:time,u:plural,source:'math_inverse'}},['Constant proportional growth or decay.'])
+          }
+          function plateRequest(input){
+           let q=cleanUtterance(input).replace(/^(?:can|could|would) you\s+/i,'').replace(/^(?:please )?/i,'');
+           let m=q.match(/^(?:generate|create|make|build|model|design|draw)(?: me)?\s+(?:a |an |the )?(?:(?:3d|cad) model of (?:a |an |the )?)?(?:rectangular )?plate\b(?:\s+(.*))?$/i);
+           if(!m)return null;
+           const text=(m[1]||'').replace(/\bmillimet(?:er|re)s?\b/gi,'mm').replace(/\bcentimet(?:er|re)s?\b/gi,'cm').trim();
+           const n='(\\d+(?:\\.\\d+)?)',u='(mm|cm|m)?',d=n+'\\s*'+u,sep='\\s*(?:x|×|by)\\s*',mm=(a,b)=>+a*({mm:1,cm:10,m:1000}[b||'mm']);
+           // Every clause must match supported grammar; unsupported features are not silently ignored.
+           const dimensions=new RegExp('^(?:measuring |with dimensions (?:of )?|dimensions (?:of )?)?'+d+sep+d+sep+d+'(?:\\s+with\\s+(.+))?$','i');
+           const dm=text.match(dimensions);
+           if(!dm)return semReply('missing','Specify the plate length × width × thickness, for example 100 x 60 x 10 mm, and any supported corner-hole pattern.');
+           const shared=dm[6]||dm[4]||dm[2]||'mm',p={x:mm(dm[1],dm[2]||shared),y:mm(dm[3],dm[4]||shared),z:mm(dm[5],dm[6]||shared)};
+           if(Object.values(p).some(x=>!(x>0&&x<=1e6)))return semReply('invalid','All plate dimensions must be positive and finite.');
+           let kind='cuboid',volume=p.x*p.y*p.z,steps=['Sketch the rectangular plate.','Extrude to thickness.'],code='cube(['+[p.x,p.y,p.z].join(', ')+']);';
+           if(dm[7]){
+            const h=dm[7].match(new RegExp('^(?:four|4) '+d+'(?: diameter)? holes(?:,?\\s+(?:each )?(?:positioned|located|centred|centered|set))? '+d+' from (?:its |their |the )?(?:nearest )?(?:two |2 )?edges$','i'));
+            if(!h)return semReply('unsupported','This plate feature is not supported yet. Use four equal-diameter round through-holes, each at the same inset from its two nearest edges.');
+            p.d=mm(h[1],h[2]||shared);p.inset=mm(h[3],h[4]||shared);const r=p.d/2;
+            if(!(r>0&&p.inset>r&&p.x/2-p.inset>r&&p.y/2-p.inset>r))return semReply('invalid','The holes must stay inside the plate and not intersect each other.');
+            kind='corner-plate';volume-=4*Math.PI*r*r*p.z;
+            steps.push('Locate the four centres from the nearest two edges.','Subtract four coaxial through-holes.');
+            code='difference() {\n  cube(['+[p.x,p.y,p.z].join(', ')+']);\n  for (x=['+[p.inset,p.x-p.inset].join(',')+']) for (y=['+[p.inset,p.y-p.inset].join(',')+'])\n    translate([x,y,-0.01]) cylinder(d='+p.d+', h='+(p.z+.02)+', $fn=64);\n}';
+           }
+           const plan={format:'openscad',kind,units:'mm',params:p,steps,code};
+           return semReply('solved','Rectangular plate generated. Ideal volume: '+Number(volume.toPrecision(8))+' mm³.\n\nOpenSCAD:\n'+code,[{id:'lang_bind',msg:'Bind all dimensions; preserve hole diameter and inset.'},...steps.map(msg=>({id:'inf_forward',msg})),{id:'val_domain',msg:'Validate hole clearance and dimensional constraints.'}],{result:{v:volume,u:'mm³',source:'geo_box'}},[],{plan})
+          }
+          // Four identical symmetric corner hole cells tile the full plate without intersecting surfaces.
+          function plateTriangles(plan){
+           const {x,y,z,d,inset}=plan.params,T=[],r=d/2,eps=1e-9,tri=(a,b,c)=>T.push([a,b,c]),quad=(a,b,c,d)=>{tri(a,b,c);tri(a,c,d)};
+           const cells=[[0,x/2,0,y/2,inset,inset],[x/2,x,0,y/2,x-inset,inset],[0,x/2,y/2,y,inset,y-inset],[x/2,x,y/2,y,x-inset,y-inset]];
+           for(const [x0,x1,y0,y1,cx,cy] of cells){
+            const ang=[...Array.from({length:64},(_,i)=>2*Math.PI*i/64),...[ [x0,y0],[x0,y1],[x1,y0],[x1,y1] ].map(([a,b])=>(Math.atan2(b-cy,a-cx)+2*Math.PI)%(2*Math.PI))].sort((a,b)=>a-b).filter((a,i,A)=>i===0||a-A[i-1]>eps);
+            const inner=[],outer=[];
+            for(const a of ang){const vx=Math.cos(a),vy=Math.sin(a),tx=vx>eps?(x1-cx)/vx:vx<-eps?(x0-cx)/vx:Infinity,ty=vy>eps?(y1-cy)/vy:vy<-eps?(y0-cy)/vy:Infinity,t=Math.min(tx,ty);inner.push([cx+r*vx,cy+r*vy]);outer.push([cx+t*vx,cy+t*vy])}
+            const at=(v,h)=>[v[0],v[1],h],onOuter=(a,b)=>[[0,x],[1,y]].some(([i,max])=>(Math.abs(a[i])<eps&&Math.abs(b[i])<eps)||(Math.abs(a[i]-max)<eps&&Math.abs(b[i]-max)<eps));
+            for(let i=0;i<ang.length;i++){const j=(i+1)%ang.length,a=outer[i],b=outer[j],c=inner[j],d=inner[i];
+             quad(at(a,z),at(b,z),at(c,z),at(d,z));quad(at(a,0),at(d,0),at(c,0),at(b,0));
+             quad(at(c,0),at(d,0),at(d,z),at(c,z));if(onOuter(a,b))quad(at(a,0),at(b,0),at(b,z),at(a,z));
+            }
+           }
+           return T
+          }
+          RULEAI_GENERAL_EOF
+          cat > tools/install_generalization.py <<'RULEAI_GENERAL_EOF'
+          from pathlib import Path
+          p=Path('index.html');s=p.read_text();assert '<title>RuleAI 0.27</title>' in s
+          s=s.replace('<title>RuleAI 0.27</title>','<title>RuleAI 0.28</title>').replace('Physics · 0.27','Physics · 0.28').replace("domain+' · 0.27'","domain+' · 0.28'")
+          anchor='async function semanticQuery(input){';assert s.count(anchor)==1
+          s=s.replace(anchor,Path('tools/generalization.js').read_text()+'\n'+anchor)
+          s=s.replace('cadRequest(original)||semanticNumeric(original)', 'plateRequest(original)||growthQuery(original)||cadRequest(original)||semanticNumeric(original)')
+          s=s.replace("if(!plan?.params)return [];","if(!plan?.params)return [];\n if(plan.kind==='corner-plate')return plateTriangles(plan);")
+          s=s.replace("plan.kind==='tube'?'Hollow cylinder':plan.kind[0]", "plan.kind==='corner-plate'?'Plate with four holes':plan.kind==='tube'?'Hollow cylinder':plan.kind[0]")
+          s=s.replace('ruleai-027-offline','ruleai-028-offline')
+          p.write_text(s)
+          p=Path('sw.js');s=p.read_text().replace("const CACHE='ruleai-027-offline';","const CACHE='ruleai-028-offline';").replace("['ruleai-026-offline','ruleai-025-offline']","['ruleai-027-offline','ruleai-026-offline','ruleai-025-offline']")
+          p.write_text(s)
+          RULEAI_GENERAL_EOF
+          cat > tools/test_generalization.cjs <<'RULEAI_GENERAL_EOF'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('index.html','utf8');
+          const between=(a,b)=>{let i=html.indexOf(a),j=html.indexOf(b,i);assert.ok(i>=0&&j>i);return html.slice(i,j)};
+          const engine=between('const groups=','let x=0')+between('const domains=',';')+';'+between('function physicsReason','const importInput')+between('/* BUILD_KNOWLEDGE_START */','/* BUILD_KNOWLEDGE_END */');
+          const ctx=vm.createContext({console,fetch:async path=>{if(!fs.existsSync(path))return {ok:false};return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path,'utf8')),arrayBuffer:async()=>{let b=fs.readFileSync(path);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)}}}});
+          vm.runInContext(engine+'\nthis.ask=answerQuestion;',ctx);
+          const guard=[
+           ['If a colony triples every four days, how long will it take to become 27 times as large?',12],
+           ['If a culture doubles every 5 hours, how long will it take to become 16 times larger?',20],
+           ['If a sample halves every two hours, how long will it take to reach 0.125 times the original amount?',6],
+           ['If a population doubles every three years, how long will it take to become eight times larger?',9]
+          ];
+          const q=[
+           'Why did the Roman Empire split into eastern and western halves?',
+           'How do octopuses change their colour?',
+           'If a population doubles every three years, how long will it take to become eight times larger?',
+           'Why are expansion joints used in bridges?',
+           'Why does diamond have different physical properties from graphite?',
+           'Which countries border the Caspian Sea?',
+           'What is the etymology of the word architecture?',
+           'Why does Venus rotate in the opposite direction to most planets?',
+           'What is the difference between encryption and hashing?',
+           'Generate a rectangular plate measuring 100 × 60 × 10 mm with four 8 mm diameter holes, each positioned 10 mm from its nearest two edges.'
+          ];
+          (async()=>{for(const [q,value] of guard){const r=await ctx.ask(q,null);assert.equal(r.status,'solved',q+' '+r.message);assert.ok(Math.abs(r.facts.result.v-value)<1e-8,q+' '+r.message)}
+           for(const prompt of q){const r=await ctx.ask(prompt,null);console.log('RETEST '+JSON.stringify({prompt,status:r.status,response:r.message,plan:r.plan||null}))}
+           console.log('GENERALIZATION_CHECKS 4 PASS');
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          RULEAI_GENERAL_EOF
+          cat > tools/test_cad.cjs <<'RULEAI_GENERAL_EOF'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('index.html','utf8');
+          const between=(a,b)=>{let i=html.indexOf(a),j=html.indexOf(b,i);assert.ok(i>=0&&j>i);return html.slice(i,j)};
+          const engine=between('const groups=','let x=0')+between('const domains=',';')+';'+between('function physicsReason','const importInput')+between('/* BUILD_KNOWLEDGE_START */','/* BUILD_KNOWLEDGE_END */');
+          const ctx=vm.createContext({console,fetch:async path=>{if(!fs.existsSync(path))return {ok:false};return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path,'utf8')),arrayBuffer:async()=>{let b=fs.readFileSync(path);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)}}}});
+          vm.runInContext(engine+'\nthis.ask=answerQuestion;this.mesh=cadTriangles;this.stl=cadSTL;',ctx);
+          const cases=[
+           ['Generate a cube','cube',8000],
+           ['Make me a 50mm cube','cube',125000],
+           ['Generate a 3D model of a rectangular block measuring 50 x 30 x 20 mm','cuboid',30000],
+           ['Make a sphere with diameter 40 mm','sphere',4*Math.PI*20**3/3],
+           ['Create a cylinder with height 45 mm and diameter 30 mm','cylinder',Math.PI*15**2*45],
+           ['Make a hollow tube with outer diameter 30 mm, inner diameter 20 mm and height 50 mm','tube',Math.PI*(15**2-10**2)*50],
+           ['Generate a pipe with outer diameter 40 mm, wall thickness 3 mm and height 80 mm','tube',Math.PI*(20**2-17**2)*80],
+           ['Build a cone with radius 25 mm and height 40 mm','cone',Math.PI*25**2*40/3],
+           ['Create a cube with side length 2 cm','cube',8000],
+           ['Generate a cuboid with dimensions 2 cm x 30 mm x 0.04 m','cuboid',24000],
+           ['Make a rectangular plate 90 x 70 x 8 mm with four 6 mm diameter holes, each positioned 12 mm from its nearest two edges','corner-plate',90*70*8-4*Math.PI*3**2*8],
+           ['Create a plate 160 x 90 x 5 mm with 4 12 mm diameter holes, each positioned 18 mm from its nearest two edges','corner-plate',160*90*5-4*Math.PI*6**2*5]
+          ];
+          const vertex=v=>v.map(x=>Math.round(x*1e7)).join(',');
+          function checkMesh(T,ideal){
+           const edges=new Map();let vol=0;
+           for(const [a,b,c] of T){
+            assert.ok([...a,...b,...c].every(Number.isFinite));
+            assert.ok(new Set([a,b,c].map(vertex)).size===3,'degenerate triangle');
+            for(const [x,y] of [[a,b],[b,c],[c,a]]){
+             const p=vertex(x),q=vertex(y),key=[p,q].sort().join('|'),v=edges.get(key)||[0,0];
+             v[0]++;v[1]+=p<q?1:-1;edges.set(key,v)
+            }
+            vol+=(a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6;
+           }
+           assert.ok([...edges.values()].every(([n,d])=>n===2&&d===0),'mesh not closed or oriented');
+           assert.ok(Math.abs(vol-ideal)/ideal<.012,'mesh volume differs from ideal geometry: '+vol+' vs '+ideal);
+           return vol
+          }
+          (async()=>{for(const [q,k,v] of cases){const r=await ctx.ask(q,null);assert.equal(r.status,'solved',q+' — '+r.message);assert.equal(r.plan.kind,k);const t=ctx.mesh(r.plan);assert.ok(t.length);const volume=checkMesh(t,v);const stl=ctx.stl(t);assert.equal(stl.byteLength,84+50*t.length);assert.equal(new DataView(stl).getUint32(80,true),t.length);console.log(JSON.stringify({q,kind:k,triangles:t.length,volume,stlBytes:stl.byteLength}))}
+           for(const q of ['Make a cube -20 mm','Generate a tube with outer diameter 20 mm and inner diameter 30 mm and height 10 mm','Build a cylinder with radius 20 mm','Make a cube with holes','Create a cylinder with radius 10 mm and diameter 40 mm and height 30 mm']){let r=await ctx.ask(q,null);assert.ok(!r.plan&&r.status!=='solved',q+' silently generated an invalid shape: '+r.message)}
+           console.log('CAD_TESTS 17 PASS — all generated meshes watertight, oriented and volume-checked')
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          RULEAI_GENERAL_EOF
+          python tools/install_generalization.py
+          python -c 'from pathlib import Path; Path("/tmp/ruleai28.js").write_text(Path("index.html").read_text().split("<script>",1)[1].split("</script>",1)[0])'
+          node --check /tmp/ruleai28.js
+      - name: Verify geometry, generalization and existing rules
+        run: |
+          node tools/test_cad.cjs
+          node tools/test_generalization.cjs | tee generalization-retest.log
+          node tools/test_reason.cjs
+          node tools/test_atlas.cjs
+          node tools/test_semantic.cjs
+      - name: Publish tested update
+        run: |
+          git config user.name "RuleAI architecture compiler"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js tools/generalization.js tools/install_generalization.py tools/test_generalization.cjs tools/test_cad.cjs generalization-retest.log
+          git commit -m "RuleAI 0.28: exponential growth and validated corner-hole plate meshes"
+          git push origin HEAD:main
