@@ -1,0 +1,232 @@
+name: RuleAI v0.27 visible CAD generation
+on:
+  push:
+    paths:
+      - '.github/workflows/cad-generation.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ruleai-cad-publish
+  cancel-in-progress: false
+jobs:
+  build-test-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install CAD mesh kernel and interactive viewer
+        run: |
+          test "$(git hash-object index.html)" = cdfdc9664bb2f6674499ab90f5ca9cbadefcf454
+          cat > tools/cad_geometry.js <<'RULEAI_CAD_EOF'
+          // Local CAD request parser and mesh kernel. No external libraries or network calls.
+          // Geometry units are millimetres; all generated solids are educational geometry, not engineered load-bearing specifications.
+          function cadRequest(input){
+           let q=cleanUtterance(input).replace(/^(?:can|could|would) you\s+/i,'').replace(/^please\s+/i,'').replace(/\s+(?:please|for me)$/i,'');
+           let cmd=q.match(/^(?:create|generate|make|build|model|design|draw|show|render)(?: me)?\s+(?:a |an |the )?(?:(?:3d|three dimensional|cad)\s+(?:model|object|shape)\s+(?:of\s+)?(?:a |an |the )?)?(.+)$/i);
+           if(!cmd)return null;
+           let s=cmd[1].trim().toLowerCase().replace(/\bmillimet(?:er|re)s?\b/g,'mm').replace(/\bcentimet(?:er|re)s?\b/g,'cm').replace(/\bmet(?:er|re)s?\b/g,'m').replace(/\s+/g,' ');
+           const name='(hollow cylinder|hollow tube|rectangular prism|rectangular block|rectangular box|cuboid|cylinder|sphere|cube|block|box|tube|pipe|cone)';
+           const num='(-?\\d+(?:\\.\\d+)?)',unit='(mm|cm|m)?',len=num+'\\s*'+unit+'(?![a-z])';
+           const scale=(n,u)=>Number(n)*({mm:1,cm:10,m:1000}[u||'mm']);
+           let m=s.match(new RegExp('^'+name+'(?:\\s+(.+))?$','i')),shape,desc;
+           if(m){shape=m[1];desc=(m[2]||'').trim()}
+           else if((m=s.match(new RegExp('^'+len+'\\s+'+name+'$','i')))){
+            shape=m[3];desc=m[1]+' '+(m[2]||'mm');
+           }else return null;
+           shape=({'rectangular prism':'cuboid','rectangular block':'cuboid','rectangular box':'cuboid',block:'cuboid',box:'cuboid','hollow tube':'tube','hollow cylinder':'tube',pipe:'tube'})[shape]||shape;
+           // Refuse unsupported geometry modifiers instead of silently making another shape.
+           if(/\b(?:except|without|not|bevel|chamfer|fillet|thread|bolt|load|tonne|stress|force|cut|slot|holes?|hollow)\b/i.test(desc))return semReply('unsupported','I can generate this primitive, but the additional feature or load requirement is not supported yet. Specify the basic dimensions only.');
+           let p={},assumptions=[],m2;const defaults={cube:{size:20},cuboid:{x:40,y:25,z:20},sphere:{r:15},cylinder:{r:15,h:30},cone:{r:15,h:30},tube:{outer:30,inner:20,h:40}};
+           desc=desc.replace(/^(?:with\s+|measuring\s+|of\s+|with dimensions\s+)+/,'').replace(/^dimensions(?: of)?\s+/,'').replace(/\s+(?:on each side|on every side|side length|sides?|wide)$/,'').trim();
+           if(!desc){p={...defaults[shape]};assumptions.push('Example dimensions were chosen because none were specified. All units are millimetres.')}
+           else if(shape==='cube'||shape==='sphere'){
+            m2=desc.match(new RegExp('^(?:(side(?: length)?|radius|diameter)(?: of)?\\s+)?'+len+'(?:\\s+(radius|diameter))?$','i'));
+            if(!m2)return semReply('missing','Specify one '+(shape==='cube'?'side length':'radius or diameter')+', for example '+(shape==='cube'?'20 mm':'diameter 30 mm')+'.');
+            const v=scale(m2[2],m2[3]),label=m2[1]||m2[4]||'';
+            if(shape==='cube'&&/radius|diameter/.test(label))return semReply('invalid','A cube requires a side length, not a radius or diameter.');
+            if(shape==='cube')p={size:v};else {p={r:/radius/.test(label)?v:v/2};if(!label)assumptions.push('The supplied sphere size was interpreted as its diameter.')}
+            if(!m2[3])assumptions.push('Unspecified units interpreted as millimetres.');
+           }else if(shape==='cuboid'){
+            m2=desc.match(new RegExp('^'+len+'\\s*(?:x|×|by)\\s*'+len+'\\s*(?:x|×|by)\\s*'+len+'$','i'));
+            if(m2){const u=m2[6]||m2[4]||m2[2]||'mm';p={x:scale(m2[1],m2[2]||u),y:scale(m2[3],m2[4]||u),z:scale(m2[5],m2[6]||u)};if(!m2[2]&&!m2[4]&&!m2[6])assumptions.push('Unspecified units interpreted as millimetres.')}
+           }else if(shape==='cylinder'||shape==='cone'||shape==='tube'){
+            // Read named dimensions in any order; every character outside names, separators and units must be consumed.
+            const field=new RegExp('(outer diameter|inner diameter|wall thickness|radius|diameter|height|length)\\s*(?:of\\s+|is\\s+|=\\s*)?'+len,'gi');
+            let rest=desc.replace(field,(_,key,n,u)=>{const k=key.toLowerCase();if(Object.hasOwn(p,k))p.conflict=true;p[k]=scale(n,u);if(!u&&!assumptions.length)assumptions.push('Unspecified units interpreted as millimetres.');return ' '}).replace(/\b(?:and|with)\b/g,'').replace(/[,;\s]+/g,'');
+            if(rest||p.conflict)p={};
+            else if(shape==='tube'){
+             const o=p['outer diameter'],i=p['inner diameter']??(o!=null&&p['wall thickness']!=null?o-2*p['wall thickness']:undefined),h=p.height??p.length;
+             if(o!=null&&i!=null&&h!=null&&Object.keys(p).every(k=>['outer diameter','inner diameter','wall thickness','height','length'].includes(k))&&!(p.height!=null&&p.length!=null)&&!(p['inner diameter']!=null&&p['wall thickness']!=null))p={outer:o,inner:i,h};else p={};
+            }else{
+             const r=p.radius??(p.diameter!=null?p.diameter/2:undefined),h=p.height??p.length;
+             if(r!=null&&h!=null&&Object.keys(p).every(k=>['radius','diameter','height','length'].includes(k))&&!(p.radius!=null&&p.diameter!=null)&&!(p.height!=null&&p.length!=null))p={r,h};else p={};
+            }
+           }
+           if(!Object.keys(p).length)return semReply('missing','Specify '+({cuboid:'three dimensions (e.g. 50 x 30 x 20 mm)',cylinder:'diameter or radius and height',cone:'base diameter or radius and height',tube:'outer diameter, inner diameter and height'}[shape]||'the required dimensions')+'.');
+           if(!defaults[shape]||Object.keys(p).length!==Object.keys(defaults[shape]).length||Object.values(p).some(v=>!Number.isFinite(v)||v<=0||v>1e6))return semReply('invalid','All dimensions must be positive finite lengths up to 1,000,000 mm.');
+           if(shape==='tube'&&p.inner>=p.outer)return semReply('invalid','The inner diameter must be smaller than the outer diameter.');
+           let code,volume,steps;
+           switch(shape){
+            case 'cube':code='cube('+p.size+');';volume=p.size**3;steps=['Sketch a square.','Extrude to the same side length.'];break;
+            case 'cuboid':code='cube(['+[p.x,p.y,p.z].join(', ')+']);';volume=p.x*p.y*p.z;steps=['Sketch a rectangle.','Extrude to the specified height.'];break;
+            case 'sphere':code='sphere(r='+p.r+', $fn=64);';volume=4*Math.PI*p.r**3/3;steps=['Define a sphere from radius.','Tessellate the surface.'];break;
+            case 'cylinder':code='cylinder(r='+p.r+', h='+p.h+', $fn=64);';volume=Math.PI*p.r*p.r*p.h;steps=['Sketch a circle.','Extrude to height.'];break;
+            case 'cone':code='cylinder(r1='+p.r+', r2=0, h='+p.h+', $fn=64);';volume=Math.PI*p.r*p.r*p.h/3;steps=['Sketch a base circle.','Loft to an apex.'];break;
+            case 'tube':code='difference() {\n  cylinder(d='+p.outer+', h='+p.h+', $fn=64);\n  translate([0,0,-0.01]) cylinder(d='+p.inner+', h='+(p.h+.02)+', $fn=64);\n}';volume=Math.PI*(p.outer*p.outer-p.inner*p.inner)*p.h/4;steps=['Create concentric profiles.','Extrude and subtract the inner cylinder.'];break;
+           }
+           const label=shape==='tube'?'Hollow cylinder':shape[0].toUpperCase()+shape.slice(1);
+           const plan={format:'openscad',kind:shape,units:'mm',params:p,steps,code};
+           return semReply('solved',label+' generated. Ideal volume: '+Number(volume.toPrecision(8))+' mm³. '+assumptions.join(' ')+'\n\nOpenSCAD:\n'+code,[{id:'lang_bind',msg:'Bind dimensions in millimetres.'},{id:'inf_goal',msg:'Select '+shape+' primitive.'},...steps.map(msg=>({id:'inf_forward',msg})),{id:'val_domain',msg:'Validate geometry dimensions.'}],{result:{v:volume,u:'mm³',source:'geo_box'}},assumptions,{plan});
+          }
+          function cadTriangles(plan){
+           if(!plan?.params)return [];
+           const p=plan.params,T=[],N=64,tri=(a,b,c)=>T.push([a,b,c]),quad=(a,b,c,d)=>{tri(a,b,c);tri(a,c,d)};
+           const ring=(r,z)=>Array.from({length:N},(_,i)=>[r*Math.cos(i*2*Math.PI/N),r*Math.sin(i*2*Math.PI/N),z]);
+           if(plan.kind==='cube'||plan.kind==='cuboid'){
+            const [x,y,z]=plan.kind==='cube'?[p.size,p.size,p.size]:[p.x,p.y,p.z];
+            const v=[[0,0,0],[x,0,0],[x,y,0],[0,y,0],[0,0,z],[x,0,z],[x,y,z],[0,y,z]];
+            for(const f of [[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])quad(...f.map(i=>v[i]));
+           }else if(plan.kind==='cylinder'||plan.kind==='tube'||plan.kind==='cone'){
+            const hollow=plan.kind==='tube',cone=plan.kind==='cone',r=hollow?p.outer/2:p.r,h=p.h,lo=ring(r,0),hi=ring(r,h),il=hollow?ring(p.inner/2,0):null,ih=hollow?ring(p.inner/2,h):null;
+            for(let i=0;i<N;i++){const j=(i+1)%N;
+             if(cone){tri(lo[i],lo[j],[0,0,h]);tri([0,0,0],lo[j],lo[i]);continue}
+             quad(lo[i],lo[j],hi[j],hi[i]);
+             if(hollow){quad(il[j],il[i],ih[i],ih[j]);quad(lo[i],il[i],il[j],lo[j]);quad(hi[i],hi[j],ih[j],ih[i])}
+             else {tri([0,0,0],lo[j],lo[i]);tri([0,0,h],hi[i],hi[j])}
+            }
+           }else if(plan.kind==='sphere'){
+            const rings=[],L=32,r=p.r; for(let i=1;i<L;i++){const a=-Math.PI/2+i*Math.PI/L;rings.push(ring(r*Math.cos(a),r*Math.sin(a)))}
+            for(let i=0;i<N;i++){const j=(i+1)%N;tri([0,0,-r],rings[0][j],rings[0][i]);for(let k=0;k<rings.length-1;k++)quad(rings[k][i],rings[k][j],rings[k+1][j],rings[k+1][i]);tri(rings.at(-1)[i],rings.at(-1)[j],[0,0,r])}
+           }
+           return T
+          }
+          function cadNormal(t){
+           const [a,b,c]=t,u=b.map((x,i)=>x-a[i]),v=c.map((x,i)=>x-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n);
+           return l?n.map(x=>x/l):[0,0,0]
+          }
+          function cadSTL(triangles){
+           const b=new ArrayBuffer(84+triangles.length*50),v=new DataView(b);v.setUint32(80,triangles.length,true);
+           triangles.forEach((t,i)=>{const a=[...cadNormal(t),...t.flat()];a.forEach((n,j)=>v.setFloat32(84+i*50+j*4,n,true))});return b
+          }
+          RULEAI_CAD_EOF
+          cat > tools/cad_view.js <<'RULEAI_CAD_EOF'
+          // Viewer exists only in browser; the deterministic geometry kernel also runs in Node tests.
+          const cadPanel=document.createElement('section');
+          cadPanel.id='cad-view';cadPanel.hidden=true;cadPanel.setAttribute('aria-label','Generated 3D model');
+          cadPanel.innerHTML='<div class="cad-head"><b id="cad-title">3D model</b><span id="cad-meta"></span></div><canvas id="cad-canvas" aria-label="Interactive 3D model preview"></canvas><div class="cad-actions"><button type="button" id="cad-stl">STL</button><button type="button" id="cad-scad">OpenSCAD</button><button type="button" id="cad-reset">Reset view</button></div>';
+          $('output').insertBefore(cadPanel,$('answer'));
+          const cadCSS=document.createElement('style');cadCSS.textContent='#cad-view{opacity:0;transition:opacity .26s ease;background:#0b1019;border:1px solid #34445a;border-radius:9px;overflow:hidden;margin-bottom:7px}#cad-view.on{opacity:1}#cad-view[hidden]{display:none} .cad-head{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;color:#dce8fa;font-size:12px}.cad-head span{color:#9fb2cb;font-size:11px}#cad-canvas{width:100%;height:clamp(160px,30dvh,300px);display:block;touch-action:none;cursor:grab;background:radial-gradient(ellipse,#1c2c3c,#0b1019 75%)}#cad-canvas:active{cursor:grabbing}.cad-actions{display:flex;gap:6px;padding:7px}.cad-actions button{font-size:11px;padding:6px 10px;flex:0 0 auto}';document.head.append(cadCSS);
+          const cadCanvas=$('cad-canvas'),cadCtx=cadCanvas.getContext('2d');let cadState=null,cadFade=0,az=.72,cadElevation=.55,zoomView=1,lastPointer=null;
+          function drawCAD(){
+           if(!cadState||cadPanel.hidden||!cadCtx)return;
+           const w=cadCanvas.clientWidth,h=cadCanvas.clientHeight;if(!w||!h)return;
+           const dpr=Math.min(2,window.devicePixelRatio||1);cadCanvas.width=Math.round(w*dpr);cadCanvas.height=Math.round(h*dpr);cadCtx.setTransform(dpr,0,0,dpr,0,0);cadCtx.clearRect(0,0,w,h);
+           const c=Math.cos(az),s=Math.sin(az),e=Math.cos(cadElevation),f=Math.sin(cadElevation),{center,extent,mesh}=cadState,k=Math.min(w,h)*.72/extent*zoomView;
+           const rotate=v=>{const x=v[0]-center[0],y=v[1]-center[1],z=v[2]-center[2],a=c*x-s*y,b=s*x+c*y;return [a,b*f+z*e,-b*e+z*f]};
+           const project=v=>[w/2+v[0]*k,h/2-v[1]*k];
+           const faces=mesh.map(t=>{const v=t.map(rotate),n=cadNormal(v);return {v,n,z:v.reduce((a,b)=>a+b[2],0)/3}}).filter(t=>t.n[2]>-1e-8).sort((a,b)=>a.z-b.z);
+           for(const t of faces){const pts=t.v.map(project),light=Math.max(0,.18*t.n[0]+.5*t.n[1]+.8*t.n[2]),b=.38+.62*light;cadCtx.fillStyle='rgb('+Math.round(68*b)+','+Math.round(174*b)+','+Math.round(245*b)+')';cadCtx.strokeStyle='rgba(12,29,48,.18)';cadCtx.lineWidth=.38;cadCtx.beginPath();cadCtx.moveTo(...pts[0]);cadCtx.lineTo(...pts[1]);cadCtx.lineTo(...pts[2]);cadCtx.closePath();cadCtx.fill();cadCtx.stroke()}
+          }
+          function showCAD(plan){
+           const mesh=cadTriangles(plan);clearTimeout(cadFade);
+           if(!mesh.length){cadPanel.classList.remove('on');cadFade=setTimeout(()=>{cadPanel.hidden=true;cadState=null},260);return}
+           const points=mesh.flat(),min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];points.forEach(v=>v.forEach((n,i)=>{min[i]=Math.min(min[i],n);max[i]=Math.max(max[i],n)}));
+           const center=min.map((n,i)=>(n+max[i])/2),extent=Math.max(...max.map((n,i)=>n-min[i]));cadState={mesh,plan,center,extent};az=.72;cadElevation=.55;zoomView=1;
+           $('cad-title').textContent=plan.kind==='tube'?'Hollow cylinder':plan.kind[0].toUpperCase()+plan.kind.slice(1);$('cad-meta').textContent=max.map((n,i)=>Number((n-min[i]).toPrecision(5))).join(' × ')+' mm';cadPanel.hidden=false;requestAnimationFrame(()=>{cadPanel.classList.add('on');drawCAD()});
+          }
+          cadCanvas.onpointerdown=e=>{lastPointer=[e.clientX,e.clientY];cadCanvas.setPointerCapture(e.pointerId)};
+          cadCanvas.onpointermove=e=>{if(!lastPointer)return;az+=(e.clientX-lastPointer[0])*.012;cadElevation=Math.max(-1.48,Math.min(1.48,cadElevation+(e.clientY-lastPointer[1])*.012));lastPointer=[e.clientX,e.clientY];drawCAD()};
+          cadCanvas.onpointerup=cadCanvas.onpointercancel=()=>{lastPointer=null};
+          cadCanvas.onwheel=e=>{e.preventDefault();zoomView=Math.max(.45,Math.min(3,zoomView*Math.exp(-e.deltaY*.002)));drawCAD()};
+          $('cad-reset').onclick=()=>{az=.72;cadElevation=.55;zoomView=1;drawCAD()};
+          function cadDownload(data,type,ext){if(!cadState)return;const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download='ruleai-'+cadState.plan.kind+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+          $('cad-stl').onclick=()=>cadState&&cadDownload(cadSTL(cadState.mesh),'model/stl','stl');
+          $('cad-scad').onclick=()=>cadState&&cadDownload(cadState.plan.code,'text/plain','scad');
+          window.addEventListener('resize',drawCAD);if(typeof ResizeObserver!=='undefined')new ResizeObserver(drawCAD).observe(cadCanvas);
+          RULEAI_CAD_EOF
+          cat > tools/install_cad.py <<'RULEAI_CAD_EOF'
+          from pathlib import Path
+          p=Path('index.html');s=p.read_text()
+          assert '<title>RuleAI 0.26</title>' in s
+          s=s.replace('<title>RuleAI 0.26</title>','<title>RuleAI 0.27</title>').replace('Physics · 0.26','Physics · 0.27').replace("domain+' · 0.26'","domain+' · 0.27'")
+          anchor='async function semanticQuery(input){'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,Path('tools/cad_geometry.js').read_text()+'\n'+anchor)
+          s=s.replace('semanticNumeric(original)||semanticPhysical(original)||semanticCAD(original)','cadRequest(original)||semanticNumeric(original)||semanticPhysical(original)||semanticCAD(original)')
+          # Show/hide the model from the public prompt's actual returned plan.
+          anchor='let answerRequest=0, conversationTopic=null;'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,Path('tools/cad_view.js').read_text()+'\n'+anchor)
+          s=s.replace("session=result;$('speak').hidden", "session=result;showCAD(result.plan);$('speak').hidden")
+          s=s.replace("run++;$('output').hidden=false;$('answer').textContent='Searching knowledge…';", "run++;$('output').hidden=false;showCAD(null);$('answer').textContent='Searching knowledge…';")
+          s=s.replace('ruleai-026-offline','ruleai-027-offline')
+          p.write_text(s)
+          # New snapshots include the new application, while old offline installations still work.
+          p=Path('sw.js');s=p.read_text().replace("const CACHE='ruleai-026-offline';","const CACHE='ruleai-027-offline';").replace("const prior=await caches.open('ruleai-025-offline'),old=await prior.match(e.request);if(old)return old;","for(const name of ['ruleai-026-offline','ruleai-025-offline']){const prior=await caches.open(name),old=await prior.match(e.request);if(old)return old;}")
+          p.write_text(s)
+          RULEAI_CAD_EOF
+          cat > tools/test_cad.cjs <<'RULEAI_CAD_EOF'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('index.html','utf8');
+          const between=(a,b)=>{let i=html.indexOf(a),j=html.indexOf(b,i);assert.ok(i>=0&&j>i);return html.slice(i,j)};
+          const engine=between('const groups=','let x=0')+between('const domains=',';')+';'+between('function physicsReason','const importInput')+between('/* BUILD_KNOWLEDGE_START */','/* BUILD_KNOWLEDGE_END */');
+          const ctx=vm.createContext({console,fetch:async path=>{if(!fs.existsSync(path))return {ok:false};return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path,'utf8')),arrayBuffer:async()=>{let b=fs.readFileSync(path);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)}}}});
+          vm.runInContext(engine+'\nthis.ask=answerQuestion;this.mesh=cadTriangles;this.stl=cadSTL;',ctx);
+          const cases=[
+           ['Generate a cube','cube',8000],
+           ['Make me a 50mm cube','cube',125000],
+           ['Generate a 3D model of a rectangular block measuring 50 x 30 x 20 mm','cuboid',30000],
+           ['Make a sphere with diameter 40 mm','sphere',4*Math.PI*20**3/3],
+           ['Create a cylinder with height 45 mm and diameter 30 mm','cylinder',Math.PI*15**2*45],
+           ['Make a hollow tube with outer diameter 30 mm, inner diameter 20 mm and height 50 mm','tube',Math.PI*(15**2-10**2)*50],
+           ['Generate a pipe with outer diameter 40 mm, wall thickness 3 mm and height 80 mm','tube',Math.PI*(20**2-17**2)*80],
+           ['Build a cone with radius 25 mm and height 40 mm','cone',Math.PI*25**2*40/3],
+           ['Create a cube with side length 2 cm','cube',8000],
+           ['Generate a cuboid with dimensions 2 cm x 30 mm x 0.04 m','cuboid',24000]
+          ];
+          const vertex=v=>v.map(x=>Math.round(x*1e7)).join(',');
+          function checkMesh(T,ideal){
+           const edges=new Map();let vol=0;
+           for(const [a,b,c] of T){
+            assert.ok([...a,...b,...c].every(Number.isFinite));
+            assert.ok(new Set([a,b,c].map(vertex)).size===3,'degenerate triangle');
+            for(const [x,y] of [[a,b],[b,c],[c,a]]){
+             const p=vertex(x),q=vertex(y),key=[p,q].sort().join('|'),v=edges.get(key)||[0,0];
+             v[0]++;v[1]+=p<q?1:-1;edges.set(key,v)
+            }
+            vol+=(a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6;
+           }
+           assert.ok([...edges.values()].every(([n,d])=>n===2&&d===0),'mesh not closed or oriented');
+           assert.ok(Math.abs(vol-ideal)/ideal<.012,'mesh volume differs from ideal geometry: '+vol+' vs '+ideal);
+           return vol
+          }
+          (async()=>{for(const [q,k,v] of cases){const r=await ctx.ask(q,null);assert.equal(r.status,'solved',q+' — '+r.message);assert.equal(r.plan.kind,k);const t=ctx.mesh(r.plan);assert.ok(t.length);const volume=checkMesh(t,v);const stl=ctx.stl(t);assert.equal(stl.byteLength,84+50*t.length);assert.equal(new DataView(stl).getUint32(80,true),t.length);console.log(JSON.stringify({q,kind:k,triangles:t.length,volume,stlBytes:stl.byteLength}))}
+           for(const q of ['Make a cube -20 mm','Generate a tube with outer diameter 20 mm and inner diameter 30 mm and height 10 mm','Build a cylinder with radius 20 mm','Make a cube with holes','Create a cylinder with radius 10 mm and diameter 40 mm and height 30 mm']){let r=await ctx.ask(q,null);assert.ok(!r.plan&&r.status!=='solved',q+' silently generated an invalid shape: '+r.message)}
+           console.log('CAD_TESTS 15 PASS — all generated meshes watertight, oriented and volume-checked')
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          RULEAI_CAD_EOF
+          python tools/install_cad.py
+          python -c 'from pathlib import Path; Path("/tmp/ruleai27.js").write_text(Path("index.html").read_text().split("<script>",1)[1].split("</script>",1)[0])'
+          node --check /tmp/ruleai27.js
+      - name: Verify CAD geometry and existing rules
+        run: |
+          node tools/test_cad.cjs
+          node tools/test_reason.cjs
+          node tools/test_atlas.cjs
+          node tools/test_semantic.cjs
+      - name: Publish tested update
+        run: |
+          git config user.name "RuleAI CAD compiler"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js tools/cad_geometry.js tools/cad_view.js tools/install_cad.py tools/test_cad.cjs
+          git commit -m "RuleAI 0.27: natural CAD prompts, real 3D mesh preview and binary STL export"
+          git push origin HEAD:main
