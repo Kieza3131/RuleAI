@@ -3,7 +3,7 @@ const html=fs.readFileSync(process.argv[2] || 'index.html','utf8');
 const between=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert.ok(i>=0&&j>i,'Source boundaries: '+a);return html.slice(i,j)};
 const domain=between('const domains=',';')+';';
 const engine=between('const groups=','let x=0')+domain+between('function physicsReason','const importInput')+between('/* BUILD_KNOWLEDGE_START */','/* BUILD_KNOWLEDGE_END */');
-const ctx=vm.createContext({console,fetch:async path=>{if(!fs.existsSync(path))return {ok:false};return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path,'utf8'))}}});
+const ctx=vm.createContext({console,fetch:async path=>{if(!fs.existsSync(path))return {ok:false};return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path,'utf8')),arrayBuffer:async()=>{let b=fs.readFileSync(path);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)}}}});
 vm.runInContext(engine+'\nthis.ask=reason; this.askAsync=answerQuestion;',ctx);
 const cases=[];
 function add(category,q,expected,status){cases.push({category,q,expected,status})}
