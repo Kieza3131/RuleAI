@@ -1,0 +1,30 @@
+name: Compile bundled knowledge
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: knowledge-compiler
+  cancel-in-progress: false
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/compile_knowledge.py
+      - run: python tools/bundle_knowledge.py
+      - name: Commit validated bundle
+        run: |
+          git config user.name "RuleAI knowledge compiler"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html knowledge/wikidata-core.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh bundled Wikidata knowledge"
+            git push
+          fi
