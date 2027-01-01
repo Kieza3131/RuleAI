@@ -2,7 +2,7 @@
 function reason(input){
  const q=input.toLowerCase().replace(/−/g,'-'),facts={},trace=[],assumptions=[],used=new Set();
  const put=(k,v,u,source)=>{if(!Number.isFinite(v))return; if(facts[k]&&Math.abs(facts[k].v-v)>1e-7*Math.max(1,Math.abs(v)))throw Error('Conflicting values for '+k);facts[k]={v,u,source}};
- const visit=(id,msg)=>{if(!used.has(id)){used.add(id);trace.push({id,msg})}};
+ const visit=(id,msg)=>{if(!used.has(id+'|'+msg)){used.add(id+'|'+msg);trace.push({id,msg})}};
  const units={m:'m',km:'m',cm:'m',s:'s',sec:'s',seconds:'s',kg:'kg',g:'kg',n:'N',j:'J',w:'W','m/s':'m/s','km/h':'m/s','m/s²':'m/s²','m/s^2':'m/s²'};
  const scale={km:1000,cm:.01,g:.001,'km/h':1/3.6};
  const falling=/\b(drop(?:ped|s)?|fall(?:ing|s)?|free fall|hit the ground)\b/.test(q);
@@ -27,7 +27,7 @@ function reason(input){
  ['velocity','v',['s','v0','a'],'m/s',()=>falling?Math.sqrt(V('v0')**2+2*V('a')*V('s')):NaN,'v² = v₀² + 2as'],
  ['work','K',['m','v'],'J',()=>.5*V('m')*V('v')**2,'K = ½mv²'],['momentum','p',['m','v'],'kg·m/s',()=>V('m')*V('v'),'p = mv'],['energy','U',['m','a','s'],'J',()=>V('m')*V('a')*V('s'),'U = mgh (height relative to reference)']];
  function solve(k,path=new Set()){if(facts[k])return true;if(path.has(k))return false;for(const [id,out,ins,u,fn,formula] of ops.filter(o=>o[1]===k)){if(ins.every(i=>solve(i,new Set([...path,k])))){let v=fn();if(Number.isFinite(v)&&(k!=='t'||v>=0)&&(k!=='m'||v>0)){put(k,v,u,id);visit(id,formula);return true}}}return false}
- if(!solve(target)){let candidates=ops.filter(o=>o[1]===target).map(o=>o[2].filter(k=>!facts[k])).sort((a,b)=>a.length-b.length);let names={s:'displacement or height',v0:'initial velocity',v:'velocity',a:'acceleration',t:'elapsed time',m:'mass',F:'net force'};return result('missing','Insufficient information. Please provide '+(candidates[0]||[]).map(k=>names[k]||k).join(' and ')+'.')}
+ if(!solve(target)){if(falling&&target==='t'&&!facts.s&&!facts.v)return result('missing','Please provide the height or vertical displacement, and whether the object is released from rest.');let candidates=ops.filter(o=>o[1]===target).map(o=>o[2].filter(k=>!facts[k])).sort((a,b)=>a.length-b.length);let names={s:'displacement or height',v0:'initial velocity',v:'velocity',a:'acceleration',t:'elapsed time',m:'mass',F:'net force'};return result('missing','Insufficient information. Please provide '+(candidates[0]||[]).map(k=>names[k]||k).join(' and ')+'.')}
  let z=facts[target];visit('units','Check output dimensions and finite result.');let names={t:'Elapsed time',v:'Velocity',s:'Displacement',F:'Net force',a:'Acceleration',m:'Mass',K:'Kinetic energy',p:'Momentum',U:'Potential energy'};return result('solved',names[target]+' = '+Number(z.v.toPrecision(6))+' '+z.u+'.'+(assumptions.length?' Assumptions: '+assumptions.join(' '):''));
  }catch(e){return result('invalid',e.message)}
 }
