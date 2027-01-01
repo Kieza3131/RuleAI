@@ -200,6 +200,10 @@ if(fs.existsSync('lexicon/roots/manifest.json')){
  }
  assert.equal(origins,manifest.headwords);assert.equal(derived,manifest.root_forms_with_derivatives);
  console.log('Validated etymology corpus:',origins,'English headwords and',derived,'root forms');
+ const actual=JSON.parse(fs.readFileSync('lexicon/roots/e.json','utf8'));
+ vm.runInContext('installRootShard("e",'+JSON.stringify({version:1,shard:'e',entries:{etymology:actual.entries.etymology}})+')',ctx);
+ add('live root corpus','What is the etymology of etymology?',/Ancient Greek/);
+ add('live root corpus','What words derive from etymology?',/etymological/);
 }
 for(const [q,e] of [
  ['Calculate electrical power at 12 V and 2 A',/^24 W\./],
