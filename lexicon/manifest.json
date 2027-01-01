@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "counts": {
+    "definitions": 107947,
+    "pronunciations": 126052,
+    "headwords": 202442,
+    "senses": 162848,
+    "variants": 135164
+  },
+  "definitionSource": "https://github.com/wordset/wordset-dictionary/tree/4503bfafbe4556361a296b9d368c18168dfb56c3",
+  "pronunciationSource": "https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690",
+  "etymologySource": "https://github.com/jmsv/ety-python/tree/15ddf84b658bb1ccc91e793e2014d17fde80457b",
+  "licenses": "See lexicon/README.md"
+}

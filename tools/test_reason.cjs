@@ -155,6 +155,92 @@ for(const e of eventJson){
 for(const r of countryJson.records){
  add('country integrity','What is the ISO alpha-3 code of '+r.a+'?',new RegExp('^'+r.b+'$'));
 }
+// Test lexical routing with genuine samples from the declared open dictionaries.
+const lexicalFixture={"a":{"algorithm":[[["noun","a precise rule (or set of rules) specifying how to solve some problem",["algorithmic rule","algorithmic program"]]],["AE1 L G ER0 IH2 DH AH0 M"]]},"e":{"etymology":[[["noun","the study of the sources and development of words",[]],["noun","a history of a word",[]]],["EH2 T AH0 M AA1 L AH0 JH IY0","EH2 T IH0 M AA1 L AH0 JH IY0"]]},"b":{"biology":[[["noun","the science that studies living organisms",["biological science"]],["noun","all the plant and animal life of a particular region",["biota"]],["noun","characteristic life processes and phenomena of living organisms",[]]],["B AY0 AA1 L AH0 JH IY0"]]},"t":{"telephone":[[["noun","electronic equipment that converts sound into electrical signals that can be transmitted over distances and then converts received signals back into sounds",["phone"]],["noun","transmitting speech at a distance",["telephony"]],["verb","get or try to get into communication (with someone) by telephone",["call"]]],["T EH1 L AH0 F OW2 N"]],"transport":[[["noun","the act of moving something from one location to another",["transfer"]],["noun","the commercial enterprise of moving goods and materials",["transportation"]],["noun","something that serves as a means of transportation",["conveyance"]],["noun","a mechanism that transports magnetic tape across the read/write heads of a tape playback/recorder",["tape drive","tape transport"]],["noun","an exchange of molecules (and their kinetic energy and momentum) across the boundary between adjacent layers of a fluid or across cell membranes",[]],["noun","a state of being carried away by overwhelming emotion",["exaltation","ecstasy","rapture","raptus"]],["verb","send from one person or place to another",["transfer"]],["verb","move while supporting, either in a vehicle or in one's hands or on one's body",["carry"]],["verb","hold spellbound",["delight","enchant","enrapture","enthrall","ravish","enthral"]],["verb","transport commercially",["ship","send"]],["verb","move something or somebody around",[]]],["T R AE0 N S P AO1 R T","T R AE1 N S P AO0 R T"]]},"q":{"quixotic":[[["adjective","not sensible about practical matters",["wild-eyed"]]],["K W IH0 K S AA1 T IH0 K"]]},"s":{"serendipity":[[["noun","good luck in making unexpected and fortunate discoveries",[]]],["S EH2 R AH0 N D IH1 P IH0 T IY0"]]},"u":{"ubiquitous":[[["adjective","being present everywhere at once",["omnipresent"]]],["Y UW0 B IH1 K W IH0 T AH0 S"]]},"l":{"lead":[[["verb","move ahead (of others) in time or space",["precede"]],["verb","travel in front of",["head"]],["verb","take somebody somewhere",["take"]],["verb","be in charge of",["head"]],["verb","be conducive to",["contribute"]],["verb","have as a result or residue",["leave"]],["verb","tend to or result in",[]],["verb","stretch out over a distance, space, time, or scope",["pass"]],["verb","lead, extend, or afford access",["go"]],["verb","cause something to pass or lead somewhere",["run"]],["verb","be ahead of others",["top"]],["noun","the playing of a card to start a trick in bridge",[]],["noun","a position of leadership, especially in the phrase 'take the lead'",[]],["noun","a jumper that consists of a short piece of wire",["jumper cable","jumper lead","booster cable"]],["noun","mixture of graphite with clay in different degrees of hardness",["pencil lead"]],["noun","thin strip of metal used to separate lines of type in printing",["leading"]],["noun","restraint consisting of a rope (or light chain) used to restrain an animal",["leash"]],["noun","the timing of ignition relative to the position of the piston in an internal-combustion engine",["spark advance"]],["noun","an advantage held by a competitor in a race",[]],["noun","evidence pointing to a possible solution",["track"]],["noun","the introductory section of a story",["lead-in","lede"]],["noun","a news story of major importance",["lead story"]],["noun","an indication of potential opportunity",["wind"]],["noun","in baseball or softball, the position taken by a base runner preparing to advance to the next base",[]],["noun","an actor who plays a principal role",["star","principal"]],["noun","(sports) the score by which a team or individual is winning",[]],["noun","the angle between the direction a gun is aimed and the position of a moving target (correcting for the flight time of the missile)",[]],["noun","a soft heavy toxic malleable metallic element",[]],["verb","cause to undertake a certain action",[]],["verb","preside over",["chair"]],["verb","lead, as in the performance of a composition",["conduct"]]],["L EH1 D","L IY1 D"]]},"r":{"read":[[["noun","something that is read",[]],["verb","make sense of a language",["translate","understand","interpret"]],["verb","to be a student of a certain subject",["study"]],["verb","to hear and understand",[]],["verb","interpret something in a certain way",["take"]],["verb","interpret something that is written or printed",[]],["verb","look at, interpret, and say out loud something that is written or printed",[]],["verb","interpret the significance of, as of palms, tea leaves, intestines, the sky",[]],["verb","obtain data from magnetic tapes",["scan"]],["verb","indicate a certain reading",["record"]],["verb","audition for a stage role by reading parts of a role",[]],["verb","have or contain a certain wording or form",["say"]]],["R EH1 D","R IY1 D"]],"run":[[["verb","be affected by",[]],["verb","have a particular form",["go"]],["verb","change or be different within limits",["range"]],["noun","a score in baseball made by a runner touching all four bases safely",["tally"]],["noun","the act of running",["running"]],["noun","a regular trip",[]],["noun","a short trip",[]],["noun","(American football) a play in which a player attempts to carry the ball through or past the opposing team",["running","running play","running game"]],["noun","the act of testing something",["test","trial"]],["noun","an unbroken chronological sequence",[]],["noun","the pouring forth of a fluid",["discharge"]],["noun","a row of unravelled stitches",["ladder","ravel"]],["noun","a race run on foot",["footrace","foot race"]],["noun","a race between candidates for elective office",["campaign","political campaign"]],["noun","an unbroken series of events",["streak"]],["noun","a small stream",["rill","rivulet","runnel","streamlet"]],["noun","the production achieved during a continuous period of operation (of a machine or factory etc.)",[]],["noun","unrestricted freedom to use",[]],["noun","the continuous period of time during which something (a machine or a factory) operates or continues in operation",[]],["verb","become undone",["unravel"]],["verb","come unraveled or undone as if by snagging",["ladder"]],["verb","reduce or cause to be reduced from a solid to a liquid state, usually by heating",["melt","melt down"]],["verb","cause to perform",[]],["verb","progress by being changed",["move"]],["verb","change from one state to another",[]],["verb","compete in a race",["race"]],["verb","run, stand, or compete for an office or a position",["campaign"]],["verb","pursue for food or sport (as of wild animals)",["hunt","hunt down","track down"]],["verb","pass over, across, or through",["pass"]],["verb","perform as expected when applied",["go","work","function","operate"]],["verb","be operating, running or functioning",[]],["verb","carry out",["take"]],["verb","cause to emit recorded audio or video",["play"]],["verb","include as the content",["carry"]],["verb","travel a route regularly",["ply"]],["verb","cover by running",[]],["verb","move fast by using one's feet, with one foot off the ground at any given time",[]],["verb","travel rapidly, by any (unspecified) means",[]],["verb","run with the ball",[]],["verb","keep company",["consort"]],["verb","sail before the wind",[]],["verb","be diffused",["bleed"]],["verb","move along, of liquids",["course","flow","feed"]],["verb","flee",["escape"]],["verb","cause an animal to move fast",[]],["verb","move about freely and without restraint, or act as if running around in an uncontrolled way",[]],["verb","deal in illegally, such as arms or liquor",["black market"]],["verb","set animals loose to graze",[]],["verb","direct or control",["operate"]],["verb","make without a miss",[]],["verb","carry out a process or program, as on a computer or a machine",["execute"]],["verb","occur persistently",[]],["verb","continue to exist",["persist","endure","prevail","die hard"]],["verb","extend or continue for a certain period of time",["run for"]],["verb","stretch out over a distance, space, time, or scope",["pass"]],["verb","cause something to pass or lead somewhere",["lead"]],["verb","have a tendency or disposition to do or be something",["lean","incline","tend","be given"]]],["R AH1 N"]]},"c":{"cat":[[["noun","feline mammal usually having thick soft fur and no ability to roar: domestic cats",["true cat"]],["noun","any of several large cats typically able to roar and living in the wild",["big cat"]],["noun","a large tracked vehicle that is propelled by two endless metal belts",[]],["noun","a whip with nine knotted cords",["cat-o'-nine-tails"]],["noun","the leaves of the shrub Catha edulis which are chewed like tobacco or used to make tea",[]],["noun","a spiteful woman gossip",[]],["noun","an informal term for a youth or man",["guy","hombre","bozo"]],["verb","to eject the contents of the stomach through the mouth",["cast"]],["verb","to beat with a cat-o'-nine-tails",[]]],["K AE1 T"]]},"d":{"dog":[[["noun","a member of the genus Canis (probably descended from the common wolf) that has been domesticated by man since prehistoric times",["domestic dog"]],["noun","metal supports for logs in a fireplace",["andiron","firedog"]],["noun","a hinged catch that fits into a notch of a ratchet to move a wheel forward or prevent it from moving backward",["click"]],["noun","a smooth-textured sausage of minced beef or pork usually smoked",["frank","frankfurter","hotdog","hot dog","wiener","wienerwurst","weenie"]],["noun","someone who is morally reprehensible",["hound"]],["noun","informal term for a man",[]],["noun","a dull unattractive unpleasant girl or woman",["frump"]],["verb","go after with the intent to catch",["tag"]]],["D AO1 G"]],"dictionary":[[["noun","a reference book containing an alphabetical list of words with information about them",["lexicon"]]],["D IH1 K SH AH0 N EH2 R IY0"]]},"h":{"hello":[[["noun","an expression of greeting",["hullo","hi","howdy","how-do-you-do"]]],["HH AH0 L OW1","HH EH0 L OW1"]]},"p":{"photosynthesis":[[["noun","synthesis of compounds with the aid of radiant energy, especially in plants",[]]],["F OW2 T OW0 S IH1 N TH AH0 S IH0 S"]]}};
+for(const [shard,entries] of Object.entries(lexicalFixture))vm.runInContext('installLexiconShard('+JSON.stringify(shard)+','+JSON.stringify({version:1,shard,entries})+')',ctx);
+for (const [q,e] of [
+ ['Define quixotic',/not sensible about practical matters/],
+ ['What does serendipity mean?',/unexpected and fortunate discoveries/],
+ ['What is the meaning of ubiquitous?',/present everywhere/],
+ ['Definition of etymology',/sources and development of words/],
+ ['Define dictionary',/alphabetical list/],
+ ['Define hello',/expression of greeting/],
+ ['Define photosynthesis',/radiant energy/],
+ ['What does algorithm mean?',/precise rule/],
+ ['How do you pronounce lead?',/L EH1 D[\s\S]*L IY1 D/],
+ ['How is read pronounced?',/R EH1 D[\s\S]*R IY1 D/],
+ ['Pronunciation of quixotic',/K W IH0 K S AA1 T IH0 K/],
+ ['What is the etymology of algorithm?',/al-Khwārizmī/],
+ ['Where does the word biology come from?',/bíos/],
+ ['What is the Latin root of transport?',/portāre/],
+ ['Why is it called telephone?',/tele-/],
+ ['What are synonyms for algorithm?',/algorithmic rule/]
+])add('dictionary',q,e);
+add('dictionary guard','How do you pronounce zxqwerty?',null,'unknown');
+vm.runInContext(`installRootShard('s',{version:1,shard:'s',entries:{'synthetic root test':[[['testform','Latin'],['olderform','Ancient Greek']]]}})`,ctx);
+vm.runInContext(`installRootShard('t',{version:1,shard:'t',entries:{testform:{origins:[],derived:[['synthetic root test','testform','Latin']]}}})`,ctx);
+add('dictionary','What words derive from testform?',/synthetic root test/);
+add('dictionary','What is the origin of synthetic root test?',/testform \(Latin\).*olderform \(Ancient Greek\)/);
+// Check full source shard integrity when built data is present (CI).
+if(fs.existsSync('lexicon/manifest.json')){
+ const manifest=JSON.parse(fs.readFileSync('lexicon/manifest.json','utf8'));let definitions=0,pronunciations=0,headwords=0,senses=0,variants=0;
+ for(const shard of 'abcdefghijklmnopqrstuvwxyz'.split('').concat('misc')){
+  const data=JSON.parse(fs.readFileSync('lexicon/'+shard+'.json','utf8'));
+  assert.equal(data.shard,shard);headwords+=Object.keys(data.entries).length;
+  for(const [word,r] of Object.entries(data.entries)){assert.equal(/^[a-z]/.test(word)?word[0]:'misc',shard);assert.equal(r.length,2);if(r[0].length){definitions++;senses+=r[0].length}if(r[1].length){pronunciations++;variants+=r[1].length}}
+ }
+ assert.deepEqual({definitions,pronunciations,headwords,senses,variants},manifest.counts);
+ console.log('Validated full lexical corpus:',headwords,'headwords');
+}
+if(fs.existsSync('lexicon/roots/manifest.json')){
+ const manifest=JSON.parse(fs.readFileSync('lexicon/roots/manifest.json','utf8'));let origins=0,derived=0;
+ for(const shard of 'abcdefghijklmnopqrstuvwxyz'.split('').concat('misc')){
+  const data=JSON.parse(fs.readFileSync('lexicon/roots/'+shard+'.json','utf8'));assert.equal(data.shard,shard);
+  for(const [word,row] of Object.entries(data.entries)){assert.equal(/^[a-z]/.test(word)?word[0]:'misc',shard);assert.ok(Array.isArray(row.origins)&&Array.isArray(row.derived));if(row.origins.length)origins++;if(row.derived.length)derived++}
+ }
+ assert.equal(origins,manifest.headwords);assert.equal(derived,manifest.root_forms_with_derivatives);
+ console.log('Validated etymology corpus:',origins,'English headwords and',derived,'root forms');
+}
+for(const [q,e] of [
+ ['Calculate electrical power at 12 V and 2 A',/^24 W\./],
+ ['Calculate current from 24 V and 6 ohms',/^4 A\./],
+ ['Find resistance given 12 V and 2 A',/^6 Ω\./],
+ ['Calculate pressure from 500 N of force over 0.25 m²',/^2000 Pa\./],
+ ['Find mass given density 2 g/cm³ and volume 500 ml',/^1 kg\./],
+ ['Calculate flow rate through 0.03 m² at 2 m/s',/^0\.06 m³\/s\./],
+ ['Calculate torque with a perpendicular force of 15 N and lever arm of 2 m',/^30 N·m\./],
+ ['Calculate energy at 2 kW over 3 hours',/^21600000 J\./],
+ ['Calculate electrical power with 12 V and 6 ohms',/^24 W\./],
+ ['Calculate energy with 12 V and 6 ohms over 10 s',/^240 J\./],
+ ['Calculate volume with 2 m² at 3 m/s over 4 s',/^24 m³\./],
+ ['Calculate mass given density 1000 kg/m³ and flow 2 l/s over 3 s',/^6 kg\./],
+ ['Convert 1 m³ to litres','1000 l'],
+ ['Convert 0 °C to °F','32 °F'],
+ ['Convert 100 °C to K','373.15 K'],
+ ['Convert 10 mW to W','0.01 W'],
+ ['Convert 2 MW to W','2000000 W'],
+ ['Convert 3 km² to hectares','300 ha'],
+ ['What weekday was 2024-02-29?','Thursday'],
+ ['How many days between 2024-02-28 and 2024-03-01?','2 days'],
+ ['Is 1900 a leap year?','No, 1900 is not a leap year.'],
+ ['Is 2000 a leap year?','Yes, 2000 is a leap year.']
+])add('engineering',q,e);
+for(const [q,status] of [
+ ['Convert -300 °C to K','invalid'],
+ ['Calculate torque with 15 N and 2 m','missing'],
+ ['Calculate pressure with 0 m² and 10 N','invalid'],
+ ['Calculate electrical power at 12 V and 2 A with 0.8 power factor','unsupported'],
+ ['Calculate pressure from 5 kg and 2 m²','missing'],
+ ['How many days between 2023-02-29 and 2023-03-01?','invalid'],
+ ['Calculate electrical power with 12 V and 3 A and 6 ohms','invalid']
+])add('engineering guard',q,null,status);
+for(let i=1;i<=30;i++){
+ let v=i*6,r=i*3,j=i*2;
+ add('engineering generated','Find current using '+v+' V and '+r+' ohms',/^2 A\./);
+ add('engineering generated','Find electrical power using '+v+' V and '+r+' ohms',new RegExp('^'+v*2+' W\\.'));
+ add('engineering generated','Calculate energy from '+j+' W for '+i+' seconds',new RegExp('^'+j*i+' J\\.'));
+ add('engineering generated','Find density of a sample of '+i*3+' kg and '+i+' m³',/^3 kg\/m³\./);
+}
 assert.equal(new Set(cases.map(x=>x.q)).size,cases.length);
 const totals={}, failures=[];
 for(const c of cases){

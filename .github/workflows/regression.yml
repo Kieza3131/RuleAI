@@ -6,6 +6,8 @@ on:
       - 'tools/test_reason.cjs'
       - 'tools/bundle_reference.py'
       - 'knowledge/**'
+      - 'lexicon/**'
+      - 'tools/compile_etymology.py'
       - '.github/workflows/regression.yml'
   pull_request:
     paths:
@@ -13,6 +15,8 @@ on:
       - 'tools/test_reason.cjs'
       - 'tools/bundle_reference.py'
       - 'knowledge/**'
+      - 'lexicon/**'
+      - 'tools/compile_etymology.py'
       - '.github/workflows/regression.yml'
   workflow_dispatch:
 permissions:

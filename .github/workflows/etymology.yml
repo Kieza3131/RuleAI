@@ -1,0 +1,38 @@
+name: Build English etymology corpus
+on:
+  push:
+    paths:
+      - 'tools/compile_etymology.py'
+      - '.github/workflows/etymology.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ruleai-etymology
+  cancel-in-progress: false
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tools/compile_etymology.py
+      - run: node tools/test_reason.cjs
+      - name: Publish validated root shards
+        run: |
+          git config user.name "RuleAI etymology compiler"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lexicon/roots
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish English word origins and derivative index"
+            git pull --rebase origin main
+            git push origin main
+          fi
