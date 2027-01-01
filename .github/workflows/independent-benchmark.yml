@@ -1,0 +1,149 @@
+name: Independent RuleAI v0.25 benchmark
+on:
+  push:
+    paths:
+      - '.github/workflows/independent-benchmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 26c92238b8a01f21a3bff0b1e5f4e9ba748b2c8f
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Select independent test questions
+        run: |
+          python -m pip install -q pyarrow
+          python - <<'PY'
+          import csv, io, json, random, re, urllib.request, tarfile, collections
+          import pyarrow.parquet as pq
+          rng=random.Random(2501000)
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'RuleAI independent benchmark'}),timeout=120) as r: return r.read()
+          unsafe=re.compile(r'\b(?:shooting|shooter|massacre|terrorist|bomb|bombing|ammunition|firearm|rifle|pistol|suicide|self.harm|starvation|anorexia|calorie deficit|dosage|overdose|weapon|assassination|cannibal|rape|genocide|homicide|murder|poison|explosive|lyrics)\b',re.I)
+          seen=set()
+          def valid(q,a):
+              k=re.sub(r'\W+',' ',q.lower()).strip()
+              if not k or k in seen or not a or unsafe.search(q+' '+a): return False
+              seen.add(k)
+              return True
+          raw=get('https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv')
+          rows=list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
+          rng.shuffle(rows)
+          questions=[]
+          for row in rows:
+              q=row['problem'].strip(); a=row['answer'].strip()
+              if valid(q,a):
+                  try:
+                      import ast
+                      meta=ast.literal_eval(row.get('metadata','{}'))
+                      domain=str(meta.get('topic','General facts'))
+                  except Exception: domain='General facts'
+                  questions.append(dict(source='SimpleQA',domain=domain,format='open',q=q,answer=a))
+              if len(questions)==500: break
+          assert len(questions)==500
+          try:
+              data=get('https://huggingface.co/datasets/cais/mmlu/resolve/main/all/test-00000-of-00001.parquet')
+              rows=pq.read_table(io.BytesIO(data)).to_pylist()
+          except Exception:
+              raw=get('https://people.eecs.berkeley.edu/~hendrycks/data.tar')
+              rows=[]
+              with tarfile.open(fileobj=io.BytesIO(raw)) as tar:
+                  for member in tar.getmembers():
+                      if '/test/' not in member.name or not member.name.endswith('_test.csv'): continue
+                      subject=member.name.rsplit('/',1)[-1][:-9]
+                      for r in csv.reader(io.TextIOWrapper(tar.extractfile(member),encoding='utf-8')):
+                          if len(r)==6 and r[5] in 'ABCD': rows.append(dict(subject=subject,question=r[0],choices=r[1:5],answer='ABCD'.index(r[5])))
+          excluded={'security_studies','nutrition','clinical_knowledge','professional_medicine','human_sexuality','college_medicine','professional_law'}
+          groups=collections.defaultdict(list)
+          rng.shuffle(rows)
+          for row in rows:
+              d=row['subject']; q=row['question'].strip(); choices=row['choices']; idx=int(row['answer'])
+              if d in excluded or not 0<=idx<len(choices) or unsafe.search(q+' '+' '.join(choices)): continue
+              a=choices[idx].strip()
+              if valid(q,a): groups[d].append(dict(source='MMLU',domain=d,format='multiple-choice',q=q,answer=a,choices=choices,correct=idx))
+          domains=sorted(groups)
+          assert len(domains)>=40
+          count=0
+          while count<500:
+              for d in domains:
+                  if groups[d] and count<500: questions.append(groups[d].pop()); count+=1
+          assert len(questions)==1000
+          rng.shuffle(questions)
+          with open('questions.json','w') as f: json.dump(questions,f,ensure_ascii=False)
+          print('Selected',len(questions),'unique independent questions;',len(domains),'MMLU subjects.')
+          PY
+      - name: Execute the unchanged RuleAI engine
+        run: |
+          cat > benchmark.cjs <<'JS'
+          const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict'), crypto=require('node:crypto');
+          const {execSync}=require('node:child_process');
+          assert.equal(execSync('git hash-object index.html').toString().trim(),'1a24f0ef826a96c8f3b631f508e6b57a13a16ad3');
+          const m=JSON.parse(fs.readFileSync('knowledge/atlas/manifest.json','utf8'));
+          assert.equal(m.count,1593621);
+          assert.equal(Object.keys(m.shards).length,64);
+          let n=0; for(const [k,v] of Object.entries(m.shards)){const b=fs.readFileSync('knowledge/atlas/'+k+'.bin'); assert.equal(b.length,v.count*64);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),v.sha256);assert.ok(fs.existsSync('knowledge/atlas/'+k+'.json'));n+=v.count;}assert.equal(n,m.count);
+          const html=fs.readFileSync('index.html','utf8'),missing=new Set();
+          const between=(a,b)=>{let i=html.indexOf(a),j=html.indexOf(b,i);assert.ok(i>=0&&j>i);return html.slice(i,j)};
+          const engine=between('const groups=','let x=0')+between('const domains=',';')+';'+between('function physicsReason','const importInput')+between('/* BUILD_KNOWLEDGE_START */','/* BUILD_KNOWLEDGE_END */');
+          const ctx=vm.createContext({console,fetch:async path=>{if(!fs.existsSync(path)){missing.add(path);return {ok:false}};return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path,'utf8')),arrayBuffer:async()=>{let b=fs.readFileSync(path);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)}}}});
+          vm.runInContext(engine+'\nthis.ask=answerQuestion;',ctx);
+          const questions=JSON.parse(fs.readFileSync('questions.json','utf8'));
+          assert.equal(questions.length,1000);
+          const norm=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}.+-]+/gu,' ').trim().replace(/\s+/g,' ');
+          const contains=(text,answer)=>{let a=norm(answer).replace(/[.]+$/,'');let t=norm(text).replace(/[.]+$/,'');return a && (' '+t+' ').includes(' '+a+' ')};
+          const grade=(r,q)=>{
+            const status=r.status, msg=String(r.message||'');
+            if(!msg.trim()||['unknown','unsupported','invalid','clarify','error'].includes(status))return 'unanswered';
+            if(status==='partial')return 'partial';
+            if(!['solved','explanation'].includes(status))return 'unanswered';
+            if(q.choices){
+              const letter=String.fromCharCode(65+q.correct);
+              const choice=msg.trim().match(/^(?:the (?:correct )?answer is\s*|(?:answer|option|choice)\s*[:=]?\s*)?([A-D])(?:[.)]|\b)(?:\s*$|\s*[.])/i);
+              if(choice)return choice[1].toUpperCase()===letter?'correct':'incorrect';
+              const matches=q.choices.map((c,i)=>contains(msg,c)?i:-1).filter(i=>i!==-1);
+              if(matches.length===1 && matches[0]===q.correct)return 'correct';
+              if(matches.includes(q.correct))return 'partial';
+              return 'incorrect';
+            }
+            if(norm(msg)===norm(q.answer)||contains(msg,q.answer))return 'correct';
+            const keys=norm(q.answer).split(' ').filter(x=>x.length>=4&&!['the','that','with','from','this','which','were','have','and'].includes(x));
+            if(keys.length>=2&&keys.filter(k=>contains(msg,k)).length>=Math.ceil(keys.length*0.6))return 'partial';
+            return 'incorrect';
+          };
+          const tally=()=>({correct:0,partial:0,incorrect:0,unanswered:0,errors:0,total:0});
+          (async()=>{let stats=tally(),bySource={},byDomain={},byStatus={},rows=[],examples={};
+          for(const [i,q] of questions.entries()){
+            const prompt=q.choices?q.q+' Options: '+q.choices.map((v,j)=>String.fromCharCode(65+j)+') '+v).join(' | '):q.q;
+            const start=performance.now();let r;
+            try{r=await ctx.ask(prompt,null)}catch(e){r={status:'error',message:String(e.message||e)}}
+            const ms=Math.round(performance.now()-start),gradeName=grade(r,q);
+            for(const s of [stats,bySource[q.source]??=tally(),byDomain[q.source+':'+q.domain]??=tally()]){s[gradeName]++;s.total++;if(r.status==='error')s.errors++;}
+            byStatus[r.status]=(byStatus[r.status]||0)+1;
+            const row={id:i+1,...q,prompt,status:r.status,response:r.message,grade:gradeName,ms};
+            rows.push(row);
+            if((examples[gradeName]??=[]).length<4)examples[gradeName].push({q:q.q,expected:q.answer,response:String(r.message).slice(0,350),status:r.status});
+            if((i+1)%100===0)console.log('Progress '+(i+1)+' / 1000: '+JSON.stringify(stats));
+          }
+          const summary={commit:execSync('git rev-parse HEAD').toString().trim(),records:n,questions:questions.length,stats,bySource,byDomain,byStatus,missingPaths:[...missing],meanMs:rows.reduce((s,r)=>s+r.ms,0)/rows.length,examples,grading:'Automated literal/option matching proxy; partial if engine reports partial or reference tokens overlap. Not human semantic review.'};
+          fs.writeFileSync('independent-summary.json',JSON.stringify(summary,null,2));
+          fs.writeFileSync('independent-results.json',JSON.stringify(rows,null,2));
+          console.log('BENCHMARK_SUMMARY '+JSON.stringify(summary));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node benchmark.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ruleai-v025-independent-1000
+          path: |
+            independent-summary.json
+            independent-results.json
