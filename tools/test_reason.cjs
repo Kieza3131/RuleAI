@@ -3,8 +3,8 @@ const html=fs.readFileSync(process.argv[2] || 'index.html','utf8');
 const between=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert.ok(i>=0&&j>i,'Source boundaries: '+a);return html.slice(i,j)};
 const domain=between('const domains=',';')+';';
 const engine=between('const groups=','let x=0')+domain+between('function physicsReason','const importInput')+between('/* BUILD_KNOWLEDGE_START */','/* BUILD_KNOWLEDGE_END */');
-const ctx=vm.createContext({console});
-vm.runInContext(engine+'\nthis.ask=reason;',ctx);
+const ctx=vm.createContext({console,fetch:async path=>{if(!fs.existsSync(path))return {ok:false};return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path,'utf8'))}}});
+vm.runInContext(engine+'\nthis.ask=reason; this.askAsync=answerQuestion;',ctx);
 const cases=[];
 function add(category,q,expected,status){cases.push({category,q,expected,status})}
 for(let i=1;i<=50;i++){
@@ -323,3 +323,103 @@ console.log(JSON.stringify({totals,passed:cases.length-failures.length,total:cas
 if(failures.length)process.exitCode=1;
 
 
+
+// Exercise the public async answer path, not just the legacy synchronous matcher.
+(async()=>{
+ const checks=[
+ ['hey can you tell me capital of Japna',/Tokyo/],
+ ['capital france',/Paris/],
+ ['Frnace capital',/Paris/],
+ ['what is the capital of Austarlia?',/Canberra/],
+ ['what is the capital of Austrlia?',null,'unknown'],
+ ['what is the capital of Canad?',/Ottawa/],
+ ['capital of Germnay',/Berlin/],
+ ['japan money',/yen/i],
+ ['what money do they use in Switzerland?',/franc/i],
+ ['Brazil currency pls',/real/i],
+ ['what currency does India use?',/rupee/i],
+ ['what language do they speak in Japan',/Japanese/],
+ ['official languages canada',/English.*French|French.*English/],
+ ['how big is australia',/km²/],
+ ['what country is Tokyo the capital of',/Japan/],
+ ['country code kenya',/KE/],
+ ['continent of brazil',/South America/],
+ ['what is the atomic number of oxyegn',/^8$/],
+ ['hydrogen proton number',/^1$/],
+ ['how many protons does nitrogen have',/^7$/],
+ ['how many protons does carbon have',/^6$/],
+ ['how many protons does sodium have',/^11$/],
+ ['gold symbol',/^Au$/],
+ ['symbo'+'l of silver',/^Ag$/],
+ ['atomic number heliun',/^2$/],
+ ['chemical symbol of magnesum',/^Mg$/],
+ ['how dense is steel',/7850/],
+ ['aluminum density',/2700/],
+ ['density of coppper',/8960/],
+ ['iron material class',/metal/],
+ ["young's modulus steel",/200 GPa/],
+ ['what is the density of titaniun',/4500/],
+ ['who was aussie pm back in 1937',/Joseph Lyons/],
+ ['PM UK 1942',/Winston Churchill/],
+ ['canada pm 1942',/William Lyon Mackenzie King/],
+ ['prime minister india 1950',/Jawaharlal Nehru/],
+ ['us president 1962',/John F. Kennedy/],
+ ['albert einstein birthday',/1879/],
+ ['albert einstein died when',/1955/],
+ ['albert einstein born where',/Ulm/],
+ ['albert einstein died where',/Princeton/],
+ ["albert einstein's job",/Physicist/],
+ ['what did Albert Einstein do for a living',/Physicist/],
+ ['what kinds of mechanical gears are there',/Herringbone gear/],
+ ['all types of gears',/Spur gear/],
+ ['gear types',/Spur gear/],
+ ['what sorts of rocks exist',/Metamorphic/],
+ ['what types of bearings do we have',/Ball bearing/],
+ ['show me all kinds of triangles',/Scalene/],
+ ['types of logic gates',/XOR/],
+ ['what types of chemical bonds are there',/Covalent/],
+ ['list 5 physicists born in Germany',/Albert Einstein/],
+ ['history of 1889',/Eiffel Tower/],
+ ['what happened back in the year 1889',/Eiffel Tower/],
+ ['how much does 10 litres steel weigh',/78.5 kg/],
+ ['how much would 2 m3 of copper weigh',/17920 kg/],
+ ['how much would a steel cube 20cm weigh',/62.8 kg/],
+ ['what is the mass of a solid aluminium cube with a side length of 10 cm',/2.7 kg/],
+ ['calculate mass of a copper cube measuring 2 m on each side',/71680 kg/],
+ ['find the mass of a gold cube 5 mm per side',/0.0024125 kg/],
+ ['how fast am i going if i travel 100 m in 10 seconds',/10 m\/s/],
+ ['how fast is it if it travels 50 m in 5 s',/10 m\/s/],
+ ['how many 25 cm in m',/^0.25 m$/],
+ ['100 km to m pls',/^100000 m$/],
+ ['10 mm in cm',/^1 cm$/],
+ ['could you calculate 9 times 7 please',/^63$/],
+ ['20 plus 5 equals what',/^25$/],
+ ['algorithm meaning',/rule|procedure/i],
+ ['algorithm pronunciation',/pronunciation/i],
+ ['algorithm word origin',/Khwar|Khwār|Latin|Arabic/i],
+ ['when was Albert Einsten born',/1879/],
+ ['who was Albert Einstein and when was he born and where did he die',/Physicist[\s\S]*1879[\s\S]*Princeton/],
+ ['capital of Japan and what is its currency',/Tokyo[\s\S]*yen/i],
+ ['what is its currency',null,'unknown'],
+ ['when was he born',null,'unknown'],
+ ['how much would a steel cube 0 cm weigh',null,'invalid'],
+ ['capital of imaginaryland',null,'unknown'],
+ ['types of imaginary gears invented yesterday',null,'unknown'],
+ ['what is the capital of france excluding paris',null,'unknown'],
+ ['convert 20 kg to m',null,'invalid']
+ ];
+ const sequences=[
+ [['What is the capital of Japan',/Tokyo/],['and France',/Paris/],['what money do they use',/Euro/i],['what about its official languages',/French/i]],
+ [['Who was Albert Einstein',/Physicist/],['when was he born',/1879/],['and where was he born',/Ulm/],['what did he do for work',/Physicist/],['when did he die',/1955/]],
+ [['Define algorithm',/rule|procedure/i],['how do you pronounce it',/pronunciation/i],['where does it come from',/Latin|Arabic|Khw/i]],
+ [['What is the atomic number of gold',/^79$/],['what about silver',/^47$/],['its symbol',/^Ag$/]],
+ [['Who was the prime minister of Australia in 1937',/Joseph Lyons/],['what about 1943',/John Curtin/]],
+ [['Convert 1 km to m',/^1000 m$/],['in cm',/^100000 cm$/]],
+ [['List 3 chemical elements',/3\. Lithium/],['next 3',/4\. Beryllium[\s\S]*6\. Carbon/]],
+ [['What is the density of steel',/7850/],['mass of 3 litres',/23.55 kg/]]
+ ];
+ let total=0,failed=[];async function check(q,expect,status,context){total++;let r;try{r=await ctx.askAsync(q,context)}catch(e){r={status:'exception',message:String(e)}}if(status?r.status!==status:!['solved','explanation','conversation'].includes(r.status)||!expect.test(r.message))failed.push({q,expected:status||String(expect),actual:r.message,status:r.status,interpretation:r.interpretedAs});return r}
+ for(const [q,e,s] of checks)await check(q,e,s,null);
+ for(const seq of sequences){let context=null;for(const [q,e] of seq){let r=await check(q,e,null,context);context=r.topic||null}}
+ console.log(JSON.stringify({comprehension:{passed:total-failed.length,total,failures:failed}},null,2));if(failed.length)process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=1});
