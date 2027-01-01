@@ -14,7 +14,9 @@ const cases=[
  ['Generate a pipe with outer diameter 40 mm, wall thickness 3 mm and height 80 mm','tube',Math.PI*(20**2-17**2)*80],
  ['Build a cone with radius 25 mm and height 40 mm','cone',Math.PI*25**2*40/3],
  ['Create a cube with side length 2 cm','cube',8000],
- ['Generate a cuboid with dimensions 2 cm x 30 mm x 0.04 m','cuboid',24000]
+ ['Generate a cuboid with dimensions 2 cm x 30 mm x 0.04 m','cuboid',24000],
+ ['Make a rectangular plate 90 x 70 x 8 mm with four 6 mm diameter holes, each positioned 12 mm from its nearest two edges','corner-plate',90*70*8-4*Math.PI*3**2*8],
+ ['Create a plate 160 x 90 x 5 mm with 4 12 mm diameter holes, each positioned 18 mm from its nearest two edges','corner-plate',160*90*5-4*Math.PI*6**2*5]
 ];
 const vertex=v=>v.map(x=>Math.round(x*1e7)).join(',');
 function checkMesh(T,ideal){
@@ -34,5 +36,5 @@ function checkMesh(T,ideal){
 }
 (async()=>{for(const [q,k,v] of cases){const r=await ctx.ask(q,null);assert.equal(r.status,'solved',q+' — '+r.message);assert.equal(r.plan.kind,k);const t=ctx.mesh(r.plan);assert.ok(t.length);const volume=checkMesh(t,v);const stl=ctx.stl(t);assert.equal(stl.byteLength,84+50*t.length);assert.equal(new DataView(stl).getUint32(80,true),t.length);console.log(JSON.stringify({q,kind:k,triangles:t.length,volume,stlBytes:stl.byteLength}))}
  for(const q of ['Make a cube -20 mm','Generate a tube with outer diameter 20 mm and inner diameter 30 mm and height 10 mm','Build a cylinder with radius 20 mm','Make a cube with holes','Create a cylinder with radius 10 mm and diameter 40 mm and height 30 mm']){let r=await ctx.ask(q,null);assert.ok(!r.plan&&r.status!=='solved',q+' silently generated an invalid shape: '+r.message)}
- console.log('CAD_TESTS 15 PASS — all generated meshes watertight, oriented and volume-checked')
+ console.log('CAD_TESTS 17 PASS — all generated meshes watertight, oriented and volume-checked')
 })().catch(e=>{console.error(e);process.exitCode=1});
