@@ -1,0 +1,38 @@
+name: Build historical biographies
+on:
+  push:
+    paths:
+      - 'tools/compile_history.py'
+      - '.github/workflows/history.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ruleai-history
+  cancel-in-progress: false
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tools/compile_history.py
+      - run: node tools/test_reason.cjs
+      - name: Publish validated biographies
+        run: |
+          git config user.name "RuleAI history compiler"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history/people
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish historical biographical indexes"
+            git pull --rebase origin main
+            git push origin main
+          fi

@@ -245,6 +245,73 @@ for(let i=1;i<=30;i++){
  add('engineering generated','Calculate energy from '+j+' W for '+i+' seconds',new RegExp('^'+j*i+' J\\.'));
  add('engineering generated','Find density of a sample of '+i*3+' kg and '+i+' m³',/^3 kg\/m³\./);
 }
+
+// History/list routing and verified fixture examples.
+const samplePeople=[['Albert Einstein','Physicist',1879,1955,'Ulm','Germany','Q937','1879-03-14','1955-04-18','Princeton']];
+const install=(path,pack)=>vm.runInContext('installHistoryPack('+JSON.stringify(path)+','+JSON.stringify(pack)+')',ctx);
+install('people/by-name/a',{version:1,source:'Test fixture',records:samplePeople});
+install('people/manifest',{version:1,occupations:{physicist:{path:'people/occupations/physicist'}},countries:{germany:{path:'people/countries/germany'}}});
+install('people/occupations/physicist',{version:1,source:'Test fixture',records:samplePeople});
+install('people/countries/germany',{version:1,source:'Test fixture',records:samplePeople});
+for(const [q,e] of [
+ ['List all types of mechanical gears',/Spur gear[\s\S]*Hypoid gear[\s\S]*Planetary/],
+ ['What are the types of gears?',/Herringbone gear/],
+ ['Give me 3 types of gears',/^Mechanical gear classifications[\s\S]*3\. Double-helical gear\nShowing items 1–3/],
+ ['List all chemical elements',/118\. Oganesson/],
+ ['List 3 chemical elements starting at 4',/4\. Beryllium[\s\S]*6\. Carbon/],
+ ['List types of bearings',/Ball bearing/],
+ ['List all simple machines',/Inclined plane/],
+ ['List types of triangles',/Scalene/],
+ ['List chemical bonds',/Covalent/],
+ ['List states of matter',/Plasma/],
+ ['List types of rocks',/Metamorphic/],
+ ['List logic gates',/XOR/],
+ ['List data structures',/Hash table/],
+ ['List sorting algorithms',/Quicksort/],
+ ['List all planets',/8\. Neptune/],
+ ['List taxonomic ranks',/Species/],
+ ['List energy forms',null],
+ ['List renewable energy sources',/Geothermal/],
+ ['List blood cells',/Red blood cells/],
+ ['List programming languages',/Python/],
+ ['List countries in Africa',/Kenya/],
+ ['List capitals in Asia',/Japan — Tokyo/],
+ ['List prime ministers of Australia',/Edmund Barton/],
+ ['List presidents of the United States',/George Washington/],
+ ['Who was the prime minister of the UK in 1942?',/Winston Churchill/],
+ ['Who was the prime minister of Canada in 1942?',/William Lyon Mackenzie King/],
+ ['Who was the prime minister of India in 1950?',/Jawaharlal Nehru/],
+ ['When was Albert Einstein born?',/1879-03-14/],
+ ['When did Albert Einstein die?',/1955-04-18/],
+ ['Where was Albert Einstein born?',/Ulm/],
+ ['Where did Albert Einstein die?',/Princeton/],
+ ["What was Albert Einstein's occupation?",/Physicist/],
+ ['Who was Albert Einstein?',/Physicist[\s\S]*1879-03-14/],
+ ['List physicists',/Albert Einstein/],
+ ['List people born in Germany',/Albert Einstein/],
+ ['List nouns starting with a',/algorithm/]
+])if(e)add('historical and list',q,e);
+for(const domain of ['Physics','Knowledge','Language','Inference','Mathematics','Validation','Chemistry','Biology','Astronomy','Geometry','Computer science','Engineering','Geography','History','Civics','Identity'])add('discipline list','List '+domain+' terms',new RegExp('^'+domain+' knowledge graph'));
+add('list guard','List types of imaginary trinket',null,'unknown');
+const sampleTimeline={version:1,source:'Fixture from Wikipedia timeline',records:[[1889,3,31,'The Eiffel Tower is officially opened.','https://en.wikipedia.org/wiki/March_31']]};
+const samplePeriods={version:1,source:'PeriodO fixture',records:[['p0244q7v2hf',['Etruscan'],'616 B.C.','509 B.C.','pre-Roman Italy',['Italy'],'The Oxford classical dictionary.','http://www.worldcat.org/oclc/783109160']]};
+for(const [path,sample,min] of [['timeline',sampleTimeline,6000],['periods',samplePeriods,1700]]){
+ let file='history/'+path+'.json',pack=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):sample;
+ if(fs.existsSync(file))assert.ok(pack.records.length>=min);
+ install(path,pack);
+}
+add('history lookup','What happened on 1889-03-31?',/Eiffel Tower/);
+add('history lookup','List historical events in 1889',/Eiffel Tower/);
+add('history lookup','When did the Eiffel Tower open?',/1889-03-31/);
+add('history lookup','When was the Etruscan in Italy?',/616 B.C.[\s\S]*509 B.C./);
+add('history lookup','List historical periods in Italy',/Etruscan/);
+if(fs.existsSync('history/people/manifest.json')){
+ const man=JSON.parse(fs.readFileSync('history/people/manifest.json','utf8'));
+ let count=0;for(const k of man.nameShards){const pack=JSON.parse(fs.readFileSync('history/people/by-name/'+k+'.json','utf8'));count+=pack.records.length;if(k==='m')install('people/by-name/'+k,pack)}
+ assert.equal(count,man.count);assert.ok(count>=10000);assert.ok(Object.keys(man.occupations).length>20);
+ add('real biography','When was Marie Curie born?',/1867/);
+ console.log('Verified person index records:',count,'occupations:',Object.keys(man.occupations).length,'countries:',Object.keys(man.countries).length);
+}
 assert.equal(new Set(cases.map(x=>x.q)).size,cases.length);
 const totals={}, failures=[];
 for(const c of cases){
@@ -254,4 +321,5 @@ for(const c of cases){
 }
 console.log(JSON.stringify({totals,passed:cases.length-failures.length,total:cases.length,failures:failures.slice(0,18)},null,2));
 if(failures.length)process.exitCode=1;
+
 
