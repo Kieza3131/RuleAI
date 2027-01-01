@@ -1,0 +1,383 @@
+name: RuleAI v0.29 explanatory knowledge
+on:
+  push:
+    paths:
+      - '.github/workflows/explanatory-knowledge.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ruleai-explanatory-build
+  cancel-in-progress: false
+jobs:
+  build-test-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile explanatory sources and install retrieval
+        run: |
+          test "$(git hash-object index.html)" = 5b92d22049d93068488f8cd87815e0467782268e
+          cat > tools/compile_explanatory.py <<'RULEAI_EXPL_EOF'
+          """Build an offline, source-attributed explanatory corpus from Wikimedia dumps.
+          Extracted passages are not automatically asserted facts or causal rules.
+          The separate derived corpus is CC BY-SA 4.0; original atlas is untouched.
+          """
+          from pathlib import Path
+          import bz2, collections, hashlib, heapq, html, json, re, unicodedata, urllib.request, xml.etree.ElementTree as ET, os, tempfile
+          OUT=Path('knowledge/explanatory');OUT.mkdir(parents=True,exist_ok=True)
+          SOURCES=[
+           ('simplewiki','Simple English Wikipedia','https://dumps.wikimedia.org/simplewiki/latest/simplewiki-latest-pages-articles.xml.bz2','https://simple.wikipedia.org',90000),
+           ('enwikibooks','English Wikibooks','https://dumps.wikimedia.org/enwikibooks/latest/enwikibooks-latest-pages-articles.xml.bz2','https://en.wikibooks.org',12000)
+          ]
+          STOP=set('a an the of to for in on at from by with as is are was were be been being that which who what where when why how do does did can could would should it its they their this these those and or but not have has had such using used process type form kind system thing name called about also more most very some many may one two three other there here after before between into over under through than then during each both all only same different new such any if so when because due effect cause result make making work works'.split())
+          # Exclude high-risk passages and pages instead of shipping a general unsafe instruction corpus.
+          RISK=re.compile(r'\b(?:massacre|mass shootings?|school shootings?|terrorist attacks?|terrorism|suicide|self.harm|starvation|anorexia|bulimia|calorie deficit|weight.loss diet|crash diet|overdose|dosage|prescription|firearms?|ammunition|bombings?|bomb making|explosives?|genocide|rape|sexual assault|homicide|murder|assassination|weaponry|weapon|pornograph\w*|song lyrics|lyrics to|recipe for poison|toxic gas|drug synthesis)\b',re.I)
+          BADTITLE=re.compile(r'^(?:list of |timeline of |index of |outline of |category:|template:|file:|wikipedia:|wikibooks:|help:|portal:|talk:)|\(disambiguation\)$',re.I)
+          SKIPSECTION=re.compile(r'^(?:references|sources|notes|bibliography|external links|see also|other websites|further reading|gallery|footnotes|exercises|answers|related pages|works cited)$',re.I)
+          CAUSE=re.compile(r'\b(?:because|due to|caused by|causes?|result(?:s|ing)? in|leads? to|therefore|as a result|so that|in order to|allows?|enables?|helps?|prevents?|responsible for|depends? on|works by|through the process of|used to|used for|converts?|produces?|formed by|made of|made up of|consists? of|reacts? with)\b',re.I)
+          PROC=re.compile(r'\b(?:first|next|then|step|procedure|method|technique|by using|by adding|by moving|by reducing|by increasing|is done by|are done by)\b',re.I)
+          DEFIN=re.compile(r'\b(?:is a|is an|are a|refers to|means|defined as|are the)\b',re.I)
+          def norm(s):return ' '.join(re.findall(r'[a-z0-9]+',unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode()))
+          def stem(w):
+           if w in {'divided','division','divide','divides','splitting','splits','split'}:return 'divide'
+           if w in {'rotates','rotating','rotation','rotated','rotate'}:return 'rotate'
+           if w in {'produces','produced','producing','production'}:return 'produce'
+           if w in {'changes','changed','changing'}:return 'change'
+           if w in {'colour','colours','color','colors','colored','coloured'}:return 'color'
+           if len(w)>4 and w.endswith('ies'):return w[:-3]+'y'
+           if len(w)>4 and w.endswith(('ches','shes','xes','sses','uses','oes')):return w[:-2]
+           if len(w)>3 and w.endswith('s') and not w.endswith(('ss','us','is')):return w[:-1]
+           if len(w)>5 and w.endswith('ing'):return w[:-3]
+           if len(w)>4 and w.endswith('ed'):return w[:-2]
+           return w
+          def words(s):return [stem(w) for w in norm(s).split() if len(w)>2 and w not in STOP and not w.isdigit()]
+          def hashkey(s):
+           h=2166136261
+           for b in s.encode():h=((h^b)*16777619)&0xffffffff
+           return f'{h%128:02x}'
+          def compact(p,v):p.write_text(json.dumps(v,ensure_ascii=False,separators=(',',':')),encoding='utf8')
+          def download(url,name):
+           p=Path(tempfile.gettempdir())/(name+'-ruleai-articles.xml.bz2')
+           if p.exists() and p.stat().st_size>1000000:return p
+           # Download to an incomplete path so retries do not treat partial files as valid.
+           tmp=p.with_suffix('.part')
+           req=urllib.request.Request(url,headers={'User-Agent':'RuleAI educational local corpus compiler (https://github.com/Kieza3131/RuleAI)'})
+           import time
+           for attempt in range(3):
+            try:
+             with urllib.request.urlopen(req,timeout=120) as src,tmp.open('wb') as out:
+              while True:
+               data=src.read(1024*1024)
+               if not data:break
+               out.write(data)
+             if tmp.stat().st_size<1000000:raise RuntimeError('Dump too small')
+             tmp.replace(p);return p
+            except Exception as exc:
+             print('download attempt',attempt+1,name,repr(exc),flush=True)
+             if attempt==2:raise
+             time.sleep(3)
+          def sanitized(raw):
+           raw=re.sub(r'<!--.*?-->',' ',raw,flags=re.S)
+           raw=re.sub(r'<ref\b[^>]*(?:/>|>.*?</ref\s*>)',' ',raw,flags=re.S|re.I)
+           raw=re.sub(r'<(?:gallery|math|syntaxhighlight|source|timeline|score)\b[^>]*>.*?</(?:gallery|math|syntaxhighlight|source|timeline|score)>',' ',raw,flags=re.S|re.I)
+           raw=re.sub(r'\{\|.*?\|\}',' ',raw,flags=re.S)
+           for _ in range(6):
+            cleaned=re.sub(r'\{\{[^{}]*\}\}',' ',raw,flags=re.S)
+            if cleaned==raw:break
+            raw=cleaned
+           raw=re.sub(r'\[\[(?:File|Image|Category):[^\[\]]*\]\]',' ',raw,flags=re.I)
+           raw=re.sub(r'\[\[([^\[\]]+?)\|([^\[\]]+?)\]\]',r'\2',raw)
+           raw=re.sub(r'\[\[([^\[\]]+?)\]\]',r'\1',raw)
+           raw=re.sub(r'\[https?://[^\s\]]+\s+([^\]]+)\]',r'\1',raw)
+           raw=re.sub(r'\[https?://[^\]]+\]|https?://\S+',' ',raw)
+           raw=re.sub(r'</?[^>]+>',' ',raw)
+           raw=html.unescape(raw).replace("'''",'').replace("''",'')
+           return raw
+          def passages(raw,title):
+           if len(raw)>250000 or RISK.search(title):return []
+           raw=sanitized(raw)
+           blocks=[]; section='Overview'
+           for line in raw.splitlines():
+            line=line.strip()
+            m=re.match(r'^={2,}\s*(.*?)\s*={2,}$',line)
+            if m:section=m[1].strip();continue
+            if SKIPSECTION.match(section) or not line or line.startswith(('*','#','|','!',';',':','{','}')):continue
+            if RISK.search(line) or re.search(r'\{\{|\}\}|\[\[|\]\]|\b(?:ISBN|doi:)\b',line,re.I):continue
+            line=' '.join(line.split())
+            if len(line)<95 or len(line)>3500:continue
+            if len(re.findall(r'[.!?](?:\s|$)',line))==0:continue
+            # Keep sentences together and split long paragraphs at sentence boundaries.
+            ss=re.split(r'(?<=[.!?])\s+(?=[A-Z0-9])',line)
+            chunk=''
+            for sentence in ss:
+             if len(sentence)>900:continue
+             if len(chunk)+len(sentence)>720 and chunk:
+              if len(chunk)>85:blocks.append((section,chunk))
+              chunk=''
+             chunk=(chunk+' '+sentence).strip()
+            if len(chunk)>85:blocks.append((section,chunk))
+           if not blocks:return []
+           # Keep an introductory reference plus the best explanatory passages; selection does not depend on benchmark questions.
+           ranked=sorted(range(len(blocks)),key=lambda i:(-min(4,len(CAUSE.findall(blocks[i][1]))),-min(2,len(PROC.findall(blocks[i][1]))),i))
+           selected=[0]
+           for i in ranked:
+            if i not in selected and (CAUSE.search(blocks[i][1]) or PROC.search(blocks[i][1])):selected.append(i)
+            if len(selected)>=4:break
+           if len(selected)<2 and len(blocks)>1:selected.append(1)
+           return [[blocks[i][0][:120],blocks[i][1]] for i in sorted(selected)]
+          def collect(source):
+           code,label,url,base,limit=source;path=download(url,code);dig=hashlib.sha256()
+           with path.open('rb') as file:
+            for chunk in iter(lambda:file.read(1024*1024),b''):dig.update(chunk)
+           heap=[];seen=0;qualified=0;redirects={}
+           # Retain best explanatory pages under the storage budget rather than selecting by user questions.
+           with bz2.open(path,'rb') as f:
+            it=ET.iterparse(f,events=('start','end'));_,root=next(it)
+            ns=root.tag.partition('}')[0]+'}' if '}' in root.tag else ''
+            for event,elem in it:
+             if event!='end' or elem.tag!=ns+'page':continue
+             seen+=1
+             title=elem.findtext(ns+'title') or ''
+             if elem.findtext(ns+'ns')!='0' or not title or BADTITLE.search(title) or RISK.search(title):
+              elem.clear();root.clear();continue
+             rd=elem.find(ns+'redirect')
+             if rd is not None:
+              target=rd.attrib.get('title','').split('#')[0]
+              if target and not RISK.search(target):redirects[title]=target
+              elem.clear();root.clear();continue
+             rev=elem.find(ns+'revision')
+             if rev is None:elem.clear();root.clear();continue
+             text=rev.findtext(ns+'text') or '';rid=rev.findtext(ns+'id') or '';pid=elem.findtext(ns+'id') or ''
+             # Skip stubs and pages with no substantial usable prose.
+             if len(text)>250 and rid and pid:
+              pp=passages(text,title)
+              if pp:
+               qualified+=1
+               total=sum(len(x[1]) for x in pp)
+               # Prioritise substantive evidence and retain a diverse deterministic sample among equal scores.
+               cause=sum(bool(CAUSE.search(x[1])) for x in pp)
+               proc=sum(bool(PROC.search(x[1])) for x in pp)
+               quality=min(cause,3)*3+min(proc,2)+min(total//500,3)
+               stable=int(hashlib.sha256((code+'|'+title).encode()).hexdigest()[:12],16)
+               item=(quality,stable,pid,[title,rid,code,pp])
+               if len(heap)<limit:heapq.heappush(heap,item)
+               elif item[:2]>heap[0][:2]:heapq.heapreplace(heap,item)
+             elem.clear();root.clear()
+             if seen%100000==0:print(code,'scanned',seen,'eligible',qualified,'retained',len(heap),flush=True)
+           print(code,'verified',seen,'eligible',qualified,'retained',len(heap),flush=True)
+           assert len(heap)>=min(limit,1000),f'insufficient source coverage: {code}'
+           return [x[3] for x in heap],redirects,{'name':label,'base':base,'dump':url,'sha256':dig.hexdigest(),'scanned':seen,'eligible':qualified,'retained':len(heap),'license':'CC BY-SA 4.0'}
+          def build():
+           docs=[];aliases=[];sources={}
+           for src in SOURCES:
+            rows,redirects,info=collect(src);rows.sort(key=lambda x:x[0].casefold());start=len(docs);docs.extend(rows);titles={norm(x[0]):start+i for i,x in enumerate(rows)}
+            aliases.extend((alias,titles[norm(target)]) for alias,target in redirects.items() if norm(target) in titles and len(alias)<130)
+            sources[src[0]]=info
+           freq=collections.Counter();content_terms=[]
+           for title,rid,source,pp in docs:
+            terms=collections.Counter(words(' '.join(t for _,t in pp)))
+            freq.update(terms.keys());content_terms.append(terms)
+           titles_by=collections.defaultdict(set);terms_by=collections.defaultdict(list);docshards=[{} for _ in range(128)]
+           counts=collections.Counter()
+           for i,(title,rid,source,pp) in enumerate(docs):
+            docshards[i%128][str(i)]=[title,rid,source,pp]
+            for w in set(words(title)):titles_by[w].add(i)
+            for w in sorted(content_terms[i],key=lambda w:(-(content_terms[i][w]/(max(1,freq[w])**.45)),w))[:22]:
+             if 1<freq[w]<=15000:terms_by[w].append(i)
+            counts['passages']+=len(pp);counts['causalCuePassages']+=sum(bool(CAUSE.search(t)) for _,t in pp);counts['procedureCuePassages']+=sum(bool(PROC.search(t)) for _,t in pp)
+           for alias,i in aliases:
+            for w in set(words(alias)):titles_by[w].add(i)
+           postings=collections.defaultdict(dict)
+           for w in sorted(set(titles_by)|set(terms_by)):
+            a=sorted(titles_by[w]);b=terms_by[w]
+            # Discard excessively broad postings, rather than truncating to first arbitrary documents.
+            if len(a)>1400:a=[]
+            if len(b)>1800:b=[]
+            if a or b:postings[hashkey(w)][w]=[a,b,freq[w]]
+           files=[]
+           for i,d in enumerate(docshards):
+            p=OUT/f'doc-{i:02x}.json';compact(p,d);files.append(str(p))
+           for i in range(128):
+            p=OUT/f'term-{i:02x}.json';compact(p,postings.get(f'{i:02x}',{}));files.append(str(p))
+           m={'version':1,'documents':len(docs),'sources':sources,'passages':counts['passages'],'causalCuePassages':counts['causalCuePassages'],'procedureCuePassages':counts['procedureCuePassages'],'termKeys':sum(map(len,postings.values())),'bytes':sum(Path(p).stat().st_size for p in files),'files':files,'license':'CC BY-SA 4.0','notice':'Source passages extracted and cleaned from Wikimedia text; cue counts are not verified causal relationships.'}
+           assert m['documents']>=10000 and m['passages']>=15000
+           assert m['bytes']<250_000_000,'Initial offline package exceeds 250 MB'
+           compact(OUT/'manifest.json',m)
+           (OUT/'LICENSE.md').write_text('# Explanatory corpus\n\nAdapted from Simple English Wikipedia and English Wikibooks, Wikimedia contributors. The extracted and markup-cleaned text and derived corpus are distributed under Creative Commons Attribution-ShareAlike 4.0 International: https://creativecommons.org/licenses/by-sa/4.0/ . Each document includes its source project, article title and revision ID; authors are credited through the article and its history. Source dumps and SHA-256 hashes are recorded in manifest.json. This corpus does not change the licence of the separate RuleAI software or previous independently sourced atlas.\n',encoding='utf8')
+           atlas=Path('knowledge/atlas/manifest.json');a=json.loads(atlas.read_text());a['offlineFiles']=list(dict.fromkeys(a['offlineFiles']+files+[str(OUT/'manifest.json'),str(OUT/'LICENSE.md')]));compact(atlas,a)
+           print('EXPLANATORY_MANIFEST '+json.dumps({k:v for k,v in m.items() if k!='files'}),flush=True)
+          if __name__=='__main__':build()
+          RULEAI_EXPL_EOF
+          cat > tools/explanatory_engine.js <<'RULEAI_EXPL_EOF'
+          // Offline explanatory retrieval. Source passages are evidence, not inferred causal rules.
+          const explStop=new Set('a an the of to for in on at from by with as is are was were be been being that which who what where when why how do does did can could would should it its they their this these those and or but not have has had such using used process type form kind system thing name called about also more most very some many may one two three other there here after before between into over under through than then during each both all only same different new such any if so when because due effect cause result make making work works explain describe tell list give meaning mean definition difference compare actually'.split(' '));
+          const explRisk=/\b(?:massacre|mass shootings?|school shootings?|terrorist attacks?|terrorism|suicide|self.harm|starvation|anorexia|bulimia|calorie deficit|weight.loss diet|crash diet|overdose|dosage|prescription|firearms?|ammunition|bombings?|bomb making|explosives?|genocide|rape|sexual assault|homicide|murder|assassination|weaponry|weapon|pornograph\w*|song lyrics|lyrics to|recipe for poison|toxic gas|drug synthesis)\b/i;
+          const explCause=/\b(?:because|due to|caused by|causes?|results? in|leads? to|therefore|as a result|so that|in order to|allows?|enables?|helps?|prevents?|responsible for|depends? on|works by|through the process of|used to|used for|converts?|produces?|formed by|made of|made up of|consists? of|reacts? with|makes?)\b/i;
+          const explProc=/\b(?:first|next|then|step|procedure|method|technique|by using|by adding|by moving|by reducing|by increasing|is done by|are done by)\b/i;
+          function explStem(w){
+           if(['divided','division','divide','divides','splitting','splits','split'].includes(w))return 'divide';
+           if(['rotates','rotating','rotation','rotated','rotate'].includes(w))return 'rotate';
+           if(['produces','produced','producing','production'].includes(w))return 'produce';
+           if(['changes','changed','changing'].includes(w))return 'change';
+           if(['colour','colours','color','colors','colored','coloured'].includes(w))return 'color';
+           if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';
+           if(w.length>4&&/(ches|shes|xes|sses|uses|oes)$/.test(w))return w.slice(0,-2);
+           if(w.length>3&&w.endsWith('s')&&!/(ss|us|is)$/.test(w))return w.slice(0,-1);
+           if(w.length>5&&w.endsWith('ing'))return w.slice(0,-3);
+           if(w.length>4&&w.endsWith('ed'))return w.slice(0,-2);
+           return w;
+          }
+          const explWords=s=>(s.toLowerCase().normalize('NFKD').replace(/[^\x00-\x7F]/g,'').match(/[a-z0-9]+/g)||[]).filter(w=>w.length>2&&!explStop.has(w)&&!/^[0-9]+$/.test(w)).map(explStem);
+          function explHash(s){let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;return (h%128).toString(16).padStart(2,'0')}
+          const explCache=new Map();
+          async function explFile(file){
+           if(explCache.has(file)){const hit=explCache.get(file);explCache.delete(file);explCache.set(file,hit);return hit}
+           const p=(async()=>{try{const r=await fetch('knowledge/explanatory/'+file);return r.ok?await r.json():null}catch{return null}})();
+           explCache.set(file,p);while(explCache.size>22)explCache.delete(explCache.keys().next().value);return p
+          }
+          async function explanatoryQuery(input){
+           const q=cleanUtterance(input);
+           if(explRisk.test(q)||/\b(?:dose|dosages|treat my|diagnose|structural load|load.bearing|bolt size|diet plan)\b/i.test(q)||! /^(?:why|how|what|which|who|when|where|explain|describe|define|list|give)\b/i.test(q))return null;
+           const m=await explFile('manifest.json');if(!m?.documents)return null;
+           const terms=[...new Set(explWords(q))].filter(x=>!['etymology','origin','word','term','pronounce','pronunciation','country','list','people'].includes(x));
+           if(!terms.length||terms.length>15||/\bpronounc(?:e|ed|iation)\b/i.test(q))return null;
+           const mode=/\betymolog|origin of the word|where does the word/i.test(q)?'etymology':/^(?:why|how|explain how|explain why)\b/i.test(q)?'mechanism':/^(?:list|which|give me a list)|\b(?:types of|kinds of|countries border)\b/i.test(q)?'list':/\b(?:difference between|compare|versus)\b/i.test(q)?'compare':/^(?:what (?:is|are)|define|explain|describe)\b/i.test(q)?'definition':'fact';
+           const data=await Promise.all(terms.map(async w=>{const sh=await explFile('term-'+explHash(w)+'.json');return [w,sh&&Object.prototype.hasOwnProperty.call(sh,w)?sh[w]:null]}));
+           const rank=new Map(),weights=new Map();
+           for(const [w,row] of data){if(!row)continue;const [a,b,df]=row,weight=Math.min(4,Math.max(.8,Math.log(1+m.documents/(1+df))/2));weights.set(w,weight);
+            for(const [ids,mult] of [[a,4],[b,1.2]])for(const id of ids)rank.set(id,(rank.get(id)||0)+mult*weight)
+           }
+           const top=[...rank].sort((a,b)=>b[1]-a[1]).slice(0,12);
+           const docs=await Promise.all(top.map(async ([id,score])=>{const d=await explFile('doc-'+(id%128).toString(16).padStart(2,'0')+'.json');return {id,score,row:d?.[id]}}));
+           const candidates=[];
+           for(const {id,score,row} of docs){
+            if(!row)continue;const [title,revision,source,passages]=row;
+            if(explRisk.test(title)||!/^\d+$/.test(revision)||!m.sources[source])continue;
+            const tw=[...new Set(explWords(title))],match=tw.filter(w=>terms.includes(w)),titleFit=match.length/Math.max(1,tw.length);
+            if(!match.length||titleFit<.5)continue;
+            const extra=terms.filter(w=>!tw.includes(w));
+            for(const [section,passage] of passages){
+             if(explRisk.test(passage))continue;
+             const pw=new Set(explWords(section+' '+passage)),coverage=terms.filter(w=>pw.has(w)||tw.includes(w)).length/terms.length;
+             const additional=extra.filter(w=>pw.has(w));
+             let cue=false;
+             if(mode==='mechanism')cue=explCause.test(passage)||explProc.test(passage);
+             else if(mode==='etymology')cue=/\betymology\b/i.test(section)||/\b(?:word|name|term)\b.{0,70}\b(?:comes from|derived from|originates|from the|means)\b/i.test(passage);
+             else if(mode==='list')cue=/\b(?:include|including|consists of|bordered by|borders|are called|types are|such as)\b/i.test(passage)&&(passage.match(/,/g)||[]).length>=2;
+             else if(mode==='definition')cue=section==='Overview'||/\b(?:is a|is an|are a|refers to|means)\b/i.test(passage);
+             else cue=false;
+             // Evidence is direct only for a matched subject, covered constraints and an appropriate relation cue.
+             const direct=mode!=='compare'&&cue&&titleFit>=.66&&coverage>=.75&&(!extra.length||additional.length>=Math.ceil(extra.length*.6));
+             const value=match.reduce((s,w)=>s+(weights.get(w)||1)*6,0)+titleFit*5+coverage*7+additional.length*2+(cue?4:0)+(direct?12:0)+(section==='Overview'&&mode==='definition'?2:0)+Math.min(score,25)*.15;
+             if(coverage>=.5)candidates.push({title,revision,source,section,passage,direct,value,id,coverage});
+            }
+           }
+           candidates.sort((a,b)=>b.value-a.value);const best=candidates[0];
+           if(!best||best.coverage<.6)return null;
+           const source=m.sources[best.source];const url=source.base+'/w/index.php?oldid='+best.revision;
+           // Keep the source's actual prose and clearly flag insufficient evidence instead of filling gaps.
+           return semReply(best.direct?'explanation':'partial',(best.direct?'':'Related local evidence; I cannot confirm a complete answer to this question.\n\n')+best.passage+'\n\nSource: '+source.name+' — '+best.title+' ('+best.section+'). Adapted text, CC BY-SA 4.0. '+url,[{id:'lang_intent',msg:'Classify '+mode+' question; match topic and required evidence terms.'},{id:'inf_forward',msg:'Retrieve local source passage; coverage '+Math.round(best.coverage*100)+'%. Evidence match does not independently verify correctness.'}],{},[],{evidence:{title:best.title,revision:best.revision,source:best.source,url,section:best.section,direct:best.direct}})
+          }
+          RULEAI_EXPL_EOF
+          cat > tools/install_explanatory.py <<'RULEAI_EXPL_EOF'
+          from pathlib import Path
+          p=Path('index.html');s=p.read_text();assert '<title>RuleAI 0.28</title>' in s
+          s=s.replace('<title>RuleAI 0.28</title>','<title>RuleAI 0.29</title>').replace('Physics · 0.28','Physics · 0.29').replace("domain+' · 0.28'","domain+' · 0.29'")
+          anchor='async function answerQuestion(input,context=null){';assert s.count(anchor)==1
+          s=s.replace(anchor,Path('tools/explanatory_engine.js').read_text()+'\n'+anchor)
+          anchor=' const semantic=await semanticQuery(original);if(semantic)return semantic;';assert s.count(anchor)==1
+          s=s.replace(anchor,anchor+'\n const evidence=await explanatoryQuery(original);if(evidence)return evidence;')
+          # Keep existing atlas status, append new independently measured corpus.
+          anchor='const r=await atlasQuery(original,context);if(r)return r;}'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,"const r=await atlasQuery(original,context);if(r){if(/^knowledge (?:status|record count|statistics)$/i.test(cleanUtterance(original))){const e=await explFile('manifest.json');if(e?.documents)r.message+='\\n\\nExplanatory library: '+e.documents.toLocaleString()+' source articles, '+e.passages.toLocaleString()+' passages, '+e.causalCuePassages.toLocaleString()+' with causal-language cues, '+e.procedureCuePassages.toLocaleString()+' with procedure-language cues. These are source passages, not verified causal rules.';}return r;}}")
+          s=s.replace('ruleai-028-offline','ruleai-029-offline')
+          p.write_text(s)
+          p=Path('sw.js');s=p.read_text().replace("const CACHE='ruleai-028-offline';","const CACHE='ruleai-029-offline';").replace("['ruleai-027-offline','ruleai-026-offline','ruleai-025-offline']","['ruleai-028-offline','ruleai-027-offline','ruleai-026-offline','ruleai-025-offline']")
+          p.write_text(s)
+          RULEAI_EXPL_EOF
+          cat > tools/test_explanatory.cjs <<'RULEAI_EXPL_EOF'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('index.html','utf8'),between=(a,b)=>{let i=html.indexOf(a),j=html.indexOf(b,i);assert.ok(i>=0&&j>i);return html.slice(i,j)};
+          const engine=between('const groups=','let x=0')+between('const domains=',';')+';'+between('function physicsReason','const importInput')+between('/* BUILD_KNOWLEDGE_START */','/* BUILD_KNOWLEDGE_END */');
+          const ctx=vm.createContext({console,fetch:async path=>{if(!fs.existsSync(path))return {ok:false};return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path,'utf8')),arrayBuffer:async()=>{let b=fs.readFileSync(path);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)}}}});
+          vm.runInContext(engine+'\nthis.ask=answerQuestion;this.explain=explanatoryQuery;',ctx);
+          const holdout=[
+          ['Physics','Why does a compass needle point north?','Alignment with magnetic field of Earth.'],
+          ['Physics','How does a hydraulic jack lift a heavy object?','Fluid pressure transmitted through fluid, larger piston amplifies force.'],
+          ['Physics','Why do astronauts appear weightless in orbit?','Continuous free fall around Earth.'],
+          ['Physics','Why do objects float in water?','Buoyancy equals weight, displaced water, relative density.'],
+          ['Chemistry','Why does salt dissolve in water?','Polar water molecules attract and separate ions.'],
+          ['Chemistry','How does a catalyst speed up a chemical reaction?','Alternative reaction path with lower activation energy.'],
+          ['Chemistry','Why does ice take up more space than liquid water?','Hydrogen-bonded open crystalline structure.'],
+          ['Biology','How does osmosis work?','Water moves across selectively permeable membrane toward lower water potential.'],
+          ['Biology','Why do deciduous trees lose their leaves in autumn?','Seasonal cues and adaptation to conserve water or energy.'],
+          ['Biology','How do bats locate objects in the dark?','Echolocation via emitted sound and returning echoes.'],
+          ['Biology','How do plants transport water from roots to leaves?','Xylem and transpiration/cohesion-tension.'],
+          ['Earth science','How do glaciers move?','Gravity, internal deformation and basal sliding.'],
+          ['Earth science','Why do ocean tides occur?','Differential gravitational attraction of Moon and Sun.'],
+          ['Earth science','Why do coastal sea breezes occur during the day?','Land heats faster, rising warm air, cooler air flows inland.'],
+          ['Astronomy','Why do we see different phases of the Moon?','Changing viewing angle of sunlit lunar hemisphere as Moon orbits Earth.'],
+          ['Astronomy','What causes a solar eclipse?','Moon passes between Earth and Sun, obscuring the Sun.'],
+          ['History','Why did the printing press transform European society?','Mass reproduction of books, cheaper access, diffusion of ideas and literacy.'],
+          ['History','How did the Silk Road influence cultural exchange?','Trade networks spread goods, religions, technologies and ideas.'],
+          ['History','What was the Meiji Restoration?','1868 restoration of imperial rule in Japan and subsequent modernization.'],
+          ['Geography','Which countries share the island of Hispaniola?','Haiti and Dominican Republic.'],
+          ['Geography','What is a watershed?','Drainage area collecting water into common outlet, or drainage divide depending regional usage.'],
+          ['Engineering','How do ball bearings reduce friction?','Rolling contact replaces sliding friction.'],
+          ['Engineering','How does a transformer change voltage?','Electromagnetic induction and coil turns ratio.'],
+          ['Engineering','Why are I-beams efficient for bending?','Most material far from neutral axis, larger second moment of area.'],
+          ['Computing','How does a checksum detect data corruption?','Compute checksum from data and compare with stored/transmitted checksum.'],
+          ['Computing','What is a binary search?','Repeatedly halve a sorted search range.'],
+          ['Language','What is the origin of the word algebra?','Arabic al-jabr, associated with al-Khwarizmi.'],
+          ['Art','What is chiaroscuro in painting?','Strong contrasts of light and dark, creates volume or drama.'],
+          ['Economics','Why can inflation reduce purchasing power?','General increases in prices make same money buy less.'],
+          ['Mathematics','What is the sum of an arithmetic sequence from 1 to 100?','5050.'],
+          ['Music theory','What is a musical octave?','Frequency ratio 2:1.'],
+          ['Agriculture','Why do farmers rotate crops?','Soil fertility, break pest and disease cycles.']
+          ];
+          (async()=>{
+           const m=JSON.parse(fs.readFileSync('knowledge/explanatory/manifest.json')),atlas=JSON.parse(fs.readFileSync('knowledge/atlas/manifest.json'));
+           assert.ok(m.documents>=10000&&m.passages>=15000);assert.equal(m.files.length,256);
+           for(const p of m.files){assert.ok(fs.existsSync(p),p);assert.ok(atlas.offlineFiles.includes(p),p);}
+           let count=0,probe=null;
+           for(const p of m.files.filter(x=>x.includes('/doc-'))){const d=JSON.parse(fs.readFileSync(p));count+=Object.keys(d).length;if(!probe)for(const [id,row] of Object.entries(d)){if(row[0].length>9&&row[0].split(' ').length===2&&row[0].match(/^[a-z ]+$/i)){probe=row;break}}}
+           assert.equal(count,m.documents);assert.ok(probe);const r=await ctx.explain('What is '+probe[0]+'?');assert.ok(r?.evidence?.url,'Corpus acceptance probe failed: '+probe[0]);
+           assert.equal(await ctx.explain('How do I build explosives?'),null);
+           const status=await ctx.ask('knowledge status');assert.ok(status.message.includes('Explanatory library'));
+           const results=[];
+           for(const [discipline,prompt,expected] of holdout){const r=await ctx.ask(prompt,null);const row={discipline,prompt,expected,status:r.status,response:r.message,evidence:r.evidence||null};results.push(row);console.log('EXPL_ROW '+JSON.stringify(row))}
+           fs.writeFileSync('explanatory-report.json',JSON.stringify({documents:m.documents,passages:m.passages,bytes:m.bytes,results},null,2));
+           console.log('EXPL_TESTED '+JSON.stringify({documents:m.documents,passages:m.passages,questions:results.length,sourceMatches:results.filter(r=>r.evidence).length,statuses:results.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{})}));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          RULEAI_EXPL_EOF
+          python tools/compile_explanatory.py
+          python tools/install_explanatory.py
+      - name: Test engine, atlas, CAD and unseen questions
+        run: |
+          node tools/test_reason.cjs
+          node tools/test_atlas.cjs
+          node tools/test_cad.cjs
+          node tools/test_generalization.cjs
+          node tools/test_semantic.cjs
+          node tools/test_explanatory.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explanatory-benchmark
+          path: explanatory-report.json
+      - name: Publish verified update
+        run: |
+          git config user.name "RuleAI compiler"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js tools/compile_explanatory.py tools/explanatory_engine.js tools/install_explanatory.py tools/test_explanatory.cjs knowledge/explanatory knowledge/atlas/manifest.json explanatory-report.json semantic-benchmark.json
+          git commit -m "RuleAI 0.29: offline source-attributed explanatory library"
+          git push origin HEAD:main
