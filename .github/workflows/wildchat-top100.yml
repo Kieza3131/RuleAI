@@ -60,7 +60,7 @@ jobs:
              if not q:stats['empty']+=1;continue
              if len(q)>500 or len(q.split())>90:stats['long']+=1;continue
              if private.search(q) or risk.search(q):stats['sensitive']+=1;continue
-             if visual.search(q):stats['visual']+=1;continue
+             if visual.search(q) or re.match(r'^(?:[a-z][a-z -]{0,75}\s)?(?:drawing|illustration|painting|photograph|portrait|digital art|cinematic shot|render|image|video)\s*(?:,|of\b|with\b|in the style\b)',q,re.I) or re.match(r'^(?:please\s+)?(?:draw|paint|illustrate|animate)\b',q,re.I):stats['visual']+=1;continue
              key=q.casefold();counts[key]+=1;reps.setdefault(key,q);stats['eligible']+=1
            print('SHARD '+p+' '+json.dumps(stats),flush=True)
            return counts,reps,stats
