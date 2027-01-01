@@ -1,0 +1,3 @@
+# Offline entity indexes
+
+Geographic names, administrative memberships, city coordinates and populations are selected from GeoNames (https://www.geonames.org/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source file hashes are in manifest.json. GeoNames data is provided as-is, not a political or legal determination. Article identity records are derived from the existing Simple English Wikipedia and English Wikibooks explanatory corpus, CC BY-SA 4.0. Source article revisions remain stored in the original explanatory documents. The two independent data sets retain their respective licences.

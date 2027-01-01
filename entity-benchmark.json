@@ -1,0 +1,464 @@
+{
+  "summary": {
+    "full": true,
+    "groups": {
+      "reported-three": {
+        "pass": 3,
+        "total": 3
+      },
+      "unit-transfer": {
+        "pass": 13,
+        "total": 13
+      },
+      "geo-transfer": {
+        "pass": 10,
+        "total": 11
+      },
+      "entity-transfer": {
+        "pass": 9,
+        "total": 10
+      }
+    }
+  },
+  "rows": [
+    {
+      "suite": "reported-three",
+      "prompt": "Where is England",
+      "expected": "/England.*United Kingdom.*Great Britain/i",
+      "status": "explanation",
+      "response": "England is a constituent country of the United Kingdom, on Great Britain, in Northern Europe.\nSource: GeoNames (CC BY 4.0), https://www.geonames.org/6269131; UK Office for National Statistics, https://www.ons.gov.uk/census/2011census/2011ukcensuses/ukcensusesfrequentlyaskedquestions.",
+      "pass": true,
+      "evidence": {
+        "type": "place",
+        "id": 6269131,
+        "source": "GeoNames"
+      }
+    },
+    {
+      "suite": "reported-three",
+      "prompt": "What is the metric to measure radiation",
+      "expected": "/becquerel.*gray.*sievert/is",
+      "status": "explanation",
+      "response": "There is no single unit for radiation; it depends on the quantity being measured.\nRadioactive activity: becquerel (Bq) — 1 Bq = 1 decay per second\nAbsorbed radiation dose: gray (Gy) — 1 Gy = 1 J/kg\nEquivalent or effective dose: sievert (Sv) — accounts for radiation weighting and, for effective dose, tissue weighting\nExposure in air: coulomb per kilogram (C/kg).\nIrradiance: watts per square metre (W/m²) — radiant power per area\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "reported-three",
+      "prompt": "Explain wormholes",
+      "expected": "/wormhole.*theoretical.*(?:space|time)/is",
+      "status": "explanation",
+      "response": "A wormhole is a theoretical passage through space creating a shortcut through time and space. It is not known whether or not they exist.\n\nScientists believe that if wormholes existed they could not be made following any traditional scientific methods. In order to hold a wormhole open, a form of theoretical exotic matter would be needed. Otherwise the wormhole would simply disappear very quickly after its creation. If plotted on a 2-dimensional plane, the wormhole bends the plane, like folding a paper, so that the two ends would be touching (as seen in the picture). The term wormhole was first used by John Wheeler, a theoretical physicist. It is also known as an Einstein-Rosen bridge. A wormhole is much like a tunnel with two ends each in separate points in space time. Researchers have no observational evidence for wormholes.\n\nSource: Simple English Wikipedia — Wormhole (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10900871",
+      "pass": true,
+      "evidence": {
+        "title": "Wormhole",
+        "revision": "10900871",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10900871",
+        "direct": true,
+        "property": "explain"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "What units are used to measure electric charge?",
+      "expected": "/coulomb \\(C\\)/i",
+      "status": "explanation",
+      "response": "Electric charge: coulomb (C) — 1 C = 1 A·s\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "What is pressure measured in?",
+      "expected": "/pascal \\(Pa\\)/i",
+      "status": "explanation",
+      "response": "Pressure or stress: pascal (Pa) — 1 Pa = 1 N/m²\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "What is the SI unit of thermal conductivity?",
+      "expected": "/watts per metre kelvin/i",
+      "status": "explanation",
+      "response": "Thermal conductivity: watts per metre kelvin (W/(m·K)).\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "What is the unit for measuring torque?",
+      "expected": "/newton metre/i",
+      "status": "explanation",
+      "response": "Torque: newton metre (N·m) — not interchangeable with the joule as a named quantity\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "What is the metric used to measure frequency?",
+      "expected": "/hertz \\(Hz\\)/i",
+      "status": "explanation",
+      "response": "Frequency: hertz (Hz) — 1 Hz = 1 cycle per second\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "What unit is used to measure capacitance?",
+      "expected": "/farad \\(F\\)/i",
+      "status": "explanation",
+      "response": "Capacitance: farad (F).\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "Which units measure absorbed dose?",
+      "expected": "/gray \\(Gy\\)/i",
+      "status": "explanation",
+      "response": "Absorbed radiation dose: gray (Gy) — 1 Gy = 1 J/kg\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "What units are used to measure light?",
+      "expected": "/candela.*lumen.*lux/is",
+      "status": "explanation",
+      "response": "There is no single unit for light; it depends on the quantity being measured.\nLuminous intensity: candela (cd) — SI base unit\nLuminous flux: lumen (lm).\nIlluminance: lux (lx).\nIrradiance: watts per square metre (W/m²) — radiant power per area\nRadiance: watts per square metre per steradian (W/(m²·sr)).\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "What is the metric to measure mass flow rate?",
+      "expected": "/kilograms per second/i",
+      "status": "explanation",
+      "response": "Mass flow rate: kilograms per second (kg/s).\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "What is the unit of catalytic activity?",
+      "expected": "/katal \\(kat\\)/i",
+      "status": "explanation",
+      "response": "Catalytic activity: katal (kat) — 1 kat = 1 mol/s\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "What is the metric to measure time?",
+      "expected": "/second \\(s\\)/i",
+      "status": "explanation",
+      "response": "Time: second (s) — SI base unit\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "What are sound pressure levels measured in?",
+      "expected": "/decibel \\(dB\\)/i",
+      "status": "explanation",
+      "response": "Sound pressure level: decibel (dB) — a logarithmic level relative to a reference, not an SI base unit\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "unit-transfer",
+      "prompt": "What is acceleration measured in?",
+      "expected": "/metres per second squared/i",
+      "status": "explanation",
+      "response": "Acceleration: metres per second squared (m/s²).\nSource: BIPM, International System of Units (SI), https://www.bipm.org/en/publications/si-brochure",
+      "pass": true,
+      "evidence": {
+        "type": "unit registry",
+        "source": "BIPM SI Brochure"
+      }
+    },
+    {
+      "suite": "geo-transfer",
+      "prompt": "Where is Tasmania?",
+      "expected": "/Tasmania.*Australia/is",
+      "status": "explanation",
+      "response": "Tasmania is an administrative region in Australia, Australia and New Zealand.\nSource: GeoNames (CC BY 4.0), https://www.geonames.org/2147291",
+      "pass": true,
+      "evidence": {
+        "type": "place",
+        "id": 2147291,
+        "source": "GeoNames"
+      }
+    },
+    {
+      "suite": "geo-transfer",
+      "prompt": "Where is Osaka, Japan?",
+      "expected": "/Osaka.*Japan/is",
+      "status": "explanation",
+      "response": "Osaka is an administrative region in Japan, Eastern Asia.\nSource: GeoNames (CC BY 4.0), https://www.geonames.org/1853904",
+      "pass": true,
+      "evidence": {
+        "type": "place",
+        "id": 1853904,
+        "source": "GeoNames"
+      }
+    },
+    {
+      "suite": "geo-transfer",
+      "prompt": "Where is Bavaria?",
+      "expected": "/Bavaria.*Germany/is",
+      "status": "explanation",
+      "response": "Bavaria is an administrative region in Germany, Western Europe.\nSource: GeoNames (CC BY 4.0), https://www.geonames.org/2951839",
+      "pass": true,
+      "evidence": {
+        "type": "place",
+        "id": 2951839,
+        "source": "GeoNames"
+      }
+    },
+    {
+      "suite": "geo-transfer",
+      "prompt": "Where is Scotland?",
+      "expected": "/Scotland.*United Kingdom.*Great Britain/is",
+      "status": "explanation",
+      "response": "Scotland is a constituent country of the United Kingdom, on Great Britain, in Northern Europe.\nSource: GeoNames (CC BY 4.0), https://www.geonames.org/2638360; UK Office for National Statistics, https://www.ons.gov.uk/census/2011census/2011ukcensuses/ukcensusesfrequentlyaskedquestions.",
+      "pass": true,
+      "evidence": {
+        "type": "place",
+        "id": 2638360,
+        "source": "GeoNames"
+      }
+    },
+    {
+      "suite": "geo-transfer",
+      "prompt": "Where is Queensland?",
+      "expected": "/Queensland.*Australia/is",
+      "status": "explanation",
+      "response": "Queensland is an administrative region in Australia, Australia and New Zealand.\nSource: GeoNames (CC BY 4.0), https://www.geonames.org/2152274",
+      "pass": true,
+      "evidence": {
+        "type": "place",
+        "id": 2152274,
+        "source": "GeoNames"
+      }
+    },
+    {
+      "suite": "geo-transfer",
+      "prompt": "Where is Helsinki?",
+      "expected": "/Helsinki.*Finland/is",
+      "status": "explanation",
+      "response": "Helsinki is a city or populated place in Uusimaa, Finland, Northern Europe. Approximate coordinates: 60.170°, 24.935°.\nSource: GeoNames (CC BY 4.0), https://www.geonames.org/658225",
+      "pass": true,
+      "evidence": {
+        "type": "place",
+        "id": 658225,
+        "source": "GeoNames"
+      }
+    },
+    {
+      "suite": "geo-transfer",
+      "prompt": "Where is Nairobi?",
+      "expected": "/Nairobi.*Kenya/is",
+      "status": "explanation",
+      "response": "Nairobi is a city or populated place in Nairobi County, Kenya, Eastern Africa. Approximate coordinates: -1.283°, 36.817°.\nSource: GeoNames (CC BY 4.0), https://www.geonames.org/184745",
+      "pass": true,
+      "evidence": {
+        "type": "place",
+        "id": 184745,
+        "source": "GeoNames"
+      }
+    },
+    {
+      "suite": "geo-transfer",
+      "prompt": "Where is Alberta?",
+      "expected": "/Alberta.*Canada/is",
+      "status": "explanation",
+      "response": "Alberta is an administrative region in Canada, North America.\nSource: GeoNames (CC BY 4.0), https://www.geonames.org/5883102",
+      "pass": true,
+      "evidence": {
+        "type": "place",
+        "id": 5883102,
+        "source": "GeoNames"
+      }
+    },
+    {
+      "suite": "geo-transfer",
+      "prompt": "Where is Corsica?",
+      "expected": "/Corsica.*France/is",
+      "status": "explanation",
+      "response": "Corsica is an administrative region in France, Western Europe.\nSource: GeoNames (CC BY 4.0), https://www.geonames.org/3023519",
+      "pass": true,
+      "evidence": {
+        "type": "place",
+        "id": 3023519,
+        "source": "GeoNames"
+      }
+    },
+    {
+      "suite": "geo-transfer",
+      "prompt": "Where is Patagonia?",
+      "expected": "/Patagonia.*(?:Argentina|Chile)/is",
+      "status": "unknown",
+      "response": "I do not yet have sufficient knowledge or a supported reasoning method for this question.",
+      "pass": false,
+      "evidence": null
+    },
+    {
+      "suite": "geo-transfer",
+      "prompt": "Where is Nepal?",
+      "expected": "/Nepal.*Asia/is",
+      "status": "explanation",
+      "response": "Nepal is in Southern Asia (Asia). Capital: Kathmandu.\nSource: World Countries (ODbL 1.0).",
+      "pass": true,
+      "evidence": {
+        "type": "country",
+        "source": "https://github.com/mledoze/countries"
+      }
+    },
+    {
+      "suite": "entity-transfer",
+      "prompt": "Explain black holes",
+      "expected": "/black hole.*(?:gravity|light|escape)/is",
+      "status": "explanation",
+      "response": "A black hole is a place in space where gravity is so strong that nothing can escape from it, even light. This idea comes from Albert Einstein's general theory of relativity. The outer edge of a black hole is called the event horizon. When something enters the black hole, it cannot get out. Black holes act like perfect black bodies, which means they do not reflect any light. According to quantum mechanics, black holes can slowly release a tiny amount of energy called Hawking radiation. But this radiation is so weak that it cannot be seen with the technology we have today. The density of black hole is highly massive and it has a very high gravitational field.\n\nThe photon sphere is a spherical boundary of zero thickness in which photons that move on tangents to that sphere (sideways) would be trapped in a circular orbit about the black hole forever. Due to quantum uncertainty, photons won’t actually orbit forever here, however they can still orbit for a long time. For rotating black holes, there are actually many photon spheres, depending on the angle that the photon is going relative to how the black hole is spinning. However, these paths are still unstable, with the exception of the one inside the black hole (which itself most likely would not actually exist due to the mass and energy falling in).\n\nSource: Simple English Wikipedia — Black hole (Overview, Photon sphere). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=11019676",
+      "pass": true,
+      "evidence": {
+        "title": "Black hole",
+        "revision": "11019676",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=11019676",
+        "direct": true,
+        "property": "explain"
+      }
+    },
+    {
+      "suite": "entity-transfer",
+      "prompt": "Explain photosynthesis",
+      "expected": "/photosynthesis.*(?:light|energy|plants|glucose)/is",
+      "status": "explanation",
+      "response": "photosynthesis: Conversion of light energy into stored chemical energy.\nHow it works: Oxygenic photosynthesis uses light, water and carbon dioxide to produce carbohydrates and oxygen through coupled reactions.\nApplications: Plant productivity and ecosystems.\nApplicability: Anoxygenic photosynthesis differs.\nRelated concepts: cellular respiration, chlorophyll, energy conservation.\nSource: RuleAI conceptual seed.",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "suite": "entity-transfer",
+      "prompt": "Explain plate tectonics",
+      "expected": "/(?:plate|tectonic).*(?:Earth|crust|lithosphere)/is",
+      "status": "explanation",
+      "response": "plate tectonics: Theory describing motion and interaction of lithospheric plates.\nHow it works: Plate interactions at divergent, convergent and transform boundaries produce characteristic geological features.\nApplications: Mountain building and geology.\nRelated concepts: mantle, subduction.\nSource: RuleAI conceptual seed.",
+      "pass": false,
+      "evidence": null
+    },
+    {
+      "suite": "entity-transfer",
+      "prompt": "Explain a Möbius strip",
+      "expected": "/(?:m.bi[uü]s|mobius).*(?:surface|side|edge|strip)/is",
+      "status": "explanation",
+      "response": "mobius strip:\n1. (noun) a continuous closed surface with only one side",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "suite": "entity-transfer",
+      "prompt": "Explain auroras",
+      "expected": "/aurora.*(?:light|atmosphere|Sun|particle)/is",
+      "status": "explanation",
+      "response": "aurora:\n1. (noun) an atmospheric phenomenon consisting of bands of light caused by charged solar particles following the earth's magnetic lines of force\n2. (noun) the first light of day",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "suite": "entity-transfer",
+      "prompt": "Explain buoyancy",
+      "expected": "/buoyan.*(?:force|fluid|float)/is",
+      "status": "explanation",
+      "response": "buoyancy:\n1. (noun) cheerfulness that bubbles to the surface\n2. (noun) irrepressible liveliness and good spirit\n3. (noun) the property of something weightless and insubstantial\n4. (noun) the tendency to float in water or other liquid",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "suite": "entity-transfer",
+      "prompt": "Explain a capacitor",
+      "expected": "/capacitor.*(?:charge|energy|electric)/is",
+      "status": "explanation",
+      "response": "capacitor:\n1. (noun) an electrical device characterized by its capacity to store an electric charge",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "suite": "entity-transfer",
+      "prompt": "Explain osmosis",
+      "expected": "/osmosis.*(?:water|membrane|solvent)/is",
+      "status": "explanation",
+      "response": "osmosis:\n1. (noun) (biology, chemistry) diffusion of molecules through a semipermeable membrane from a place of higher concentration to a place of lower concentration until the concentration on both sides is equal",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "suite": "entity-transfer",
+      "prompt": "Explain the Doppler effect",
+      "expected": "/doppler.*(?:frequency|wave|motion)/is",
+      "status": "explanation",
+      "response": "The Doppler effect is a change in frequency and wavelength of a wave. It is caused by the change in distance between the thing creating the wave (causer) and whatever is measuring seeing or hearing the wave (watcher or observer).\n\nSource: Simple English Wikipedia — Doppler effect (Overview). Adapted text, CC BY-SA 4.0. https://simple.wikipedia.org/w/index.php?oldid=10643985",
+      "pass": true,
+      "evidence": {
+        "title": "Doppler effect",
+        "revision": "10643985",
+        "source": "simplewiki",
+        "url": "https://simple.wikipedia.org/w/index.php?oldid=10643985",
+        "direct": true,
+        "property": "explain"
+      }
+    },
+    {
+      "suite": "entity-transfer",
+      "prompt": "Explain resonance",
+      "expected": "/resonance.*(?:frequency|vibrat|oscillat)/is",
+      "status": "explanation",
+      "response": "resonance:\n1. (noun) a relationship of mutual understanding or trust and agreement between people\n2. (noun) a vibration of large amplitude produced by a relatively small vibration near the same frequency of vibration as the natural frequency of the resonating system\n3. (noun) an excited state of a stable particle causing a sharp maximum in the probability of absorption of electromagnetic radiation\n4. (noun) having the character of a loud deep sound\n5. (noun) the quality imparted to voiced speech sounds by the action of the resonating chambers of the throat and mouth and nasal cavities",
+      "pass": true,
+      "evidence": null
+    }
+  ]
+}
